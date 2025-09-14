@@ -6,7 +6,7 @@
 ```js
 class NombreDeClase {
     nombreDeMetodo(parametroDeMetodo) {
-        return this.atributo_de_clase = parametroDeMetodo
+        return this.atributo_de_clase = atributoDeClase
     }
 }
 ```
@@ -14,7 +14,7 @@ class NombreDeClase {
 > Para una función:
 ```js
 function nombreDeFuncion(parametroDeFuncion) {
-    const variable_dentro_de_funcion = parametroDeFuncion
+    const variable_dentro_de_funcion = "Hola mundo!!"
 
     console.log(variable_dentro_funcion)
 }

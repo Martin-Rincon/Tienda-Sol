@@ -3,5 +3,3 @@ export const TipoUsuario = Object.freeze({
   VENDEDOR: "VENDEDOR",
   ADMIN: "ADMIN"
 });
-
-//Podria haber solo tipo de usuario "normal" y "admin"
