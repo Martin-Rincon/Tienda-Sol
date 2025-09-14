@@ -1,8 +1,5 @@
 import { EstadoPedido } from "../enums/estadoPedido.js"
 import { CambioEstadoPedido } from "./cambioEstadoPedido.js"
-import { DireccionEntrega } from "./direccionEntrega.js"
-import { ItemPedido } from "./itemPedido.js"
-import { Usuario } from "./usuario.js"
 
 export class Pedido {
     constructor(comprador, items, total, moneda, direccionEntrega) {
@@ -15,6 +12,10 @@ export class Pedido {
         this.estado = EstadoPedido.PENDIENTE
         this.fecha_creacion = new Date()
         this.historial_estados = []
+        if (this.historial_estados.length==0){
+            this.agregarCambioEstado(EstadoPedido.PENDIENTE, comprador, "Creacion del pedido");
+        }
+    
     }
 
 
