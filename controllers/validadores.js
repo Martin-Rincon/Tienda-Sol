@@ -59,7 +59,7 @@ export const pedidoSchema = z.object({
     compradorId: z.number(),
     items: itemPedidoSchema.array().min(1),
     moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]),
-    direccionEntrega: direccionEntregaSchema
+    direccionId: z.number()
 })
 
 export const cambioEstadoSchema = z.object({

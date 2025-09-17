@@ -1,12 +1,10 @@
 import PedidosRepository from "../repositories/pedidosRepository.js"
-import { Pedido } from "../models/entities/pedido.js"
 import { ItemPedido } from "../models/entities/itemPedido.js"
-import { Usuario } from "../models/entities/usuario.js"
-import { DireccionEntrega } from "../models/entities/direccionEntrega.js";
 import ProductosService from "./productoService.js";
 import UsuariosService from "./usuariosService.js"
 import PedidosMapper from "../mappers/pedidosMapper.js";
 import NotificacionesService from "./notificacionesService.js";
+import DireccionesService from "./direccionesService.js";
 
 
 
@@ -21,9 +19,14 @@ class PedidosService {
 
     crearPedido(nuevoPedidoJson) {
         const comprador = UsuariosService.obtenerUsuario(nuevoPedidoJson.compradorId)
+        const direccion = DireccionesService.obtenerDireccion(nuevoPedidoJson.direccionId)
 
         if (!comprador) {
             throw new Error("El comprador no existe")
+        }
+
+        if (!direccion) {
+            throw new Error("La direccion no existe")
         }
 
         const items = nuevoPedidoJson.items.map(itemJson => {
@@ -35,7 +38,7 @@ class PedidosService {
             return new ItemPedido(productoBuscado, itemJson.cantidad, productoBuscado.getPrecio());
         });
 
-        const nuevoPedido = PedidosMapper.map(nuevoPedidoJson, comprador, items)
+        const nuevoPedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
         NotificacionesService.crearNotificacion(nuevoPedido)
         return this.pedidosRepository.save(nuevoPedido)
     }

@@ -14,8 +14,6 @@ class DireccionesService {
     crearDireccion(nuevaDireccionJSON) {
         const usuario = UsuariosService.obtenerUsuario(nuevaDireccionJSON.usuarioId)
 
-        console.log(`------------------ Usuario ID: ${usuario}`)
-
         if (!usuario) {
             throw new Error("El usuario no existe")
         }
