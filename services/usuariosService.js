@@ -1,0 +1,47 @@
+import UsuariosRepository from '../repositories/usuariosRepository.js';
+import PedidosService from './pedidosService.js';
+import UsuariosMapper   from "../mappers/usuariosMapper.js";
+import NotificacionesService from './notificacionesService.js';
+
+import {UsuariosClient} from "../clients/usuariosClient.js";
+
+class UsuariosService {
+    constructor() {
+        this.usuariosRepository = new UsuariosRepository()
+        //test
+        this.usuariosClient= new UsuariosClient
+    }
+    /*
+    obtenerUsuario(id){
+        return this.usuariosClient.findById
+    }
+    crearUsuario(nuevoUsuarioJson) {
+        const nuevoUsuario = UsuariosMapper.map(nuevoUsuarioJson)
+
+        return this.usuariosClient.createUsers(nuevoUsuario)
+    }*/
+
+
+
+
+
+    obtenerUsuario(id) {
+        return this.usuariosRepository.findById(id)
+    }
+
+    obtenerPedidosUsuario(id) {
+        return PedidosService.obtenerPedidosPorUserId(id)
+    }
+
+    crearUsuario(nuevoUsuarioJson) {
+        const nuevoUsuario = UsuariosMapper.map(nuevoUsuarioJson)
+
+        return this.usuariosRepository.save(nuevoUsuario)
+    }
+
+    obtenerNotificaciones(userId){
+        return NotificacionesService.obtenerNotificaciones(userId)
+    }
+}
+
+export default new UsuariosService()
