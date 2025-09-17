@@ -1,28 +1,36 @@
-import { Moneda } from "../enums/moneda.js"
-
 export class Producto {
-    constructor(vendedor, titulo, descripcion, categoria, precio, moneda, stock, fotos) {
-        this.id = null= null
+    constructor(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos) {
+        this.id = null
         this.vendedor = vendedor
         this.titulo = titulo
         this.descripcion = descripcion
-        this.categoria = categoria
+        this.categorias = categorias
         this.precio = precio
         this.moneda = moneda
         this.stock = stock
         this.fotos = fotos
-        this.activo = true //Activo, visible o publico... cual suena peor?
+        this.activo = true
     }
-    
 
 
-    // revisar
+    getIdVendedor() {
+        return this.vendedor.getId()
+    }
+
+    getPrecio() {
+        return this.precio
+    }
+
+    modificarPrecio(nuevoPrecio){
+        this.precio = nuevoPrecio
+    }
+
     setActivo(estado) {
         this.activo = estado
     }
-    
+
     estaDisponible(cantidad) {
-        return this.stock >= cantidad
+        return this.stock >= cantidad && this.activo
     }
 
     reducirStock(cantidad) {
@@ -32,4 +40,5 @@ export class Producto {
     aumentarStock(cantidad) {
         this.stock += cantidad
     }
+
 }
