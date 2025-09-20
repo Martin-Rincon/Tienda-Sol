@@ -15,6 +15,7 @@ class NotificacionesService{
     }
     obtenerNotificaciones(userId){
         return this.notificacionesRepository.findByUserId(userId)
+            .then(notificaciones=>notificaciones)
     }
 }
 

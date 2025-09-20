@@ -1,13 +1,14 @@
 import UsuariosService from "../services/usuariosService.js";
 import { usuarioToDTO } from "../DTOs/usuariosDTO.js";
 import {  usuarioSchema2, idTransform } from "./validadores.js"
+import {UserDoesNotExist} from "../errors/UserDoesNotExist.js";
 
 class UsuariosController {
     constructor() {
         this.usuariosService = UsuariosService;
     }
 
-    obtenerUsuario(req, res) {
+    obtenerUsuario(req, res, next) {
         const result_id = idTransform.safeParse(req.params.id)
 
         if (result_id.error) {
@@ -16,17 +17,20 @@ class UsuariosController {
         }
 
         const id = result_id.data
-        const usuario = this.usuariosService.obtenerUsuario(id);
 
-        if (!usuario) {
-            res.status(404).json({error: "Usuario no encontrado"})
-            return
-        }
+        this.usuariosService.obtenerUsuario(id)
+            .then(usuario => {
+                if (!usuario) {
+                    // Enviar error al middleware central
+                    throw new UserDoesNotExist(id)
+                }
+                res.status(200).json(usuario);
+            })
+            .catch(next);
 
-        res.status(200).json(usuario)
     }
 
-    obtenerNotificaciones(req, res){
+    obtenerNotificaciones(req, res, next){
         const resultId = idTransform.safeParse(req.params.id)
 
         if(resultId.error) {
@@ -35,17 +39,20 @@ class UsuariosController {
         }
 
         const id = resultId.data
-        const notificaciones = this.usuariosService.obtenerNotificaciones(id);
+        this.usuariosService.obtenerNotificaciones(id)
+            .then(notificaciones=>{
+                if (!notificaciones) {
+                    res.status(404).json({error: "El usuario no tiene notificaciones"})
+                    return
+                }
+                res.status(200).json(notificaciones)
+            })
+            .catch(next)
 
-        if (!notificaciones) {
-            res.status(404).json({error: "El usuario no tiene notificaciones"})
-            return
-        }
 
-        res.status(200).json(notificaciones)
     }
 
-    obtenerPedidosUsuario(req, res) {
+    obtenerPedidosUsuario(req, res) { //TODO
         const result_id = idTransform.safeParse(req.params.id)
 
         if (result_id.error) {
@@ -64,7 +71,7 @@ class UsuariosController {
         res.status(200).json(pedidos)
     }
 
-    crearUsuario(req, res) {
+    crearUsuario(req, res, next) {
         const body = req.body
         const result_body = usuarioSchema2.safeParse(body)
 
@@ -77,14 +84,11 @@ class UsuariosController {
             return
         }
 
-        const usuario_creado = this.usuariosService.crearUsuario(result_body.data);
-
-        if (!usuario_creado) {
-            res.status(404).json({error: "Error al crear el usuario"})
-            return
-        }
-
-        res.status(201).json(usuario_creado)
+        this.usuariosService.crearUsuario(result_body.data)
+            .then(usuarioCreado => {
+                res.status(201).json(usuarioCreado);
+            })
+            .catch(next)
     }
 }
 

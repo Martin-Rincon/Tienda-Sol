@@ -1,0 +1,1 @@
+[{"id":1,"usuario_destino":{"id":1,"nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"mensaje":"Te llego un pedido que está pendiente de confirmación.","fecha_alta":"2025-09-20T13:33:07.810Z","leida":false,"fecha_leida":null}]

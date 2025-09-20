@@ -1,6 +1,7 @@
 import ProductoService from "../services/productoService.js";
 import { productoToDTO } from "../DTOs/productosDTO.js";
 import {  productoSchema2, idTransform } from "./validadores.js"
+import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist.js";
 
 
 
@@ -9,7 +10,7 @@ class ProductosController {
         this.productosService = ProductoService;
     }
 
-    obtenerProducto(req, res) {
+    obtenerProducto(req, res, next) {
         const result_id = idTransform.safeParse(req.params.id)
 
         if (result_id.error) {
@@ -18,17 +19,21 @@ class ProductosController {
         }
 
         const id = result_id.data
-        const producto = this.productosService.obtenerProducto(id);
+        this.productosService.obtenerProducto(id)
+            .then(productoBuscado =>{
+                if (!productoBuscado) {
+                    throw new ProductoDoesNotExist(id)
+                }
+                res.status(200).json(productoBuscado)
+            })
+            .catch(next)
 
-        if (!producto) {
-            res.status(404).json({error: "Producto no encontrado"})
-            return
-        }
 
-        res.status(200).json(producto)
+
+
     }
 
-    crearProducto(req, res) {
+    crearProducto(req, res, next) {
         const body = req.body
         const result_body = productoSchema2.safeParse(body)
 
@@ -40,15 +45,12 @@ class ProductosController {
             res.status(400).json({errores})
             return
         }
+        this.productosService.crearProducto(result_body.data)
+            .then(producto_creado => {res.status(201).json(producto_creado)})
+            .catch(next)
 
-        const producto_creado = this.productosService.crearProducto(result_body.data);
 
-        if (!producto_creado) {
-            res.status(500).json({error: "Error al crear el producto"})
-            return
-        }
 
-        res.status(201).json(producto_creado)
     }
 }
 

@@ -1,6 +1,8 @@
 import PedidosService from "../services/pedidosService.js"
 import { cambioEstadoSchema, pedidoSchema, idTransform } from "./validadores.js"
 
+import {PedidoDoesNotExist} from "../errors/PedidoDoesNotExist.js";
+
 
 
 class PedidosController {
@@ -11,18 +13,20 @@ class PedidosController {
             res.status(400).json(result_id.error.issues)
             return
         }
-
-        const pedido = PedidosService.obtenerPedido(result_id.data);
+        const pedidoId= result_id.data
+        const pedido = PedidosService.obtenerPedido(pedidoId);
 
         if (!pedido) {
+            throw new PedidoDoesNotExist(pedidoId)
+            /*
             res.status(404).json({error: "No se pudo encontrar el pedido"})
-            return
+            return*/
         }
 
         res.status(200).json(pedido)
     }
 
-    crearPedido(req, res) {
+    crearPedido(req, res,next) {
         const result_body = pedidoSchema.safeParse(req.body)
 
         if (!result_body.success) {
@@ -30,14 +34,10 @@ class PedidosController {
             return
         }
 
-        const pedidoCreado = PedidosService.crearPedido(result_body.data);
+        PedidosService.crearPedido(result_body.data)
+            .then(pedidoCreado=>{res.status(201).json(pedidoCreado)})
+            .catch(next)
 
-        if (!pedidoCreado) {
-            res.status(404).json({error: "No se pudo encontrar el pedido"})
-            return
-        }
-
-        res.status(201).json(pedidoCreado)
     }
 
     actualizarPedido(req, res) {
@@ -60,11 +60,6 @@ class PedidosController {
         const id_pedido = result_id.data
         const nuevo_estado_json = result_body.data
         const pedido_actualizado = PedidosService.actualizarPedido(id_pedido, nuevo_estado_json)
-
-        if (!pedido_actualizado) {
-            res.status(404).json({error: "No se pudo encontrar el pedido a actualizar"})
-            return
-        }
 
         /*    res.status(200).json(pedido_actualizado);
         } catch (err) {

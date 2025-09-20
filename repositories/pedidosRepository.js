@@ -1,22 +1,47 @@
+import path from "node:path";
+import fs from "node:fs/promises";
+import ProductosMapper from "../mappers/productosMapper.js";
+import PedidosMapper from "../mappers/pedidosMapper.js";
+
 class PedidosRepository {
-    constructor() {
-        this.pedidos = []
-        this.ultimo_id = 1
+    static pedidosPath = path.join("data", "pedidos.json");
+
+    getPedidos(){
+        return fs.readFile(PedidosRepository.pedidosPath)
+            .then(data => {
+                const dataObjects = JSON.parse(data);
+
+                let pedidos = PedidosMapper.mapToPedidosObject(dataObjects);
+
+                return pedidos;
+            });
     }
 
     findById(id) {
-        return this.pedidos.find(pedido => pedido.id === id)
+        return this.getPedidos()
+            .then(pedidos => {
+                return pedidos.find(pedido => pedido.id === Number(id))
+            })
+
     }
 
     save(pedido) {
-        pedido.id = this.ultimo_id++
-        this.pedidos.push(pedido)
-
-        return pedido
+        return this.getPedidos()
+            .then(pedidos=>{
+                pedido.id = pedidos.length === 0 ? 1 : pedidos.length + 1;
+                pedidos.push(pedido)
+                return fs.writeFile(
+                    PedidosRepository.pedidosPath,
+                    JSON.stringify(pedidos))
+                    .then(()=>pedido)}
+            );
     }
 
     findByUserId(userId) {
-        return this.pedidos.filter(p => p.comprador.getId() === userId)
+        return this.getPedidos()
+            .then(pedidos =>{
+                return pedidos.filter(p => p.comprador.getId() === Number(userId))
+            })
     }
 
     deleteById(id) {

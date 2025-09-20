@@ -42,7 +42,6 @@ const itemPedidoSchema = z.object({
 })
 
 export const direccionEntregaSchema= z.object({
-    usuarioId: z.number(),
     calle: z.string(),
     altura: z.number(),
     piso : z.number(),
@@ -59,7 +58,7 @@ export const pedidoSchema = z.object({
     compradorId: z.number(),
     items: itemPedidoSchema.array().min(1),
     moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]),
-    direccionId: z.number()
+    direccionEntrega: direccionEntregaSchema
 })
 
 export const cambioEstadoSchema = z.object({

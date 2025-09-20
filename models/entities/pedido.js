@@ -8,7 +8,7 @@ export class Pedido {
         this.id = null
         this.comprador = comprador
 
-        const productosSinStock = this.validarStockItems(items)
+        const productosSinStock = this.validarStockItems(items)  //TODO : hacerlo en service
 
         if (productosSinStock.length > 0) {
             const productos = productosSinStock.map(item => item.nombreProducto()).join(", ")

@@ -1,5 +1,6 @@
 import UsuariosController from "../controllers/usuariosController.js"
 import express from "express"
+import {errorHandler} from "../middlewares/errorHandler.js";
 
 
 
@@ -7,29 +8,28 @@ const router = express.Router()
 const path_usuarios = "/usuarios"
 
 
-router.get(path_usuarios + "/:id", (req, res) => {
-    UsuariosController.obtenerUsuario(req, res)
+router.get(path_usuarios + "/:id", (req, res, next) => {
+    UsuariosController.obtenerUsuario(req, res, next)
 })
 
 
 
 
-router.get(path_usuarios + "/:id/notificaciones", (req, res) => {
-    UsuariosController.obtenerNotificaciones(req, res)
+router.get(path_usuarios + "/:id/notificaciones", (req, res,next) => {
+    UsuariosController.obtenerNotificaciones(req, res, next)
 })
 
 
 
 router.get(path_usuarios + "/:id/pedidos", (req, res) => {
-    UsuariosController.obtenerPedidosUsuario(req, res)
+    UsuariosController.obtenerPedidosUsuario(req, res, next)
 })
 
-router.post(path_usuarios, (req, res) => {
-    UsuariosController.crearUsuario(req, res)
+router.post(path_usuarios, (req, res, next) => {
+    UsuariosController.crearUsuario(req, res, next)
 })
 
-router.put(path_usuarios + "/:id", (req, res) => {
-    UsuariosController.actualizarUsuario(req, res)
-})
+
+router.use(errorHandler)
 
 export default router

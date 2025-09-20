@@ -1,18 +1,54 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import UsuariosMapper from "../mappers/usuariosMapper.js";
+
 class UsuariosRepository {
-    constructor() {
-        this.usuarios = []
-        this.ultimo_id = 1;
+    static usuariosPath = path.join("data", "usuarios.json");
+
+    getUsers(){
+        return fs.readFile(UsuariosRepository.usuariosPath)
+            .then(data => {
+                const dataObjects = JSON.parse(data);
+
+                let usuarios = UsuariosMapper.mapToUsuariosObject(dataObjects);
+
+                return usuarios;
+            });
     }
 
     findById(id) {
-        return this.usuarios.find(usuario => usuario.id === id)
+        return this.getUsers()
+            .then(usuarios => {
+                return usuarios.find((usuario) => usuario.id === Number(id))
+            });
     }
+
+
+
 
     save(usuario) {
-        usuario.id = this.ultimo_id++
-        this.usuarios.push(usuario)
-        return usuario
-    }
+        return this.getUsers()
+            .then(usuarios =>{
+                usuario.id = usuarios.length === 0 ? 1 : usuarios.length + 1;
+                usuarios.push(usuario)
+                return fs.writeFile(
+                    UsuariosRepository.usuariosPath,
+                    JSON.stringify(usuarios)
+                ).then(() => usuario);
+            });
+
+        }
 }
 
+/*
+1
+//.then(() => usuario); sin corchetes se pone sin return
+2
+.then(() => {
+    return usuario;
+});
+*/
+
 export default UsuariosRepository
+
+
