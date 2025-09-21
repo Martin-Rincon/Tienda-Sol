@@ -32,7 +32,9 @@ class UsuariosService {
             })
     }
     obtenerPedidosUsuario(id) {
-        return PedidosService.obtenerPedidosPorUserId(id)  //TODO
+        return PedidosService.obtenerPedidosPorUserId(id)
+            .then(pedidos => pedidos)
+        //TODO
     }
 
     crearUsuario(nuevoUsuarioJson) {

@@ -28,7 +28,7 @@ class NotificacionesRepository {
                 fs.writeFile(
                     NotificacionesRepository.notificacionesPath,
                     JSON.stringify(notificaciones)
-                ).then(() => notificaciones);
+                )
             });
 
     }

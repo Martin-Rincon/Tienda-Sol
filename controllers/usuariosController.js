@@ -52,7 +52,7 @@ class UsuariosController {
 
     }
 
-    obtenerPedidosUsuario(req, res) { //TODO
+    obtenerPedidosUsuario(req, res,next) { //TODO
         const result_id = idTransform.safeParse(req.params.id)
 
         if (result_id.error) {
@@ -61,14 +61,17 @@ class UsuariosController {
         }
 
         const id = result_id.data
-        const pedidos = this.usuariosService.obtenerPedidosUsuario(id);
+        this.usuariosService.obtenerPedidosUsuario(id)
+            .then(pedidos =>{
+                if (!pedidos) {
+                res.status(404).json({error: "El usuario no tiene pedidos"})
+                return
+                }
+                res.status(200).json(pedidos)
+            })
+            .catch(next)
 
-        if (!pedidos) {
-            res.status(404).json({error: "El usuario no tiene pedidos"})
-            return
-        }
 
-        res.status(200).json(pedidos)
     }
 
     crearUsuario(req, res, next) {

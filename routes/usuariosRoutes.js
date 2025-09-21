@@ -21,7 +21,7 @@ router.get(path_usuarios + "/:id/notificaciones", (req, res,next) => {
 
 
 
-router.get(path_usuarios + "/:id/pedidos", (req, res) => {
+router.get(path_usuarios + "/:id/pedidos", (req, res, next) => {
     UsuariosController.obtenerPedidosUsuario(req, res, next)
 })
 

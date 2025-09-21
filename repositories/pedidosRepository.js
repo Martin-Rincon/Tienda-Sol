@@ -40,7 +40,7 @@ class PedidosRepository {
     findByUserId(userId) {
         return this.getPedidos()
             .then(pedidos =>{
-                return pedidos.filter(p => p.comprador.getId() === Number(userId))
+                return pedidos.filter(p => p.comprador.id === Number(userId))
             })
     }
 

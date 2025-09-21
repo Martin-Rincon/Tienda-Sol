@@ -56,6 +56,7 @@ class PedidosService {
         //NotificacionesService.crearNotificacion(nuevoPedido)
     obtenerPedidosPorUserId(userId) { //TODO:
         return this.pedidosRepository.findByUserId(userId)
+            .then(pedidos=> pedidos)
     }
 
     actualizarPedido(idPedido, nuevoEstadoJson) { //TODO:

@@ -9,9 +9,8 @@ class NotificacionesMapper{
     }
 
     mapToNotificacionObject(dataObjects){
-        const {usuarioDestino, mensaje} = dataObjects
-        const usuario = UsuariosMapper.mapToUsuarioObject(dataObjects)
-        const notificacion = new Notificacion(usuario, mensaje)
+        const usuario = UsuariosMapper.mapToUsuarioObject(dataObjects.usuario_destino)
+        const notificacion = new Notificacion(usuario, dataObjects.mensaje)
         notificacion.id = dataObjects.id
         return notificacion;
     }
