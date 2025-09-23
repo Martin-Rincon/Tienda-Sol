@@ -1,6 +1,7 @@
 import NotificacionesRepository from "../repositories/notificacionesRepository.js";
-import { Notificacion } from "../models/entities/notificacion.js";
 import { FactoryNotificacion } from "../models/entities/factoryNotificacion.js";
+
+
 
 class NotificacionesService{
     constructor() {
@@ -8,14 +9,14 @@ class NotificacionesService{
     }
 
     crearNotificacion(pedido){
-        const factoryNotificacion = new FactoryNotificacion()
-        const nuevaNotificacion = factoryNotificacion.crearSegunPedido(pedido)
-        this.notificacionesRepository.save(nuevaNotificacion)
-
+        const factory_Notificacion = new FactoryNotificacion()
+        const nueva_notificacion = factory_Notificacion.crearSegunPedido(pedido)
+        this.notificacionesRepository.save(nueva_notificacion)
     }
-    obtenerNotificaciones(userId){
-        return this.notificacionesRepository.findByUserId(userId)
-            .then(notificaciones=>notificaciones)
+
+    obtenerNotificaciones(usuario_id) {
+        return this.notificacionesRepository.findByUserId(usuario_id)
+            .then(notificaciones => notificaciones)
     }
 }
 

@@ -1,16 +1,43 @@
 import { z } from "zod";
 
-export const idTransform = z.string().transform(((val, ctx)  => {
-    const num = Number(val);
-    if (isNaN(num)) {
+
+
+export const idTransform = z.string().transform(((value, ctx)  => {
+    const number = Number(value);
+
+    if (isNaN(number)) {
         ctx.addIssue({
             code: "INVALID_ID",
             message: "id must be a number"
         });
+
         return z.NEVER;
     }
-    return num;
+
+    return number;
 }))
+
+
+export function validarIdParam(req, res) {
+    const result_id = idTransform.safeParse(req.params.id)
+
+    if(result_id.error) {
+        return res.status(400).json(result_id.error.issues)
+    }
+
+    return result_id.data
+}
+
+
+export function showBodyErrors(req, res, result_body) {
+    const errores = result_body.error.issues.map(e => ({
+        path: e.path.join("."),
+        message: e.message
+    }));
+
+    res.status(400).json({errores})
+}
+
 
 export const compradorSchema = z.object({
     id: z.number(),    //idTransform,
@@ -21,6 +48,7 @@ export const compradorSchema = z.object({
     fecha: z.preprocess(val => new Date(val), z.date()) // z.date()
 })
 
+
 export const usuarioSchema2 = z.object({
     nombre: z.string(),
     email: z.string(),
@@ -28,10 +56,10 @@ export const usuarioSchema2 = z.object({
     tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"])
 })
 
+
 const categoriaSchema = z.object(
     {
         nombre: z.string()
-
     }
 )
 
@@ -40,6 +68,7 @@ const itemPedidoSchema = z.object({
     productoId: z.number(),
     cantidad: z.number().min(1)
 })
+
 
 export const direccionEntregaSchema= z.object({
     calle: z.string(),
@@ -54,12 +83,14 @@ export const direccionEntregaSchema= z.object({
     longitud: z.number()
 })
 
+
 export const pedidoSchema = z.object({
     compradorId: z.number(),
     items: itemPedidoSchema.array().min(1),
     moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]),
     direccionEntrega: direccionEntregaSchema
 })
+
 
 export const cambioEstadoSchema = z.object({
     usuarioId: z.number(), //

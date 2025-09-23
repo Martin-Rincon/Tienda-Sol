@@ -12,6 +12,8 @@ class NotificacionesMapper{
         const usuario = UsuariosMapper.mapToUsuarioObject(dataObjects.usuario_destino)
         const notificacion = new Notificacion(usuario, dataObjects.mensaje)
         notificacion.id = dataObjects.id
+        //notificacion.fecha_alta= dataObjects.fecha_alta
+        //notificacion.fecha_leida= dataObjects.fecha_leida
         return notificacion;
     }
 

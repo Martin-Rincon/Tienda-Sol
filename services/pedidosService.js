@@ -18,23 +18,29 @@ class PedidosService {
         this.pedidosRepository = new PedidosRepository()
     }
 
-    obtenerPedido(id) {  //TODO: hay que probarlo no me acuerdo si lo probe
-        return this.pedidosRepository.findById(id)
-            .then((pedido)=>pedido)
+    obtenerPedido(pedido_id) {
+        return this.pedidosRepository.findById(pedido_id)
+            .then(pedido => { // Caso exitoso: se conecta a la BD
+                if (!pedido) {
+                    throw new PedidoDoesNotExist(pedido_id)
+                }
 
+                return pedido
+            })
     }
 
-    crearPedido(nuevoPedidoJson) {
-        const compradoId= nuevoPedidoJson.compradorId
-        return  UsuariosService.obtenerUsuario(compradoId)
-            .then(comprador=>{
+    crearPedido(nuevo_pedido_json) {
+        const comprador_id = nuevo_pedido_json.compradorId
+        return  UsuariosService.obtenerUsuario(comprador_id)
+            .then(comprador => {
                 if (!comprador) {
-                    throw new CompradorDoesNotExist(compradoId)
+                    throw new CompradorDoesNotExist(comprador_id)
                 }
+
                 return Promise.all(
-                    nuevoPedidoJson.items.map(itemJson => {
+                    nuevo_pedido_json.items.map(itemJson => {
                         return ProductosService.obtenerProducto(itemJson.productoId)
-                        .then(productoBuscado=>{
+                        .then(productoBuscado => {
                             if (!productoBuscado) {
                                 throw new ProductoDoesNotExist(itemJson.productoId);
                             }
@@ -43,38 +49,39 @@ class PedidosService {
                         })
                     })
                 )
-                .then(items=>{
-                    const direccion = DireccionesMapper.map(nuevoPedidoJson.direccionEntrega)
-                    const nuevoPedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
-                    NotificacionesService.crearNotificacion(nuevoPedido)
-                    return this.pedidosRepository.save(nuevoPedido)
-                        .then(()=>nuevoPedido)
+                .then(items => {
+                    const direccion = DireccionesMapper.map(nuevo_pedido_json.direccionEntrega)
+                    const nuevo_pedido = PedidosMapper.map(nuevo_pedido_json, comprador, items, direccion)
+                    NotificacionesService.crearNotificacion(nuevo_pedido)
+                    return this.pedidosRepository.save(nuevo_pedido)
+                        .then(() => nuevo_pedido)
                 })}
             );
 
     }
         //NotificacionesService.crearNotificacion(nuevoPedido)
-    obtenerPedidosPorUserId(userId) { //TODO:
-        return this.pedidosRepository.findByUserId(userId)
-            .then(pedidos=> pedidos)
+
+    obtenerPedidosPorIdUsuario(usuario_id) {
+        return this.pedidosRepository.findByUserId(usuario_id)
+            .then(pedidos => pedidos)
     }
 
-    actualizarPedido(idPedido, nuevoEstadoJson) { //TODO:
-        const usuarioId =nuevoEstadoJson.usuarioId
-        const usuario = UsuariosService.obtenerUsuario(usuarioId)
+    actualizarPedido(id_pedido, nuevo_estado_json) { //TODO:
+        const usuario_id = nuevo_estado_json.usuarioId
+        const usuario = UsuariosService.obtenerUsuario(usuario_id)
         if(!usuario){
-            throw new UserDoesNotExist(usuarioId)
+            throw new UserDoesNotExist(usuario_id)
         }
-        const pedido = this.pedidosRepository.findById(idPedido)
+
+        const pedido = this.pedidosRepository.findById(id_pedido)
         if(!pedido){
-            throw new PedidoDoesNotExist(idPedido)
+            throw new PedidoDoesNotExist(id_pedido)
         }
-        if (pedido.estado === "ENVIADO" && nuevoEstadoJson.estado === "CANCELADO") {
+        if (pedido.estado === "ENVIADO" && nuevo_estado_json.estado === "CANCELADO") {
             throw new InvalidPedidoEstadoError()
         }
 
-        const pedido_actualizado = this.pedidosRepository.update(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
-
+        const pedido_actualizado = this.pedidosRepository.update(id_pedido, usuario, nuevo_estado_json.estado, nuevo_estado_json.motivo)
         if (pedido_actualizado){
             NotificacionesService.crearNotificacion(pedido_actualizado)
         }
@@ -82,8 +89,8 @@ class PedidosService {
         return pedido_actualizado
     }
 
-    eliminarPedido(id) {
-        return this.pedidosRepository.deleteById(id)
+    eliminarPedido(pedido_id) {
+        return this.pedidosRepository.deleteById(pedido_id)
     }
 }
 

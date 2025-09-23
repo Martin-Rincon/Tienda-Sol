@@ -5,6 +5,7 @@ import {InvalidPedidoEstadoError} from "../errors/InvalidPedidoEstadoError.js";
 import {CompradorDoesNotExist} from "../errors/CompradorDoesNotExist.js";
 import {InvalidPedidoItemsError} from "../errors/InvalidPedidoItemsError.js";
 import {InvalidRolError} from "../errors/InvalidRolError.js";
+import {NotificacionesDoesNotExist} from "../errors/NotificacionesDoesNotExist.js";
 
 export function errorHandler(err, req, res, next){
     if(err.constructor.name===PedidoDoesNotExist.name){
@@ -20,6 +21,9 @@ export function errorHandler(err, req, res, next){
     if(err.constructor.name===CompradorDoesNotExist.name){
         res.status(404).json({error: err.message})
         return;
+    }
+    if(err.constructor.name===NotificacionesDoesNotExist.name){
+        res.status(404).json({error: err.message})
     }
 
     if(err.constructor.name===ProductoDoesNotExist.name){

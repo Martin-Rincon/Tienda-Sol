@@ -1,7 +1,7 @@
 import ProductoService from "../services/productoService.js";
-import { productoToDTO } from "../DTOs/productosDTO.js";
-import {  productoSchema2, idTransform } from "./validadores.js"
-import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist.js";
+import { productoSchema2, showBodyErrors, validarIdParam } from "./validadores.js"
+import { ProductoDoesNotExist } from "../errors/ProductoDoesNotExist.js";
+import ProductosDTOs from "../DTOs/productosDTO.js";
 
 
 
@@ -11,26 +11,17 @@ class ProductosController {
     }
 
     obtenerProducto(req, res, next) {
-        const result_id = idTransform.safeParse(req.params.id)
+        const producto_id = validarIdParam(req, res)
 
-        if (result_id.error) {
-            res.status(400).json(result_id.error.issues)
-            return
-        }
-
-        const id = result_id.data
-        this.productosService.obtenerProducto(id)
-            .then(productoBuscado =>{
+        this.productosService.obtenerProducto(producto_id)
+            .then(productoBuscado => {
                 if (!productoBuscado) {
-                    throw new ProductoDoesNotExist(id)
+                    throw new ProductoDoesNotExist(producto_id)
                 }
-                res.status(200).json(productoBuscado)
+
+                res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado))
             })
             .catch(next)
-
-
-
-
     }
 
     crearProducto(req, res, next) {
@@ -38,21 +29,13 @@ class ProductosController {
         const result_body = productoSchema2.safeParse(body)
 
         if (!result_body.success) {
-            const errores = result_body.error.issues.map(e => ({
-                path: e.path.join("."),
-                message: e.message
-            }));
-            res.status(400).json({errores})
-            return
+            return showBodyErrors(req, res, result_body)
         }
+
         this.productosService.crearProducto(result_body.data)
-            .then(producto_creado => {res.status(201).json(producto_creado)})
+            .then(producto_creado => res.status(201).json(ProductosDTOs.productoToDTO(producto_creado)))
             .catch(next)
-
-
-
     }
 }
-
 
 export default new ProductosController();

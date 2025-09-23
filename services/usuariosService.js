@@ -2,51 +2,47 @@ import UsuariosRepository from '../repositories/usuariosRepository.js';
 import PedidosService from './pedidosService.js';
 import UsuariosMapper   from "../mappers/usuariosMapper.js";
 import NotificacionesService from './notificacionesService.js';
+import {UserDoesNotExist} from "../errors/UserDoesNotExist.js";
+import {PedidoDoesNotExist} from "../errors/PedidoDoesNotExist.js";
 
-import {UsuariosClient} from "../clients/usuariosClient.js";
 
 class UsuariosService {
     constructor() {
         this.usuariosRepository = new UsuariosRepository()
-        //test
-        this.usuariosClient= new UsuariosClient
     }
-    /*
-    obtenerUsuario(id){
-        return this.usuariosClient.findById
-    }
-    crearUsuario(nuevoUsuarioJson) {
-        const nuevoUsuario = UsuariosMapper.map(nuevoUsuarioJson)
 
-        return this.usuariosClient.createUsers(nuevoUsuario)
-    }*/
-
-
-
-
-
-    obtenerUsuario(id) {
-        return this.usuariosRepository.findById(id)
+    obtenerUsuario(usuario_id) {
+        return this.usuariosRepository.findById(usuario_id)
             .then(usuario => {
+                if (!usuario) {
+                    throw new UserDoesNotExist(usuario_id)
+                }
+
                 return usuario;
             })
     }
-    obtenerPedidosUsuario(id) {
-        return PedidosService.obtenerPedidosPorUserId(id)
-            .then(pedidos => pedidos)
-        //TODO
+
+    obtenerPedidosUsuario(usuario_id) {
+        return this.obtenerUsuario(usuario_id)
+            .then(usuario => {
+                return PedidosService.obtenerPedidosPorIdUsuario(usuario.getId())
+                    .then(pedidos => pedidos)
+            })
     }
 
-    crearUsuario(nuevoUsuarioJson) {
-        const nuevoUsuario = UsuariosMapper.mapToUsuario(nuevoUsuarioJson)
-
-        return this.usuariosRepository.save(nuevoUsuario)
-            .then(nuevoUsuario=>nuevoUsuario)
+    obtenerNotificacionesUsuario(usuario_id) {
+        return this.obtenerUsuario(usuario_id)
+            .then(usuario => {
+                return NotificacionesService.obtenerNotificaciones(usuario.getId())
+                    .then(notificaciones => notificaciones)
+            })
     }
 
-    obtenerNotificaciones(userId){
-        return NotificacionesService.obtenerNotificaciones(userId)
-            .then(notificaciones => notificaciones)
+    crearUsuario(nuevo_usuario_json) {
+        const nuevo_usuario = UsuariosMapper.map(nuevo_usuario_json)
+
+        return this.usuariosRepository.save(nuevo_usuario)
+            .then(usuario => usuario)
     }
 }
 

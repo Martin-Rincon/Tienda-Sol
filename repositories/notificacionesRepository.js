@@ -38,7 +38,6 @@ class NotificacionesRepository {
             .then(notificaciones=>{
                 return notificaciones.filter(n => n.usuario_destino.id === Number(userId))
             })
-
     }
 }
 

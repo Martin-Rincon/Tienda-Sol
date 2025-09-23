@@ -1,6 +1,7 @@
 import { Categoria } from "../models/entities/categoria.js";
 import { Producto } from "../models/entities/producto.js";
 import {Usuario} from "../models/entities/usuario.js";
+import usuariosMapper from "./usuariosMapper.js";
 
 
 
@@ -14,7 +15,8 @@ class ProductosMapper{
     }
 
     mapToProductoObject(dataObjects){
-        const {vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos } = dataObjects
+        const { titulo, descripcion, categorias, precio, moneda, stock, fotos } = dataObjects
+        const vendedor = usuariosMapper.mapToUsuarioObject(dataObjects.vendedor)
         const producto = new Producto(vendedor, titulo, descripcion, categorias, precio, moneda, stock, fotos)
         producto.id = dataObjects.id
         return producto;

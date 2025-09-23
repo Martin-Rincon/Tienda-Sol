@@ -1,7 +1,7 @@
 import {Usuario} from "../models/entities/usuario.js";
 
 class UsuariosMapper {
-    mapToUsuario(usuarioJson) {
+    map(usuarioJson) {
         return new Usuario(usuarioJson.nombre,usuarioJson.email, usuarioJson.telefono, usuarioJson.tipo)
     }
     mapToUsuariosObject(dataObjects) {

@@ -12,14 +12,9 @@ router.get(path_usuarios + "/:id", (req, res, next) => {
     UsuariosController.obtenerUsuario(req, res, next)
 })
 
-
-
-
 router.get(path_usuarios + "/:id/notificaciones", (req, res,next) => {
-    UsuariosController.obtenerNotificaciones(req, res, next)
+    UsuariosController.obtenerNotificacionesUsuario(req, res, next)
 })
-
-
 
 router.get(path_usuarios + "/:id/pedidos", (req, res, next) => {
     UsuariosController.obtenerPedidosUsuario(req, res, next)
