@@ -20,7 +20,7 @@ if (existsSync(dataDir)) {
       writeFileSync(path.join(dataDir, file), "[]", "utf-8");
     }
   });
-  console.log("Archivos JSON reiniciados");
+  console.log("✅ Archivos JSON reiniciados");
 }
 
 console.log(`Environment: ${process.env.NODE_ENV}`);

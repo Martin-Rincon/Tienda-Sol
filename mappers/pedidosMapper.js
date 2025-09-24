@@ -7,6 +7,7 @@ import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist.js";
 import {Producto} from "../models/entities/producto.js";
 import {Usuario} from "../models/entities/usuario.js";
 import productosMapper from "./productosMapper.js";
+import {CambioEstadoPedido} from "../models/entities/cambioEstadoPedido.js";
 
 
 
@@ -35,6 +36,10 @@ class PedidosMapper{
         const comprador = UsuariosMapper.mapToUsuarioObject(dataObjects.comprador)
         const pedido = new Pedido(comprador, items, moneda, direccionEntrega)
         pedido.id = dataObjects.id
+        pedido.estado = dataObjects.estado
+        pedido.historial_estados = dataObjects.historial_estados.map(h =>
+            new CambioEstadoPedido(h.estado, pedido, UsuariosMapper.mapToUsuarioObject(h.usuario), h.motivo, new Date(h.fecha))
+        )
 
         return pedido
     }

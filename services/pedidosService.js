@@ -10,6 +10,8 @@ import DireccionesMapper from "../mappers/direccionesMapper.js";
 import {InvalidPedidoEstadoError} from "../errors/InvalidPedidoEstadoError.js";
 import {UserDoesNotExist} from "../errors/UserDoesNotExist.js";
 import {PedidoDoesNotExist} from "../errors/PedidoDoesNotExist.js";
+import {InvalidPedidoRolError} from "../errors/InvalidPedidoRolError.js";
+import {ProductoSinStockError} from "../errors/ProductoSinStockError.js";
 
 
 class PedidosService {
@@ -19,7 +21,7 @@ class PedidosService {
 
     obtenerPedido(pedido_id) {
         return this.pedidosRepository.findById(pedido_id)
-            .then(pedido => { // Caso exitoso: se conecta a la BD
+            .then(pedido => {
                 if (!pedido) {
                     throw new PedidoDoesNotExist(pedido_id)
                 }
@@ -35,6 +37,9 @@ class PedidosService {
                 if (!comprador) {
                     throw new CompradorDoesNotExist(comprador_id)
                 }
+                if(comprador.tipo !== "COMPRADOR"){
+                    throw new InvalidPedidoRolError(comprador_id)
+                }
 
                 return Promise.all(
                     nuevo_pedido_json.items.map(itemJson => {
@@ -42,6 +47,9 @@ class PedidosService {
                         .then(productoBuscado => {
                             if (!productoBuscado) {
                                 throw new ProductoDoesNotExist(itemJson.productoId);
+                            }
+                            if (!productoBuscado.estaDisponible(itemJson.cantidad)){
+                                throw new ProductoSinStockError(productoBuscado.id)
                             }
 
                             return new ItemPedido(productoBuscado, itemJson.cantidad, productoBuscado.getPrecio());
@@ -65,7 +73,7 @@ class PedidosService {
             .then(pedidos => pedidos)
     }
 
-    actualizarPedido(id_pedido, nuevo_estado_json) { //TODO:
+    actualizarPedido(id_pedido, nuevo_estado_json) {
         const usuario_id = nuevo_estado_json.usuarioId
         return UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario=>{

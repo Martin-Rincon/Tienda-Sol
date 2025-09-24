@@ -63,7 +63,11 @@ class PedidosRepository {
                 const pedido = pedidos[indice]
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)
                 pedidos[indice] = pedido
-                return pedido
+
+                return fs.writeFile(
+                    PedidosRepository.pedidosPath,
+                    JSON.stringify(pedidos)
+                ).then(() => pedido);
             })
 
     }

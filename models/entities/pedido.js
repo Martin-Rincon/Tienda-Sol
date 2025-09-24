@@ -7,15 +7,6 @@ export class Pedido {
     constructor(comprador, items, moneda, direccionEntrega) {
         this.id = null
         this.comprador = comprador
-
-        const productosSinStock = this.validarStockItems(items)  //TODO : hacerlo en service
-
-        if (productosSinStock.length > 0) {
-            const productos = productosSinStock.map(item => item.nombreProducto()).join(", ")
-
-            throw new Error("No se puede crear este pedido. No hay stock disponible para estos productos: " + productos)
-        }
-
         this.items = items
         this.total = this.calcularTotal()
         this.moneda = moneda
@@ -48,9 +39,6 @@ export class Pedido {
         this.agregarHistorialEstados(nuevo_cambioEstado)
     }
 
-    validarStockItems(items) {
-        return items.filter(item => !item.hayStockDisponible())
-    }
 
     agregarHistorialEstados(nuevoCambioEstado) {
         this.historial_estados.push(nuevoCambioEstado)
