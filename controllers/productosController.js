@@ -1,5 +1,6 @@
 import ProductoService from "../services/productoService.js";
-import { productoSchema2, showBodyErrors, validarIdParam } from "./validadores.js"
+import { showBodyErrors, validarIdParam } from "./validadores.js"
+import { productoSchema } from "./schemas/productoSchema.js";
 import { ProductoDoesNotExist } from "../errors/ProductoDoesNotExist.js";
 import ProductosDTOs from "../DTOs/productosDTO.js";
 
@@ -26,7 +27,7 @@ class ProductosController {
 
     crearProducto(req, res, next) {
         const body = req.body
-        const result_body = productoSchema2.safeParse(body)
+        const result_body = productoSchema.safeParse(body)
 
         if (!result_body.success) {
             return showBodyErrors(req, res, result_body)

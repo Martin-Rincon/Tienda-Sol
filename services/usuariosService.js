@@ -3,7 +3,6 @@ import PedidosService from './pedidosService.js';
 import UsuariosMapper   from "../mappers/usuariosMapper.js";
 import NotificacionesService from './notificacionesService.js';
 import {UserDoesNotExist} from "../errors/UserDoesNotExist.js";
-import {PedidoDoesNotExist} from "../errors/PedidoDoesNotExist.js";
 
 
 class UsuariosService {

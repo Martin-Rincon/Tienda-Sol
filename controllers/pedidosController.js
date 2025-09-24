@@ -1,5 +1,7 @@
 import PedidosService from "../services/pedidosService.js"
-import { cambioEstadoSchema, pedidoSchema, idTransform, validarIdParam, showBodyErrors } from "./validadores.js"
+import { idTransform, validarIdParam, showBodyErrors } from "./validadores.js"
+import { pedidoSchema } from "./schemas/pedidoSchema.js";
+import { cambioEstadoSchema } from "./schemas/cambioEstadoSchema.js";
 import PedidosDTOs from "../DTOs/pedidosDTOs.js";
 
 

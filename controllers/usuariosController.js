@@ -1,5 +1,6 @@
 import UsuariosService from "../services/usuariosService.js";
-import { usuarioSchema2, validarIdParam, showBodyErrors } from "./validadores.js"
+import { validarIdParam, showBodyErrors } from "./validadores.js"
+import { usuarioSchema } from "./schemas/usuarioSchema.js";
 import UsuariosDTOs from "../DTOs/usuariosDTO.js";
 import PedidosDTOs from "../DTOs/pedidosDTOs.js";
 import NotificacionesDTOs from "../DTOs/notificacionesDTOs.js";
@@ -36,7 +37,7 @@ class UsuariosController {
 
     crearUsuario(req, res, next) {
         const body = req.body
-        const result_body = usuarioSchema2.safeParse(body)
+        const result_body = usuarioSchema.safeParse(body)
 
         if (!result_body.success) {
             return showBodyErrors(req, res, result_body)

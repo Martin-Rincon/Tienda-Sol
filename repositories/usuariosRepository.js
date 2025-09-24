@@ -16,16 +16,16 @@ class UsuariosRepository {
             });
     }
 
-    findById(id) {
+    findById(usuario_id) {
         return this.getUsers()
             .then(usuarios => {
-                return usuarios.find((usuario) => usuario.id === Number(id))
+                return usuarios.find(usuario => usuario.id === Number(usuario_id))
             });
     }
 
     save(usuario) {
         return this.getUsers()
-            .then(usuarios =>{
+            .then(usuarios => {
                 usuario.id = usuarios.length === 0 ? 1 : usuarios.length + 1;
                 usuarios.push(usuario)
                 return fs.writeFile(
@@ -33,7 +33,6 @@ class UsuariosRepository {
                     JSON.stringify(usuarios)
                 ).then(() => usuario);
             });
-
         }
 }
 
