@@ -67,25 +67,29 @@ class PedidosService {
 
     actualizarPedido(id_pedido, nuevo_estado_json) { //TODO:
         const usuario_id = nuevo_estado_json.usuarioId
-        const usuario = UsuariosService.obtenerUsuario(usuario_id)
-        if(!usuario){
-            throw new UserDoesNotExist(usuario_id)
-        }
+        return UsuariosService.obtenerUsuario(usuario_id)
+            .then(usuario=>{
+                if(!usuario){
+                    throw new UserDoesNotExist(usuario_id)
+                }
+                return this.pedidosRepository.findById(id_pedido)
+                    .then(pedido =>{
+                        if(!pedido){
+                            throw new PedidoDoesNotExist(id_pedido)
+                        }
+                        if (pedido.estado === "ENVIADO" && nuevo_estado_json.estado === "CANCELADO") {
+                            throw new InvalidPedidoEstadoError()
+                        }
+                        return this.pedidosRepository.update(id_pedido, usuario, nuevo_estado_json.estado, nuevo_estado_json.motivo)
+                            .then(pedido_actualizado=> {
+                                NotificacionesService.crearNotificacion(pedido_actualizado)
+                                return pedido_actualizado
+                            })
 
-        const pedido = this.pedidosRepository.findById(id_pedido)
-        if(!pedido){
-            throw new PedidoDoesNotExist(id_pedido)
-        }
-        if (pedido.estado === "ENVIADO" && nuevo_estado_json.estado === "CANCELADO") {
-            throw new InvalidPedidoEstadoError()
-        }
+                    })
 
-        const pedido_actualizado = this.pedidosRepository.update(id_pedido, usuario, nuevo_estado_json.estado, nuevo_estado_json.motivo)
-        if (pedido_actualizado){
-            NotificacionesService.crearNotificacion(pedido_actualizado)
-        }
+            })
 
-        return pedido_actualizado
     }
 
     eliminarPedido(pedido_id) {

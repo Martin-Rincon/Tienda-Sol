@@ -41,7 +41,7 @@ class PedidosController {
         const id_pedido = result_id.data
         const nuevo_estado_json = result_body.data
         PedidosService.actualizarPedido(id_pedido, nuevo_estado_json)
-            .then(pedidoActualizado => res.status(200).json(PedidosDTOs.pedidoToDTO(pedidoActualizado)))
+            .then(pedidoActualizado => res.status(200).json(PedidosDTOs.pedidoActualizadoOutPutDTO(pedidoActualizado)))
             .catch(next)
     }
 

@@ -54,14 +54,18 @@ class PedidosRepository {
     }
 
     update(idPedido, usuario, nuevoEstado, motivo,) {
-        const indice = this.pedidos.findIndex(p => p.id === idPedido);
-        if (indice === -1) {
-            return null
-        }
-        const pedido = this.pedidos[indice]
-        pedido.actualizarEstado(nuevoEstado, usuario, motivo)
-        this.pedidos[indice] = pedido
-        return pedido
+        return this.getPedidos()
+            .then(pedidos =>{
+                const indice = pedidos.findIndex(p => p.id === Number(idPedido));
+                if (indice === -1) {
+                    return null
+                }
+                const pedido = pedidos[indice]
+                pedido.actualizarEstado(nuevoEstado, usuario, motivo)
+                pedidos[indice] = pedido
+                return pedido
+            })
+
     }
 }
 
