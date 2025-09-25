@@ -16,11 +16,6 @@ class PedidosMapper{
         return dataObjects.map(this.mapToPedidoObject);
     }
 
-
-
-
-
-
     mapToPedidoObject(dataObjects) {
         const { moneda, direccionEntrega } = dataObjects
 

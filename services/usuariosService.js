@@ -31,10 +31,8 @@ class UsuariosService {
 
     obtenerNotificacionesUsuario(usuario_id) {
         return this.obtenerUsuario(usuario_id)
-            .then(usuario => {
-                return NotificacionesService.obtenerNotificaciones(usuario.getId())
-                    .then(notificaciones => notificaciones)
-            })
+            .then(usuario => NotificacionesService.obtenerNotificaciones(usuario.getId()))
+            .then(notificaciones => notificaciones)
     }
 
     crearUsuario(nuevo_usuario_json) {
