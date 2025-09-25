@@ -2,10 +2,6 @@
 import {Pedido} from "../models/entities/pedido.js"
 import UsuariosMapper from "./usuariosMapper.js";
 import {ItemPedido} from "../models/entities/itemPedido.js";
-import ProductosService from "../services/productoService.js";
-import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist.js";
-import {Producto} from "../models/entities/producto.js";
-import {Usuario} from "../models/entities/usuario.js";
 import productosMapper from "./productosMapper.js";
 import {CambioEstadoPedido} from "../models/entities/cambioEstadoPedido.js";
 

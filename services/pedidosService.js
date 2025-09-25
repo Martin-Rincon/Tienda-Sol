@@ -1,6 +1,6 @@
 import PedidosRepository from "../repositories/pedidosRepository.js"
 import { ItemPedido } from "../models/entities/itemPedido.js"
-import ProductosService from "./productoService.js";
+import ProductosService from "./productosService.js";
 import UsuariosService from "./usuariosService.js"
 import PedidosMapper from "../mappers/pedidosMapper.js";
 import NotificacionesService from "./notificacionesService.js";
@@ -14,7 +14,7 @@ import {InvalidPedidoRolError} from "../errors/InvalidPedidoRolError.js";
 import {ProductoSinStockError} from "../errors/ProductoSinStockError.js";
 
 
-class PedidosService {
+export class PedidosService {
     constructor() {
         this.pedidosRepository = new PedidosRepository()
     }
@@ -103,6 +103,13 @@ class PedidosService {
     eliminarPedido(pedido_id) {
         return this.pedidosRepository.deleteById(pedido_id)
     }
+    /*
+    static instance() {
+        if (!PedidosService.singleton) {
+            PedidosService.singleton = new PedidosService();
+        }
+        return PedidosService.singleton;
+    }*/
 }
 
 

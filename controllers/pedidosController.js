@@ -1,12 +1,13 @@
-import PedidosService from "../services/pedidosService.js"
 import { idTransform, validarIdParam, showBodyErrors } from "./validadores.js"
 import { pedidoSchema } from "./schemas/pedidoSchema.js";
 import { cambioEstadoSchema } from "./schemas/cambioEstadoSchema.js";
 import PedidosDTOs from "../DTOs/pedidosDTOs.js";
+import PedidosService from "../services/pedidosService.js";
 
 
 
-class PedidosController {
+export class PedidosController {
+
     obtenerPedido(req, res, next) {
         const pedido_id = validarIdParam(req, res, next)
 
@@ -52,6 +53,15 @@ class PedidosController {
             .then(pedidoEliminado => res.status(200).json(PedidosDTOs.pedidoToDTO(pedidoEliminado)))
             .catch(next)
     }
+
+    /*
+    static instance() {
+        if (!PedidosController.singleton) {
+            PedidosController.singleton = new PedidosController();
+        }
+        return PedidosController.singleton;
+    }
+    */
 }
 
 export default new PedidosController();

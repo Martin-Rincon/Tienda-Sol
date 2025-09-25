@@ -43,6 +43,15 @@ class UsuariosService {
         return this.usuariosRepository.save(nuevo_usuario)
             .then(usuario => usuario)
     }
+    /*
+    static instance() {
+        if (!UsuariosService.singleton) {
+            UsuariosService.singleton = new UsuariosService();
+        }
+        return UsuariosService.singleton;
+    }
+    */
+
 }
 
-export default new UsuariosService()
+export default new UsuariosService();

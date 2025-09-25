@@ -20,3 +20,6 @@ Errores feos, con throw sin try catch ni middleware, agregar Middleware
 Mover lógica al service, que Producto no tenga logica de stock
 Devuelven el modelo de negocio en las respuestas, tener un modelo para las API
 Manejen las direcciones dentro del usuario
+
+//por ahora hacemos el patch directo para actualizar el pedido haciendo un patch "/pedidos/id",
+// mas adelante si hay otro tipo de patch para el pedido, volver a este path "/:id/estadoPedido"

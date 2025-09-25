@@ -7,9 +7,10 @@ import { UserDoesNotExist } from "../errors/UserDoesNotExist.js";
 
 
 
-class ProductoService {
+class ProductosService {
     constructor() {
         this.productoRepository = new ProductosRepository()
+
     }
 
     obtenerProducto(producto_id) {
@@ -32,9 +33,14 @@ class ProductoService {
                 return this.productoRepository.save(nuevo_producto)
                     .then(() => nuevo_producto)
             })
-
-
     }
+    /*
+    static instance() {
+        if (!ProductosService.singleton) {
+            ProductosService.singleton = new ProductosService();
+        }
+        return ProductosService.singleton;
+    }*/
 }
 
-export default new ProductoService()
+export default new ProductosService();

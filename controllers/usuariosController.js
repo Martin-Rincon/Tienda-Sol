@@ -5,24 +5,21 @@ import UsuariosDTOs from "../DTOs/usuariosDTO.js";
 import PedidosDTOs from "../DTOs/pedidosDTOs.js";
 import NotificacionesDTOs from "../DTOs/notificacionesDTOs.js";
 
-
 class UsuariosController {
-    constructor() {
-        this.usuariosService = UsuariosService;
-    }
 
     obtenerUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        this.usuariosService.obtenerUsuario(usuario_id)
+        UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario => res.status(200).json(UsuariosDTOs.usuarioToDTO(usuario)))
-            .catch(next);
+            .catch(next)
+
     }
 
     obtenerNotificacionesUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        this.usuariosService.obtenerNotificacionesUsuario(usuario_id)
+        UsuariosService.obtenerNotificacionesUsuario(usuario_id)
             .then(notificaciones => res.status(200).json(NotificacionesDTOs.notificacionesToDTO(notificaciones)))
             .catch(next)
     }
@@ -30,7 +27,7 @@ class UsuariosController {
     obtenerPedidosUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        this.usuariosService.obtenerPedidosUsuario(usuario_id)
+        UsuariosService.obtenerPedidosUsuario(usuario_id)
             .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
             .catch(next)
     }
@@ -43,11 +40,20 @@ class UsuariosController {
             return showBodyErrors(req, res, result_body)
         }
 
-        this.usuariosService.crearUsuario(result_body.data)
+        UsuariosService.crearUsuario(result_body.data)
             .then(usuario_creado => res.status(201).json(UsuariosDTOs.usuarioToDTO(usuario_creado)))
             .catch(next)
     }
+    /*
+    static instance() {
+        if (!UsuariosController.singleton) {
+            UsuariosController.singleton = new UsuariosController();
+        }
+        return UsuariosController.singleton;
+    }
+    */
+
 }
 
-
 export default new UsuariosController();
+

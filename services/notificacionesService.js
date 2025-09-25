@@ -18,6 +18,13 @@ class NotificacionesService{
         return this.notificacionesRepository.findByUserId(usuario_id)
             .then(notificaciones => notificaciones)
     }
+    /*
+    static instance() {
+        if (!NotificacionesService.singleton) {
+            NotificacionesService.singleton = new NotificacionesService();
+        }
+        return NotificacionesService.singleton;
+    }*/
 }
 
 export default new NotificacionesService()
