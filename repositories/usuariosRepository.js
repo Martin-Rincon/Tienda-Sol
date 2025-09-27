@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import UsuariosMapper from "../mappers/usuariosMapper.js";
 
+
+
 class UsuariosRepository {
     static usuariosPath = path.join("data", "usuarios.json");
 
@@ -46,5 +48,3 @@ class UsuariosRepository {
 */
 
 export default UsuariosRepository
-
-

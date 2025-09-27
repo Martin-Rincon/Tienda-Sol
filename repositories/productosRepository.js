@@ -1,7 +1,8 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-
 import ProductosMapper from "../mappers/productosMapper.js";
+
+
 
 class ProductosRepository {
     static productosPath = path.join("data", "productos.json");
@@ -16,7 +17,6 @@ class ProductosRepository {
                 return productos;
             });
     }
-
 
     findById(id) {
         return this.getProductos()
@@ -35,7 +35,6 @@ class ProductosRepository {
                     JSON.stringify(productos)
                 ).then(() => producto);
             });
-
     }
 }
 

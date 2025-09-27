@@ -1,7 +1,8 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import ProductosMapper from "../mappers/productosMapper.js";
 import PedidosMapper from "../mappers/pedidosMapper.js";
+
+
 
 class PedidosRepository {
     static pedidosPath = path.join("data", "pedidos.json");
@@ -19,10 +20,8 @@ class PedidosRepository {
 
     findById(id) {
         return this.getPedidos()
-            .then(pedidos => {
-                return pedidos.find(pedido => pedido.id === Number(id))
-            })
-
+            .then(pedidos =>
+                pedidos.find(pedido => pedido.id === Number(id)))
     }
 
     save(pedido) {
@@ -72,5 +71,6 @@ class PedidosRepository {
 
     }
 }
+
 
 export default PedidosRepository

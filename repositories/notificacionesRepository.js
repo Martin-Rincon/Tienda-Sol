@@ -1,13 +1,13 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import PedidosMapper from "../mappers/pedidosMapper.js";
 import NotificacionesMapper from "../mappers/notificacionesMapper.js";
+
+
 
 class NotificacionesRepository {
     static notificacionesPath = path.join("data", "notificaciones.json");
 
     getNotifications(){
-
         return fs.readFile(NotificacionesRepository.notificacionesPath)
             .then(data => {
                 const dataObjects = JSON.parse(data);
@@ -16,8 +16,6 @@ class NotificacionesRepository {
 
                 return notificaciones;
             });
-
-
     }
 
     save(notificacion) {
@@ -30,14 +28,12 @@ class NotificacionesRepository {
                     JSON.stringify(notificaciones)
                 )
             });
-
     }
 
     findByUserId(userId) {
         return this.getNotifications()
-            .then(notificaciones=>{
-                return notificaciones.filter(n => n.usuario_destino.id === Number(userId))
-            })
+            .then(notificaciones=>
+                notificaciones.filter(n => n.usuario_destino.id === Number(userId)))
     }
 }
 
