@@ -1,43 +1,16 @@
-import path from "node:path";
 import fs from "node:fs/promises";
 import PedidosMapper from "../mappers/pedidosMapper.js";
+import {Repository} from "./repository.js";
 
 
 
-class PedidosRepository {
-    static pedidosPath = path.join("data", "pedidos.json");
-
-    getPedidos(){
-        return fs.readFile(PedidosRepository.pedidosPath)
-            .then(data => {
-                const dataObjects = JSON.parse(data);
-
-                let pedidos = PedidosMapper.mapToPedidosObject(dataObjects);
-
-                return pedidos;
-            });
-    }
-
-    findById(id) {
-        return this.getPedidos()
-            .then(pedidos =>
-                pedidos.find(pedido => pedido.id === Number(id)))
-    }
-
-    save(pedido) {
-        return this.getPedidos()
-            .then(pedidos=>{
-                pedido.id = pedidos.length === 0 ? 1 : pedidos.length + 1;
-                pedidos.push(pedido)
-                return fs.writeFile(
-                    PedidosRepository.pedidosPath,
-                    JSON.stringify(pedidos))
-                    .then(()=>pedido)}
-            );
+class PedidosRepository extends Repository{
+    constructor() {
+        super("pedidos.json", (data)=>PedidosMapper.mapToPedidosObject(data));
     }
 
     findByUserId(userId) {
-        return this.getPedidos()
+        return this.getAll()
             .then(pedidos =>{
                 return pedidos.filter(p => p.comprador.id === Number(userId))
             })
@@ -53,7 +26,7 @@ class PedidosRepository {
     }
 
     update(idPedido, usuario, nuevoEstado, motivo,) {
-        return this.getPedidos()
+        return this.getAll()
             .then(pedidos =>{
                 const indice = pedidos.findIndex(p => p.id === Number(idPedido));
                 if (indice === -1) {
@@ -64,11 +37,11 @@ class PedidosRepository {
                 pedidos[indice] = pedido
 
                 return fs.writeFile(
-                    PedidosRepository.pedidosPath,
+                    this.filePath,
                     JSON.stringify(pedidos)
                 ).then(() => pedido);
             })
-
+        //TODO
     }
 }
 

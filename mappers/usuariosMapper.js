@@ -7,6 +7,7 @@ class UsuariosMapper {
     map(usuarioJson) {
         return new Usuario(usuarioJson.nombre,usuarioJson.email, usuarioJson.telefono, usuarioJson.tipo)
     }
+
     mapToUsuariosObject(dataObjects) {
         return dataObjects.map(this.mapToUsuarioObject);
     }
