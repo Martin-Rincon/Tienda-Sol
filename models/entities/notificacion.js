@@ -1,4 +1,14 @@
-import { Usuario } from "./usuario.js"
+import mongoose from "mongoose";
+
+
+const notificacionSchema = new mongoose.Schema({
+    usuario_destino: { type: String, required: true },
+    mensaje: { type: String, required: true },
+    fecha_alta: { type: Date, default: Date.now, required: true },
+    fecha_leida: { type: Date , required: false },
+    leida: { type: String,  default: false, required: true},
+}, {timestamps : true, collection : "Notificaciones"})
+
 
 export class Notificacion {
     constructor(usuarioDestino, mensaje) {
@@ -11,13 +21,11 @@ export class Notificacion {
     }
 
 
-
-    getUsuarioDestinoId() {
-        return this.usuario_destino.getId()
-    }
-
     marcarComoLeida() {
         this.leida = true
         this.fecha_leida = new Date()
     }
 }
+
+notificacionSchema.loadClass(Notificacion)
+export const NotificationModel = mongoose.model("Notificacion", notificacionSchema)

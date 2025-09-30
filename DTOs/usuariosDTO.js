@@ -1,6 +1,7 @@
 class UsuariosDTOs {
     usuarioToDTO(usuario) {
         return {
+            "id": usuario.id,
             "nombre": usuario.nombre,
             "email": usuario.email,
             "telefono": usuario.telefono,

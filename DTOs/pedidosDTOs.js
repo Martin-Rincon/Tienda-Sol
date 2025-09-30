@@ -1,6 +1,7 @@
 class PedidosDTOs {
     pedidoToDTO(pedido) {
         return {
+            "id": pedido.id,
             "comprador": pedido.compradorId,
             "items": pedido.items,
             "total": pedido.total,
@@ -15,7 +16,7 @@ class PedidosDTOs {
 
     pedidoActualizadoOutPutDTO(pedido){
         return {
-            "comprador": pedido.comprador.getId(),
+            "comprador": pedido.comprador._id,
             "pedidoId" : pedido.id,
             "estado": pedido.estado,
             "historial_estados": pedido.historial_estados

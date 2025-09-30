@@ -6,13 +6,20 @@ import ProductosDTOs from "../DTOs/productosDTO.js";
 
 
 
- class ProductosController {
+class ProductosController {
 
     obtenerProducto(req, res, next) {
         const producto_id = validarIdParam(req, res)
 
         ProductosService.obtenerProducto(producto_id)
             .then(productoBuscado => {res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado))})
+            .catch(next)
+    }
+
+    obtenerProductosPaginado(req, res, next) {
+        const filtros = req.query
+        ProductosService.obtenerProductosPaginado(filtros)
+            .then(productos => {res.status(200).json(ProductosDTOs.productosToDTO(productos))})
             .catch(next)
     }
 

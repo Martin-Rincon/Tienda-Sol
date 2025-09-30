@@ -13,6 +13,8 @@ router.route("/:id")
     })
 
 router.route("/")
+    .get((req, res, next)=>
+        ProductosController.obtenerProductosPaginado(req, res, next))
     .post((req, res, next) => {
         ProductosController.crearProducto(req, res, next)
 })
