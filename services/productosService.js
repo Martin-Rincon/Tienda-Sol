@@ -32,7 +32,6 @@ class ProductosService {
                 const categorias = CategoriaMapper.map(nuevo_producto_json.categorias) //
                 const nuevo_producto = ProductosMapper.map(nuevo_producto_json, vendedor, categorias)
                 return this.productosRepository.save(nuevo_producto)})
-            .then(nuevo_producto => nuevo_producto) // TODO: SACAR
     }
 }
 

@@ -32,5 +32,5 @@ export function showBodyErrors(req, res, result_body) {
         message: e.message
     }));
 
-    res.status(400).json({errores})
+    return res.status(400).json({errores})
 }

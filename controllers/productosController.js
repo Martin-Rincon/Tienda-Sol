@@ -1,7 +1,6 @@
 import ProductosService from "../services/productosService.js";
 import { showBodyErrors, validarIdParam } from "./validadores.js"
 import { productoSchema } from "./schemas/productoSchema.js";
-import { ProductoDoesNotExist } from "../errors/ProductoDoesNotExist.js";
 import ProductosDTOs from "../DTOs/productosDTO.js";
 
 
@@ -12,7 +11,7 @@ class ProductosController {
         const producto_id = validarIdParam(req, res)
 
         ProductosService.obtenerProducto(producto_id)
-            .then(productoBuscado => {res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado))})
+            .then(productoBuscado => res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado)))
             .catch(next)
     }
 

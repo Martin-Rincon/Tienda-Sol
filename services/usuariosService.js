@@ -20,20 +20,17 @@ class UsuariosService {
     obtenerPedidosUsuario(usuario_id) {
         return this.obtenerUsuario(usuario_id)
             .then(usuario => PedidosService.obtenerPedidosPorIdUsuario(usuario._id))
-            .then(pedidos => pedidos)// TODO: SACAR
+
     }
 
     obtenerNotificacionesUsuario(usuario_id) {
         return this.obtenerUsuario(usuario_id)
             .then(usuario => NotificacionesService.obtenerNotificaciones(usuario._id))
-            .then(notificaciones => notificaciones) // TODO: SACAR
     }
 
     crearUsuario(nuevo_usuario_json) {
         const nuevo_usuario = UsuariosMapper.map(nuevo_usuario_json)
-
         return this.usuariosRepository.save(nuevo_usuario)
-            .then(usuario => usuario) // TODO: SACAR
     }
 }
 

@@ -16,7 +16,7 @@ export class PedidosController {
             .catch(next) //TODO: SACAR
     }
 
-    crearPedido(req, res,next) {
+    crearPedido(req, res, next) {
         const result_body = pedidoSchema.safeParse(req.body)
 
         if (!result_body.success) {
@@ -33,9 +33,9 @@ export class PedidosController {
         const result_body = cambioEstadoSchema.safeParse(req.body)
 
         if (!result_body.success) {
-            return showBodyErrors(result_body)
+            return showBodyErrors(req, res, result_body)
         }
-        else if (result_id.error) {
+        if (result_id.error) {
             return res.status(400).json(result_body.error.issues)
         }
 

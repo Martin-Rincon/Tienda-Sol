@@ -32,3 +32,4 @@ connect()
       console.error("❌ No se pudo conectar a MongoDB:", err);
       process.exit(1); // corta el proceso si no hay DB
     });
+
