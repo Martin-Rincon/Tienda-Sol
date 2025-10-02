@@ -16,10 +16,15 @@ class ProductosService {
         return this.productosRepository.findbyPage(filtros)
             .then(producto => ProductosValidator.validarProducto(producto))
     }
+    obtenerProductosPaginadoPorUsuario() {}
 
     obtenerProducto(producto_id) {
         return this.productosRepository.findById(producto_id)
             .then(producto => ProductosValidator.validarProducto(producto))
+    }
+
+    obtenerProductosUsuario(){
+
     }
 
     // TODO: REDUCIR

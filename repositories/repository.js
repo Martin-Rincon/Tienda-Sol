@@ -9,13 +9,9 @@ export class Repository {
 
     findById(object_id) {
         return this.model.findById(object_id)
-            .then(objeto => objeto)
     }
 
     save(object) {
         return this.model.create(object)
-            .then(object => object)
     }
-
-
 }

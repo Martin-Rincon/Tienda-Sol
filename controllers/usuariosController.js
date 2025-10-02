@@ -4,6 +4,7 @@ import { usuarioSchema } from "./schemas/usuarioSchema.js";
 import UsuariosDTOs from "../DTOs/usuariosDTO.js";
 import PedidosDTOs from "../DTOs/pedidosDTOs.js";
 import NotificacionesDTOs from "../DTOs/notificacionesDTOs.js";
+import ProductosDTOs from "../DTOs/productosDTO.js"
 
 
 
@@ -31,6 +32,14 @@ class UsuariosController {
         UsuariosService.obtenerPedidosUsuario(usuario_id)
             .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
             .catch(next)
+    }
+
+    obtenerProductosUsuario(req, res, next) {
+        const usuario_id = validarIdParam(req, res)
+        const filtros = [req.query.precio_minimo, req.query.precio_maximo, req.query.nombre, req.query.categoria, req.query.descripcion]
+
+        UsuariosService.obtenerProductosUsuario(usuario_id, filtros)
+            .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))
     }
 
     crearUsuario(req, res, next) {

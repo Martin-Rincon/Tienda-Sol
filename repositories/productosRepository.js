@@ -18,9 +18,18 @@ class ProductosRepository  extends Repository {
             .skip((page - 1) * limit)
             .sort(sortMethod(sort))
     }
-    //TODO el producto mas vendido
+
+    findByMostSold() {
+        return this.model.findOne()
+            .sort({cantVentas: -1})
+    } //mas vendido
+
+    findMostSoldByPage(filtros) {
+        const{page=1,limit=3,maxPrice,minPrice}=filtros;
+        return this.model.find(obtenerRango(minPrice,maxPrice))
+            .sort({cantVentas: - 1})
+            .skip((page - 1)* limit)
+    }//productos mas vendidos por paginacion
 }
-
-
 
 export default ProductosRepository

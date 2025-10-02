@@ -10,10 +10,10 @@ export const itemOrderSchema = new mongoose.Schema({
 }, { _id: false })
 
 export class ItemPedido {
-    constructor(producto, cantidad, precioUnitario) {
+    constructor(producto, cantidad) {
         this.producto = producto
         this.cantidad = cantidad
-        this.precio_unitario = precioUnitario
+        this.precio_unitario = producto.precio
     }
 
     subtotal() {

@@ -12,7 +12,7 @@ const productSchema = new mongoose.Schema({
     moneda: {type : String, required : true},
     stock: {type : Number, required : true},
     fotos: [{type : String, required : true}],
-    activo: {type : Boolean, require : true}
+    activo: {type : Boolean, require : true},
 }, {timestamps : true, collection : "Productos"})
 
 
@@ -27,10 +27,6 @@ export class Producto {
         this.stock = stock
         this.fotos = fotos
         this.activo = true
-    }
-
-    getIdVendedor() {
-        return this.vendedor._id()
     }
 
     getPrecio() {

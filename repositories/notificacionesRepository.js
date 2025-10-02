@@ -10,7 +10,6 @@ class NotificacionesRepository extends Repository {
 
     findByUserId(userId) {
         return this.model.find({usuario_destino : userId})
-            .then(notificaciones => notificaciones)
     }
 }
 

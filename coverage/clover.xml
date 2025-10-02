@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1759416290281" clover="3.2.0">
+  <project timestamp="1759416290281" name="All files">
+    <metrics statements="28" coveredstatements="26" conditionals="2" coveredconditionals="2" methods="9" coveredmethods="7" elements="39" coveredelements="35" complexity="0" loc="28" ncloc="28" packages="1" files="3" classes="3"/>
+    <file name="categoria.js" path="C:\Users\Karina\Desktop\Desarrollo de software\Tienda sol\2025-2c-backend-grupo-08\models\entities\categoria.js">
+      <metrics statements="2" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <line num="5" count="1" type="stmt"/>
+      <line num="11" count="0" type="stmt"/>
+    </file>
+    <file name="producto.js" path="C:\Users\Karina\Desktop\Desarrollo de software\Tienda sol\2025-2c-backend-grupo-08\models\entities\producto.js">
+      <metrics statements="18" coveredstatements="17" conditionals="2" coveredconditionals="2" methods="7" coveredmethods="6"/>
+      <line num="6" count="1" type="stmt"/>
+      <line num="21" count="7" type="stmt"/>
+      <line num="22" count="7" type="stmt"/>
+      <line num="23" count="7" type="stmt"/>
+      <line num="24" count="7" type="stmt"/>
+      <line num="25" count="7" type="stmt"/>
+      <line num="26" count="7" type="stmt"/>
+      <line num="27" count="7" type="stmt"/>
+      <line num="28" count="7" type="stmt"/>
+      <line num="29" count="7" type="stmt"/>
+      <line num="33" count="0" type="stmt"/>
+      <line num="37" count="1" type="stmt"/>
+      <line num="41" count="2" type="stmt"/>
+      <line num="45" count="3" type="cond" truecount="2" falsecount="0"/>
+      <line num="49" count="1" type="stmt"/>
+      <line num="53" count="1" type="stmt"/>
+      <line num="57" count="1" type="stmt"/>
+      <line num="58" count="1" type="stmt"/>
+    </file>
+    <file name="usuario.js" path="C:\Users\Karina\Desktop\Desarrollo de software\Tienda sol\2025-2c-backend-grupo-08\models\entities\usuario.js">
+      <metrics statements="8" coveredstatements="8" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <line num="4" count="2" type="stmt"/>
+      <line num="15" count="1" type="stmt"/>
+      <line num="16" count="1" type="stmt"/>
+      <line num="17" count="1" type="stmt"/>
+      <line num="18" count="1" type="stmt"/>
+      <line num="19" count="1" type="stmt"/>
+      <line num="23" count="2" type="stmt"/>
+      <line num="24" count="2" type="stmt"/>
+    </file>
+  </project>
+</coverage>

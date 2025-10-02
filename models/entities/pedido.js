@@ -34,10 +34,6 @@ export class Pedido {
         return this.estado
     }
 
-    getCompradorId() {
-        return this.comprador.getId()
-    }
-
     calcularTotal() {
         return this.items.reduce((acumulador, item) => acumulador + item.subtotal(), 0)
     }

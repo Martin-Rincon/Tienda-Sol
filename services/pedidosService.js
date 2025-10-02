@@ -34,7 +34,7 @@ export class PedidosService {
                             ProductosValidator.validarProducto(productoBuscado)
                             ProductosValidator.validarStock(productoBuscado, itemJson.cantidad)
 
-                            return new ItemPedido(productoBuscado, itemJson.cantidad, productoBuscado.getPrecio());
+                            return new ItemPedido(productoBuscado, itemJson.cantidad);
                         })
                 }))
                     // ItemsPedidoMapper.mapAll(nuevo_pedido_json.items)
@@ -51,8 +51,8 @@ export class PedidosService {
 
     obtenerPedidosPorIdUsuario(usuario_id) {
         return this.pedidosRepository.findByUserId(usuario_id)
-            .then(pedidos => pedidos)
     }
+
 
     actualizarPedido(id_pedido, nuevo_estado_json) {
         const usuario_id = nuevo_estado_json.usuarioId

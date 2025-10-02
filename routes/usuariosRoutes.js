@@ -22,6 +22,11 @@ router.route("/:id/pedidos")
         UsuariosController.obtenerPedidosUsuario(req, res, next)
     })
 
+router.route("/:id/productos")
+    .get((req, res, next) => {
+        UsuariosController.obtenerProductosUsuario(req, res, next)
+    })
+
 router.route("/")
     .post((req, res, next) => {
         UsuariosController.crearUsuario(req, res, next)
