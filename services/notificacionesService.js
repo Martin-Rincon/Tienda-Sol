@@ -2,7 +2,6 @@ import NotificacionesRepository from "../repositories/notificacionesRepository.j
 import { FactoryNotificacion } from "../models/entities/factoryNotificacion.js";
 
 
-
 class NotificacionesService{
     constructor() {
         this.notificacionesRepository = new NotificacionesRepository()
@@ -14,10 +13,14 @@ class NotificacionesService{
         this.notificacionesRepository.save(nueva_notificacion)
     }
 
-    obtenerNotificaciones(usuario_id) {
-        return this.notificacionesRepository.findByUserId(usuario_id)
-            .then(notificaciones => notificaciones)
+    obtenerNotificaciones(usuario_id, filtros) {
+        return this.notificacionesRepository.findByUserId(usuario_id, filtros)
     }
+
+    leerNotificacion(notificacion_id) {
+        return this.notificacionesRepository.readNotification(notificacion_id)
+    }
+
     /*
     static instance() {
         if (!NotificacionesService.singleton) {

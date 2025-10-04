@@ -1,6 +1,6 @@
-import NotificacionesController from "controllers/notificacionesController.js"
+import NotificacionesController from "../controllers/notificacionesController.js"
 import express from "express";
-import  errorHandler from "middlewares/errorHandler.js"
+import {errorHandler} from "../middlewares/errorHandler.js"
 
 const router = express.Router()
 

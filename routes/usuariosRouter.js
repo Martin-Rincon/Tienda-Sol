@@ -1,6 +1,7 @@
 import UsuariosController from "../controllers/usuariosController.js"
 import express from "express"
 import {errorHandler} from "../middlewares/errorHandler.js";
+import {queryParamsHandler} from "../middlewares/queryParamsHandler.js";
 
 
 
@@ -13,11 +14,7 @@ router.route("/:id")
     })
 
 router.route("/:id/notificaciones")
-    .get(UsuariosController.obtenerNotificacionesUsuario)
-
-router.route("/:id/notificaciones/leidas")
-    .get(UsuariosController.obtenerNotificacionesUsuario)
-
+    .get(queryParamsHandler, UsuariosController.obtenerNotificacionesUsuario)
 
 router.route("/:id/pedidos")
     .get((req, res, next) => {

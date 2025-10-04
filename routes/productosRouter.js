@@ -1,7 +1,7 @@
 import  ProductosController from "../controllers/productosController.js"
 import express from "express"
 import {errorHandler} from "../middlewares/errorHandler.js";
-import {productsParametersHandler} from "../middlewares/productsParametersHandler.js";
+import {queryParamsHandler} from "../middlewares/queryParamsHandler.js";
 
 
 
@@ -12,7 +12,7 @@ router.route("/:id")
     .get(ProductosController.obtenerProducto)
 
 router.route("/")
-    .get(productsParametersHandler, ProductosController.obtenerProductosPaginado)
+    .get(queryParamsHandler, ProductosController.obtenerProductosPaginado)
     .post(ProductosController.crearProducto)
 
 

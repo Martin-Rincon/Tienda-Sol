@@ -1,4 +1,4 @@
-export function productsParametersHandler(req, res, next) {
+export function queryParamsHandler(req, res, next) {
     req.page = parsePage(req)
     req.filters = parseFilters(req)
     req.sort = parseSort(req)
@@ -41,6 +41,10 @@ function parseFilters(req) {
 
     if (req.query.categorias) {
         filtros["categorias.nombre"] = { $all: req.query.categorias.split(",") };
+    }
+
+    if (req.query.leida) {
+        filtros.leida = req.query.leida === "true"
     }
 
 

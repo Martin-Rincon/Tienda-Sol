@@ -2,17 +2,16 @@ import mongoose from "mongoose";
 
 
 const notificacionSchema = new mongoose.Schema({
-    usuario_destino: { type: String, required: true },
+    usuario_destino: {type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true},
     mensaje: { type: String, required: true },
     fecha_alta: { type: Date, default: Date.now, required: true },
     fecha_leida: { type: Date , required: false },
-    leida: { type: String,  default: false, required: true},
+    leida: { type: Boolean,  default: false, required: true},
 }, {timestamps : true, collection : "Notificaciones"})
 
 
 export class Notificacion {
     constructor(usuarioDestino, mensaje) {
-        this.id = null
         this.usuario_destino = usuarioDestino
         this.mensaje = mensaje
         this.fecha_alta = new Date()

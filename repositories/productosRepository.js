@@ -20,7 +20,7 @@ class ProductosRepository  extends Repository {
     findbyMostSold(page, limitPerPage){
         const skip = (page-1)*(limitPerPage)
         return this.model.aggregate([
-            {$lookup:{
+            { $lookup:{
                     from: "Pedidos",
                     let: { productoId: "$_id" },
                     pipeline: [
@@ -44,14 +44,10 @@ class ProductosRepository  extends Repository {
                     categorias: 1,
                     precio: 1,
                     moneda: 1,
-                    stock: 1,
                     fotos: 1
                 }
             }
         ])
-
-
-
     }
 
     findMostSoldByPage(filtros) {

@@ -21,7 +21,7 @@ class UsuariosController {
     obtenerNotificacionesUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        UsuariosService.obtenerNotificacionesUsuario(usuario_id)
+        UsuariosService.obtenerNotificacionesUsuario(usuario_id, req.filters)
             .then(notificaciones => res.status(200).json(NotificacionesDTOs.notificacionesToDTO(notificaciones)))
             .catch(next)
     }
