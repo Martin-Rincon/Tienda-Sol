@@ -7,13 +7,14 @@ const productSchema = new mongoose.Schema({
     vendedor: {type : mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true},
     titulo: {type : String, required : true},
     descripcion: {type : String ,required : true},
-    categoria: [categorySchema],
+    categorias: [categorySchema],
     precio: {type: Number , default: 0},
     moneda: {type : String, required : true},
     stock: {type : Number, required : true},
     fotos: [{type : String, required : true}],
     activo: {type : Boolean, require : true},
 }, {timestamps : true, collection : "Productos"})
+
 
 
 export class Producto {

@@ -13,9 +13,11 @@ router.route("/:id")
     })
 
 router.route("/:id/notificaciones")
-    .get((req, res, next) => {
-        UsuariosController.obtenerNotificacionesUsuario(req, res, next)
-    })
+    .get(UsuariosController.obtenerNotificacionesUsuario)
+
+router.route("/:id/notificaciones/leidas")
+    .get(UsuariosController.obtenerNotificacionesUsuario)
+
 
 router.route("/:id/pedidos")
     .get((req, res, next) => {

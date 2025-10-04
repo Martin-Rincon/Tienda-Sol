@@ -36,7 +36,7 @@ class UsuariosController {
 
     obtenerProductosUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
-        const filtros = [req.query.precio_minimo, req.query.precio_maximo, req.query.nombre, req.query.categoria, req.query.descripcion]
+        const filtros = req.query.filters
 
         UsuariosService.obtenerProductosUsuario(usuario_id, filtros)
             .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))

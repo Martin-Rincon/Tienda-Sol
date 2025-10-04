@@ -1,10 +1,14 @@
-import {describe, expect, test} from '@jest/globals';
+import {beforeEach, describe, expect, test} from '@jest/globals';
 const {Producto} = require("../../models/entities/producto.js");
 
 
 describe('Producto', () => {
+
+    let producto;
+    beforeEach(() => {
+        producto = new Producto(1, 'Manzana', 'Fruta fresca', ['Fruta'], 10.5, 'ARS', 100, ['foto1.jpg']);
+    })
     test('debería crear un producto con los datos correctos', () => {
-        const producto = new Producto(1, 'Manzana', 'Fruta fresca', ['Fruta'], 10.5, 'ARS', 100, ['foto1.jpg']);
         expect(producto.titulo).toBe('Manzana');
         expect(producto.precio).toBe(10.5);
         expect(producto.categorias).toEqual(['Fruta']);
@@ -12,13 +16,11 @@ describe('Producto', () => {
     });
 
   test('debería modificar el precio', () => {
-      const producto = new Producto(1, 'Manzana', 'Fruta fresca', ['Fruta'], 10.5, 'ARS', 100, ['foto1.jpg']);
       producto.modificarPrecio(15.0);
       expect(producto.precio).toBe(15.0);
   });
 
   test('debería cambiar el estado activo', () => {
-      const producto = new Producto(1, 'Manzana', 'Fruta fresca', ['Fruta'], 10.5, 'PESO_ARG', 100, ['foto1.jpg']);
       producto.setActivo(false);
       expect(producto.activo).toBe(false);
   });
