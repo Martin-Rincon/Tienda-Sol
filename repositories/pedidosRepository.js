@@ -9,12 +9,11 @@ class PedidosRepository extends Repository {
         super(OrderModel);
     }
 
-    findByUserId(userId) {
-        return this.model.find({comprador: userId})
+    findByUserId(usuario_id) {
+        return this.model.find(usuario_id)
     }
 
     update(idPedido, usuario, nuevoEstado, motivo,) {
-
         return this.model.findById(idPedido)
             .then( pedido=>{
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)

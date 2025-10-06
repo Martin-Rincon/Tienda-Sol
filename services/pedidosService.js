@@ -22,7 +22,8 @@ export class PedidosService {
     }
 
     obtenerPedidosPorIdUsuario(usuario_id) {
-        return this.pedidosRepository.findByUserId(usuario_id)
+        return this.pedidosRepository.findByUserId({ comprador: usuario_id })
+            .then(pedidos => PedidosValidator.validarPedidos(pedidos))
     }
 
     crearPedido(nuevo_pedido_json) {

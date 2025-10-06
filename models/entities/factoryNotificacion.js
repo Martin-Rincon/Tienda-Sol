@@ -28,9 +28,8 @@ export class FactoryNotificacion {
 
     crearSegunPedido(pedido) {
         let notificacion;
-        const estado = pedido.getEstado();
 
-        switch (estado) {
+        switch (pedido.estado) {
             case EstadoPedido.PENDIENTE:
             case EstadoPedido.CONFIRMADO:
             case EstadoPedido.EN_PREPARACION:

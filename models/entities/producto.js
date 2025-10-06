@@ -30,10 +30,6 @@ export class Producto {
         this.activo = true
     }
 
-    getPrecio() {
-        return this.precio
-    }
-
     modificarPrecio(nuevoPrecio){
         this.precio = nuevoPrecio
     }
@@ -43,7 +39,11 @@ export class Producto {
     }
 
     estaDisponible(cantidad) {
-        return this.stock >= cantidad && this.activo
+        return this.hayStock(cantidad) && this.activo
+    }
+
+    hayStock(cantidad) {
+        return this.stock >= cantidad
     }
 
     reducirStock(cantidad) {

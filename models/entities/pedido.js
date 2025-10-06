@@ -10,7 +10,7 @@ const orderSchema = new mongoose.Schema({
     items: [itemOrderSchema],
     total: {type: Number, required: true, default: 0  },
     moneda: {type: String, required: true},
-    direccion_entrega: {directionOrderSchema},
+    direccion_entrega: directionOrderSchema,
     estado: {type: String, required : true},
     fecha_creacion: {type: Date, default : new Date()},
     historial_estados: [changeStateSchema]
@@ -28,10 +28,6 @@ export class Pedido {
         this.fecha_creacion = new Date()
         this.historial_estados = []
         this.actualizarEstado(EstadoPedido.PENDIENTE, comprador, "Creacion del pedido")
-    }
-
-    getEstado() {
-        return this.estado
     }
 
     calcularTotal() {
