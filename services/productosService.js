@@ -19,7 +19,6 @@ class ProductosService {
 
     obtenerProductosPaginado(pagina, filtros, ordenamiento) {
         return this.productosRepository.findbyPage(pagina, filtros, ordenamiento)
-            .then(productos => ProductosValidator.validarProductos(productos))
     }
 
     crearProducto(nuevo_producto_json) {
