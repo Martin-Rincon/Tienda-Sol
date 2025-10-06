@@ -3,36 +3,25 @@ import express from "express"
 import {errorHandler} from "../middlewares/errorHandler.js";
 import {queryParamsHandler} from "../middlewares/queryParamsHandler.js";
 
-
-
 const router = express.Router()
 
 
 router.route("/:id")
-    .get((req, res, next) => {
-        UsuariosController.obtenerUsuario(req, res, next)
-    })
+    .get(UsuariosController.obtenerUsuario)
 
 router.route("/:id/notificaciones")
     .get(queryParamsHandler, UsuariosController.obtenerNotificacionesUsuario)
 
 router.route("/:id/pedidos")
-    .get((req, res, next) => {
-        UsuariosController.obtenerPedidosUsuario(req, res, next)
-    })
+    .get(UsuariosController.obtenerPedidosUsuario)
 
 router.route("/:id/productos")
-    .get((req, res, next) => {
-        UsuariosController.obtenerProductosUsuario(req, res, next)
-    })
+    .get(UsuariosController.obtenerProductosUsuario)
 
 router.route("/")
-    .post((req, res, next) => {
-        UsuariosController.crearUsuario(req, res, next)
-    })
+    .post(UsuariosController.crearUsuario)
 
 
 router.use(errorHandler)
-
 
 export default router

@@ -6,7 +6,7 @@ import notificacionesRouter from "./notificacionesRouter.js"
 import express from "express";
 
 const router = express.Router()
-//respetar estos ordenes
+// Respetar estos ordenes
 
 router.use("/health-check", healthRoutes)
 router.use("/usuarios", usersRoutes)

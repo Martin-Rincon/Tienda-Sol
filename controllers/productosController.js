@@ -10,20 +10,18 @@ class ProductosController {
     obtenerProducto(req, res, next) {
         const producto_id = validarIdParam(req, res)
 
-        ProductosService.obtenerProducto(producto_id)
+        return ProductosService.obtenerProducto(producto_id)
             .then(productoBuscado => res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado)))
-            .catch(next)
     }
 
     obtenerProductosPaginado(req, res, next) {
-        ProductosService.obtenerProductosPaginado(req.page, req.filters, req.sort)
+        return ProductosService.obtenerProductosPaginado(req.page, req.filters, req.sort)
             .then(productos => {res.status(200).json(ProductosDTOs.productosToDTO(productos))})
-            .catch(next)
     }
 
-   obtenerProductosMasVendidos(req,res,next){
+    obtenerProductosMasVendidos(req,res,next){
         const filtros = r
-   }
+    }
 
     crearProducto(req, res, next) {
         const body = req.body
@@ -33,9 +31,8 @@ class ProductosController {
             return showBodyErrors(req, res, result_body)
         }
 
-        ProductosService.crearProducto(result_body.data)
+        return ProductosService.crearProducto(result_body.data)
             .then(producto_creado => res.status(201).json(ProductosDTOs.productoToDTO(producto_creado)))
-            .catch(next)
     }
 }
 

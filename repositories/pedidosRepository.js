@@ -8,6 +8,7 @@ class PedidosRepository extends Repository {
     constructor() {
         super(OrderModel);
     }
+
     findByUserId(userId) {
         return this.model.find({comprador: userId})
     }

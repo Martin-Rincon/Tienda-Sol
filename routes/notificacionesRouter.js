@@ -9,6 +9,6 @@ router.route("/:id/leerNotificacion")
     .post(NotificacionesController.leerNotificacion)
 
 
-
 router.use(errorHandler)
+
 export default router

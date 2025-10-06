@@ -22,17 +22,17 @@ class UsuariosService {
             .then(usuario => PedidosService.obtenerPedidosPorIdUsuario(usuario._id))
     }
 
-    obtenerProductosUsuario(usuario_id, filtros) {
+    obtenerProductosUsuario(usuario_id, pagina, filtros, ordenamiento) {
         return this.obtenerUsuario(usuario_id)
             .then(usuario => {
                 UsuariosValidator.validarVendedor(usuario)
-                return ProductosService.obtenerProductosPaginadoPorUsuario(filtros, usuario._id)
+                return ProductosService.obtenerProductosPaginado(pagina,{ ...filtros, vendedor: usuario._id }, ordenamiento)
             })
     }
 
     obtenerNotificacionesUsuario(usuario_id, filtros) {
         return this.obtenerUsuario(usuario_id)
-            .then(usuario => NotificacionesService.obtenerNotificaciones(usuario._id, filtros))
+            .then(usuario => NotificacionesService.obtenerNotificaciones({ ...filtros, usuario_destino: usuario._id }))
     }
 
     crearUsuario(nuevo_usuario_json) {

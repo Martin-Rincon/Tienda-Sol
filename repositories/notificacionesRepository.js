@@ -8,9 +8,8 @@ class NotificacionesRepository extends Repository {
         super(NotificationModel);
     }
 
-    findByUserId(user_id, filtros) {
-        return this.model.find({usuario_destino : user_id,
-        leida: filtros.leida})
+    findByUserId(filtros) {
+        return this.model.find(filtros)
     }
 
     readNotification(notificationId) {

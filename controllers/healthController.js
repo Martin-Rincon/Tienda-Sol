@@ -1,15 +1,7 @@
 class HealthController {
-    checkHealth(req, res) {
+    checkHealth(req, res, next) {
         res.send("ok")
     }
-    /*
-    static instance() {
-        if (!HealthController.singleton) {
-            HealthController.singleton = new HealthController();
-        }
-        return HealthController.singleton;
-    }
-    */
 }
 
 

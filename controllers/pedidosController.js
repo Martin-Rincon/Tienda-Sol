@@ -9,11 +9,10 @@ import PedidosService from "../services/pedidosService.js";
 export class PedidosController {
 
     obtenerPedido(req, res, next) {
-        const pedido_id = validarIdParam(req, res, next)
+        const pedido_id = validarIdParam(req, res)
 
-        PedidosService.obtenerPedido(pedido_id)
+        return PedidosService.obtenerPedido(pedido_id)
             .then(pedido => res.status(200).json(PedidosDTOs.pedidoToDTO(pedido)))
-            .catch(next) //TODO: SACAR
     }
 
     crearPedido(req, res, next) {
@@ -23,9 +22,8 @@ export class PedidosController {
             return showBodyErrors(req, res, result_body)
         }
 
-        PedidosService.crearPedido(result_body.data)
+        return PedidosService.crearPedido(result_body.data)
             .then(pedidoCreado=> res.status(201).json(PedidosDTOs.pedidoToDTO(pedidoCreado)))
-            .catch(next) // TODO: SACAR
     }
 
     actualizarPedido(req, res, next) {
@@ -41,27 +39,17 @@ export class PedidosController {
 
         const id_pedido = result_id.data
         const nuevo_estado_json = result_body.data
-        PedidosService.actualizarPedido(id_pedido, nuevo_estado_json)
+
+        return PedidosService.actualizarPedido(id_pedido, nuevo_estado_json)
             .then(pedidoActualizado => res.status(200).json(PedidosDTOs.pedidoActualizadoOutPutDTO(pedidoActualizado)))
-            .catch(next) // TODO: CACAR
     }
 
     eliminarPedido(req, res, next) {
         const pedido_id = validarIdParam(req, res)
 
-        PedidosService.eliminarPedido(pedido_id)
+        return PedidosService.eliminarPedido(pedido_id)
             .then(pedidoEliminado => res.status(200).json(PedidosDTOs.pedidoToDTO(pedidoEliminado)))
-            .catch(next) // TODO: SACAR
     }
-
-    /*
-    static instance() {
-        if (!PedidosController.singleton) {
-            PedidosController.singleton = new PedidosController();
-        }
-        return PedidosController.singleton;
-    }
-    */
 }
 
 

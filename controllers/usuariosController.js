@@ -13,32 +13,28 @@ class UsuariosController {
     obtenerUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        UsuariosService.obtenerUsuario(usuario_id)
+        return UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario => res.status(200).json(UsuariosDTOs.usuarioToDTO(usuario)))
-            .catch(next) // TODO: Preguntar
     }
 
     obtenerNotificacionesUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        UsuariosService.obtenerNotificacionesUsuario(usuario_id, req.filters)
+        return UsuariosService.obtenerNotificacionesUsuario(usuario_id, req.filters)
             .then(notificaciones => res.status(200).json(NotificacionesDTOs.notificacionesToDTO(notificaciones)))
-            .catch(next)
     }
 
     obtenerPedidosUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
 
-        UsuariosService.obtenerPedidosUsuario(usuario_id)
+        return UsuariosService.obtenerPedidosUsuario(usuario_id)
             .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
-            .catch(next)
     }
 
     obtenerProductosUsuario(req, res, next) {
         const usuario_id = validarIdParam(req, res)
-        const filtros = req.query.filters
 
-        UsuariosService.obtenerProductosUsuario(usuario_id, filtros)
+        return UsuariosService.obtenerProductosUsuario(usuario_id, req.page, req.filters, req.sort)
             .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))
     }
 
@@ -50,9 +46,8 @@ class UsuariosController {
             return showBodyErrors(req, res, result_body)
         }
 
-        UsuariosService.crearUsuario(result_body.data)
+        return UsuariosService.crearUsuario(result_body.data)
             .then(usuario_creado => res.status(201).json(UsuariosDTOs.usuarioToDTO(usuario_creado)))
-            .catch(next)
     }
 }
 

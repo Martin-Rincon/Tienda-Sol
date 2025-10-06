@@ -21,6 +21,10 @@ export class PedidosService {
             .then(pedido => PedidosValidator.validarPedido(pedido))
     }
 
+    obtenerPedidosPorIdUsuario(usuario_id) {
+        return this.pedidosRepository.findByUserId(usuario_id)
+    }
+
     crearPedido(nuevo_pedido_json) {
         const comprador_id = nuevo_pedido_json.compradorId
 
@@ -48,11 +52,6 @@ export class PedidosService {
                 })
             })
     }
-
-    obtenerPedidosPorIdUsuario(usuario_id) {
-        return this.pedidosRepository.findByUserId(usuario_id)
-    }
-
 
     actualizarPedido(id_pedido, nuevo_estado_json) {
         const usuario_id = nuevo_estado_json.usuarioId

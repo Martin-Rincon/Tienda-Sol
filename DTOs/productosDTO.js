@@ -13,7 +13,7 @@ class ProductosDTOs {
         }
     }
 
-    productosToDTO(productos){
+    productosToDTO(productos) {
         return productos.map(producto => this.productoToDTO(producto))
     }
 }

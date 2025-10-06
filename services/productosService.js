@@ -19,16 +19,9 @@ class ProductosService {
 
     obtenerProductosPaginado(pagina, filtros, ordenamiento) {
         return this.productosRepository.findbyPage(pagina, filtros, ordenamiento)
-            .then(producto => ProductosValidator.validarProducto(producto))
+            .then(productos => ProductosValidator.validarProductos(productos))
     }
 
-    obtenerProductosPaginadoPorUsuario(filtros, usuario_id) {
-        //return this.productosRepository.findByPage(filtros)
-    }
-
-    obtenerProductosUsuario() {}
-
-    // TODO: REDUCIR
     crearProducto(nuevo_producto_json) {
         const vendedor_id = nuevo_producto_json.vendedorId
 
@@ -41,15 +34,5 @@ class ProductosService {
     }
 }
 
-/*
-return this.productoRepository.save(
-  ProductosMapper.map(
-    nuevo_producto_json,
-    vendedor,
-    CategoriaMapper.map(nuevo_producto_json.categorias)
-  )
-);
-
- */
 
 export default new ProductosService();

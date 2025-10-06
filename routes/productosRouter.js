@@ -3,8 +3,6 @@ import express from "express"
 import {errorHandler} from "../middlewares/errorHandler.js";
 import {queryParamsHandler} from "../middlewares/queryParamsHandler.js";
 
-
-
 const router= express.Router()
 
 
