@@ -31,7 +31,7 @@ describe("ProductosService", ()=>{
     
     test("crearProducto ", () => {
         const nuevoProductoJson = {
-            vendedorId: "68ded117d383dd820ee1efb2",
+            vendedorId: "68e179db83b5fdd20617afb2",
             titulo: "plato ",
             descripcion: "ceramica",
             categorias: [
@@ -99,9 +99,9 @@ describe("ProductosService", ()=>{
     });
 
     test("obtenerProductosPaginado", async () => {
-        const productosMock = [{"id":1,"vendedor":{"id":1,"nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true},
-                               {"id":2,"vendedor":{"id":1,"nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true},
-                               {"id":3,"vendedor":{"id":1,"nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true}
+        const productosMock = [{"id":1,"vendedor":{"id":"68ded117d383dd820ee1efb2","nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true},
+                               {"id":2,"vendedor":{"id":"68ded117d383dd820ee1efb2","nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true},
+                               {"id":3,"vendedor":{"id":"68ded117d383dd820ee1efb2","nombre":"Juan Perez","email":"juan.perez@example.com","telefono":"1122334455","tipo":"VENDEDOR","fecha_alta":"2025-09-20T13:33:06.458Z"},"titulo":"Camiseta de algodón","descripcion":"Camiseta 100% algodón, color negro","categorias":[{"nombre":"ropa"},{"nombre":"hombre"}],"precio":2500,"moneda":"PESO_ARG","stock":50,"fotos":["foto1.jpg"],"activo":true}
                               ];
         mockRepoProducto.findByPage.mockResolvedValue(productosMock);
         return  mockRepoProducto.findByPage(1, {}, {})
