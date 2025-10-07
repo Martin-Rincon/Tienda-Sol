@@ -10,14 +10,16 @@ class ProductosRepository  extends Repository {
 
     findbyPage(pagina, filtros, ordanamiento) {
         const limit = 3
-
+        if(ordanamiento.mostSold){
+            return this.findbyMostSold(pagina,limit, filtros)
+        }
         return this.model.find(filtros)
             .limit(limit)
             .skip((pagina - 1) * limit)
             .sort(ordanamiento)
     }
 
-    findbyMostSold(page, limitPerPage){
+    findbyMostSold(page, limitPerPage, filtros){
         const skip = (page-1)*(limitPerPage)
         return this.model.aggregate([
             { $lookup:{
@@ -34,6 +36,7 @@ class ProductosRepository  extends Repository {
                     ],
                     as : "productosVendidos" }},
             { $unwind: { path: "$productosVendidos", preserveNullAndEmptyArrays: true } }, // mantiene productos sin ventas
+            { $match: filtros },
             { $sort: {"productosVendidos.cantidadVendida": -1}},
             { $skip: skip },
             { $limit: limitPerPage },

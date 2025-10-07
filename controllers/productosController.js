@@ -19,9 +19,6 @@ class ProductosController {
             .then(productos => {res.status(200).json(ProductosDTOs.productosToDTO(productos))})
     }
 
-    obtenerProductosMasVendidos(req,res,next){
-        const filtros = r
-    }
 
     crearProducto(req, res, next) {
         const body = req.body

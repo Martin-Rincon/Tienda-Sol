@@ -35,7 +35,7 @@ export class FactoryNotificacion {
             case EstadoPedido.EN_PREPARACION:
                 notificacion = new Notificacion(
                     pedido.obtenerVendedor(),
-                    this.crearSegunEstadoPedido(estado)
+                    this.crearSegunEstadoPedido(pedido.estado)
                 );
                 break;
 
@@ -44,7 +44,7 @@ export class FactoryNotificacion {
             case EstadoPedido.ENTREGADO:
                 notificacion = new Notificacion(
                     pedido.comprador,
-                    this.crearSegunEstadoPedido(estado)
+                    this.crearSegunEstadoPedido(pedido.estado)
                 );
                 break;
 
