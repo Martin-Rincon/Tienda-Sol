@@ -8,14 +8,14 @@ import PedidosService from "../services/pedidosService.js";
 
 export class PedidosController {
 
-    obtenerPedido(req, res, next) {
+    obtenerPedido(req, res) {
         const pedido_id = validarIdParam(req, res)
 
         return PedidosService.obtenerPedido(pedido_id)
             .then(pedido => res.status(200).json(PedidosDTOs.pedidoToDTO(pedido)))
     }
 
-    crearPedido(req, res, next) {
+    crearPedido(req, res) {
         const result_body = pedidoSchema.safeParse(req.body)
 
         if (!result_body.success) {
@@ -26,7 +26,7 @@ export class PedidosController {
             .then(pedidoCreado=> res.status(201).json(PedidosDTOs.pedidoToDTO(pedidoCreado)))
     }
 
-    actualizarPedido(req, res, next) {
+    actualizarPedido(req, res) {
         const result_id = idTransform.safeParse(req.params.id)
         const result_body = cambioEstadoSchema.safeParse(req.body)
 
@@ -42,13 +42,6 @@ export class PedidosController {
 
         return PedidosService.actualizarPedido(id_pedido, nuevo_estado_json)
             .then(pedidoActualizado => res.status(200).json(PedidosDTOs.pedidoActualizadoOutPutDTO(pedidoActualizado)))
-    }
-
-    eliminarPedido(req, res, next) {
-        const pedido_id = validarIdParam(req, res)
-
-        return PedidosService.eliminarPedido(pedido_id)
-            .then(pedidoEliminado => res.status(200).json(PedidosDTOs.pedidoToDTO(pedidoEliminado)))
     }
 }
 

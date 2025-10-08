@@ -5,7 +5,7 @@ import ProductosValidator from "../services/validators/productosValidator.js";
 import UsuariosValidator from "../services/validators/usuariosValidator.js";
 import ProductosMapper from "../mappers/productosMapper.js";
 import CategoriaMapper from "../mappers/categoriasMapper.js";
-import { jest } from "@jest/globals";
+import {beforeEach, describe, expect, jest, test} from "@jest/globals";
 
 jest.mock("../repositories/productosRepository.js")
 jest.mock("../services/usuariosService.js");
@@ -45,14 +45,14 @@ describe("ProductosService", ()=>{
             activo: true
         };
 
-        const vendedorMock = { id: "68ded117d383dd820ee1efb2", nombre: "Juan Perez", email: "juan.perez@example.com",telefono: "1122334455", tipo: "VENDEDOR", fecha_alta: "2025-09-20T13:33:04.302Z"};
+        const vendedorMock = { id: "68e179db83b5fdd20617afb2", nombre: "Juan Perez", email: "juan.perez@example.com",telefono: "1122334455", tipo: "VENDEDOR", fecha_alta: "2025-09-20T13:33:04.302Z"};
         const categoriasMock = [
             { nombre: "cocina" },
             { nombre: "decoracion" }
         ];
         const productoMappedMock = {
             id: 1,
-            vendedor: "68ded117d383dd820ee1efb2",
+            vendedor: "68e179db83b5fdd20617afb2",
             titulo: "plato ",
             descripcion: "ceramica",
             categorias: categoriasMock,
@@ -64,14 +64,14 @@ describe("ProductosService", ()=>{
         };
 
         UsuariosService.obtenerUsuario.mockResolvedValue(vendedorMock);
-        UsuariosValidator.validarVendedor.mockReturnValue(true);
+        UsuariosValidator.validarVendedor.mockReturnValue(vendedorMock);
         CategoriaMapper.map.mockReturnValue(categoriasMock);
         ProductosMapper.map.mockReturnValue(productoMappedMock);
         mockRepoProducto.save.mockResolvedValue(productoMappedMock);
 
         return ProductosService.crearProducto(nuevoProductoJson)
             .then((productoCreado)=>{
-                expect(UsuariosService.obtenerUsuario).toHaveBeenCalledWith("68ded117d383dd820ee1efb2");
+                expect(UsuariosService.obtenerUsuario).toHaveBeenCalledWith("68e179db83b5fdd20617afb2");
                 expect(UsuariosValidator.validarVendedor).toHaveBeenCalledWith(vendedorMock);
                 expect(CategoriaMapper.map).toHaveBeenCalledWith(nuevoProductoJson.categorias);
                 expect(ProductosMapper.map).toHaveBeenCalledWith(

@@ -10,35 +10,35 @@ import ProductosDTOs from "../DTOs/productosDTO.js"
 
 class UsuariosController {
 
-    obtenerUsuario(req, res, next) {
+    obtenerUsuario(req, res) {
         const usuario_id = validarIdParam(req, res)
 
         return UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario => res.status(200).json(UsuariosDTOs.usuarioToDTO(usuario)))
     }
 
-    obtenerNotificacionesUsuario(req, res, next) {
+    obtenerNotificacionesUsuario(req, res) {
         const usuario_id = validarIdParam(req, res)
 
         return UsuariosService.obtenerNotificacionesUsuario(usuario_id, req.filters)
             .then(notificaciones => res.status(200).json(NotificacionesDTOs.notificacionesToDTO(notificaciones)))
     }
 
-    obtenerPedidosUsuario(req, res, next) {
+    obtenerPedidosUsuario(req, res) {
         const usuario_id = validarIdParam(req, res)
 
         return UsuariosService.obtenerPedidosUsuario(usuario_id)
             .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
     }
 
-    obtenerProductosUsuario(req, res, next) {
+    obtenerProductosUsuario(req, res) {
         const usuario_id = validarIdParam(req, res)
 
         return UsuariosService.obtenerProductosUsuario(usuario_id, req.page, req.filters, req.sort)
             .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))
     }
 
-    crearUsuario(req, res, next) {
+    crearUsuario(req, res) {
         const body = req.body
         const result_body = usuarioSchema.safeParse(body)
 

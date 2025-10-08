@@ -12,8 +12,8 @@ class ProductosService {
         this.productosRepository = new ProductosRepository()
     }
 
-    obtenerProducto(producto_id) {
-        return this.productosRepository.findById(producto_id)
+    obtenerProducto(productoId) {
+        return this.productosRepository.findById(productoId)
             .then(producto => ProductosValidator.validarProducto(producto))
     }
 
@@ -21,14 +21,14 @@ class ProductosService {
         return this.productosRepository.findbyPage(pagina, filtros, ordenamiento)
     }
 
-    crearProducto(nuevo_producto_json) {
-        const vendedor_id = nuevo_producto_json.vendedorId
+    crearProducto(nuevoProductoJson) {
+        const vendedor_id = nuevoProductoJson.vendedorId
 
         return UsuariosService.obtenerUsuario(vendedor_id)
             .then(vendedor => {
                 UsuariosValidator.validarVendedor(vendedor)
-                const categorias = CategoriaMapper.map(nuevo_producto_json.categorias) //
-                const nuevo_producto = ProductosMapper.map(nuevo_producto_json, vendedor, categorias)
+                const categorias = CategoriaMapper.map(nuevoProductoJson.categorias) //
+                const nuevo_producto = ProductosMapper.map(nuevoProductoJson, vendedor, categorias)
                 return this.productosRepository.save(nuevo_producto)})
     }
 }

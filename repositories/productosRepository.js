@@ -8,15 +8,15 @@ class ProductosRepository  extends Repository {
         super(ProductModel);
     }
 
-    findbyPage(pagina, filtros, ordanamiento) {
+    findbyPage(pagina, filtros, ordenamiento) {
         const limit = 3
-        if(ordanamiento.mostSold){
+        if(ordenamiento.mostSold) {
             return this.findbyMostSold(pagina,limit, filtros)
         }
         return this.model.find(filtros)
             .limit(limit)
             .skip((pagina - 1) * limit)
-            .sort(ordanamiento)
+            .sort(ordenamiento)
     }
 
     findbyMostSold(page, limitPerPage, filtros){

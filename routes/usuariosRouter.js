@@ -16,7 +16,7 @@ router.route("/:id/pedidos")
     .get(UsuariosController.obtenerPedidosUsuario)
 
 router.route("/:id/productos")
-    .get(UsuariosController.obtenerProductosUsuario)
+    .get(queryParamsHandler, UsuariosController.obtenerProductosUsuario)
 
 router.route("/")
     .post(UsuariosController.crearUsuario)

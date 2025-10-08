@@ -1,5 +1,5 @@
 class HealthController {
-    checkHealth(req, res, next) {
+    checkHealth(req, res) {
         res.send("ok")
     }
 }

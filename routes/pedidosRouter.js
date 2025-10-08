@@ -10,7 +10,6 @@ router.route("/")
 
 router.route("/:id")
     .get(PedidosController.obtenerPedido)
-    .delete(PedidosController.eliminarPedido)
     .patch(PedidosController.actualizarPedido)
 
 // Por ahora, hacemos el PATCH directo para actualizar el pedido. Mas adelante,, si hay otro tipo de PATCH para el pedido, volver a este path "/:id/estadoPedido"

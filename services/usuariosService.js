@@ -12,31 +12,31 @@ class UsuariosService {
         this.usuariosRepository = new UsuariosRepository()
     }
 
-    obtenerUsuario(usuario_id) {
-        return this.usuariosRepository.findById(usuario_id)
+    obtenerUsuario(usuarioId) {
+        return this.usuariosRepository.findById(usuarioId)
             .then(usuario => UsuariosValidator.validarUsuario(usuario))
     }
 
-    obtenerPedidosUsuario(usuario_id) {
-        return this.obtenerUsuario(usuario_id)
+    obtenerPedidosUsuario(usuarioId) {
+        return this.obtenerUsuario(usuarioId)
             .then(usuario => PedidosService.obtenerPedidosPorIdUsuario(usuario._id))
     }
 
-    obtenerProductosUsuario(usuario_id, pagina, filtros, ordenamiento) {
-        return this.obtenerUsuario(usuario_id)
+    obtenerProductosUsuario(usuarioId, pagina, filtros, ordenamiento) {
+        return this.obtenerUsuario(usuarioId)
             .then(usuario => {
                 UsuariosValidator.validarVendedor(usuario)
                 return ProductosService.obtenerProductosPaginado(pagina,{ ...filtros, vendedor: usuario._id }, ordenamiento)
             })
     }
 
-    obtenerNotificacionesUsuario(usuario_id, filtros) {
-        return this.obtenerUsuario(usuario_id)
+    obtenerNotificacionesUsuario(usuarioId, filtros) {
+        return this.obtenerUsuario(usuarioId)
             .then(usuario => NotificacionesService.obtenerNotificaciones({ ...filtros, usuario_destino: usuario._id }))
     }
 
-    crearUsuario(nuevo_usuario_json) {
-        const nuevo_usuario = UsuariosMapper.map(nuevo_usuario_json)
+    crearUsuario(nuevoUsuarioJson) {
+        const nuevo_usuario = UsuariosMapper.map(nuevoUsuarioJson)
         return this.usuariosRepository.save(nuevo_usuario)
     }
 }

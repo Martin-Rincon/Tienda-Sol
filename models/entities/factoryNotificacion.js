@@ -4,8 +4,6 @@ import { Notificacion } from "./notificacion.js"
 
 export class FactoryNotificacion {
 
-
-
     crearSegunEstadoPedido(estado) {
         switch(estado) {
             case EstadoPedido.PENDIENTE:
@@ -54,4 +52,4 @@ export class FactoryNotificacion {
     }
 }
 
-export default FactoryNotificacion
+export default new FactoryNotificacion()

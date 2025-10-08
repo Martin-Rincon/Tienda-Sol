@@ -1,7 +1,5 @@
-import fs from "node:fs/promises";
 import {Repository} from "./repository.js";
 import {OrderModel} from "../models/entities/pedido.js"
-import {Producto} from "../models/entities/producto.js";
 
 
 class PedidosRepository extends Repository {
@@ -18,7 +16,6 @@ class PedidosRepository extends Repository {
             .then( pedido=>{
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)
                 return pedido.save()
-
             })
         //TODO
     }
