@@ -27,15 +27,19 @@ class ProductosService {
         return UsuariosService.obtenerUsuario(vendedor_id)
             .then(vendedor => {
                 UsuariosValidator.validarVendedor(vendedor)
-                const categorias = CategoriaMapper.map(nuevoProductoJson.categorias) //
+                const categorias = CategoriaMapper.map(nuevoProductoJson.categorias)
                 const nuevo_producto = ProductosMapper.map(nuevoProductoJson, vendedor, categorias)
                 return this.productosRepository.save(nuevo_producto)})
     }
+
     agregarVentas(items) {
         items.forEach(item =>{
             this.productosRepository.updateQuantitySold(item)});
     }
 
+    reducirStock(items) {
+        items.forEach(item => this.productosRepository.decreaseStock(item))
+    }
 }
 
 

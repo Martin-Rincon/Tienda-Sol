@@ -28,6 +28,7 @@ export class Pedido {
         this.fecha_creacion = new Date()
         this.historial_estados = []
         this.actualizarEstado(EstadoPedido.PENDIENTE, comprador, "Creacion del pedido")
+        this.reducirStock()
     }
 
     calcularTotal() {
@@ -47,6 +48,10 @@ export class Pedido {
 
     obtenerVendedor() {
         return this.items[0].producto.vendedor
+    }
+
+    reducirStock() {
+        this.items.forEach(item => item.reducirStock())
     }
 }
 

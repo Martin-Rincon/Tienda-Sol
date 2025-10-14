@@ -23,4 +23,8 @@ export class ItemPedido {
     nombreProducto(){
         return this.producto.titulo
     }
+
+    reducirStock(){
+        return this.producto.reducirStock(this.cantidad);
+    }
 }

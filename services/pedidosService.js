@@ -48,6 +48,8 @@ export class PedidosService {
                     const direccion = DireccionesMapper.map(nuevoPedidoJson.direccionEntrega)
                     const nuevo_pedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
 
+                    ProductosService.reducirStock(items)
+
                     NotificacionesService.crearNotificacion(nuevo_pedido)
 
                     return this.pedidosRepository.save(nuevo_pedido)
