@@ -13,6 +13,7 @@ const productSchema = new mongoose.Schema({
     stock: {type : Number, required : true},
     fotos: [{type : String, required : true}],
     activo: {type : Boolean, require : true},
+    cantidadVendida: {type: Number, default: 0},
 }, {timestamps : true, collection : "Productos"})
 
 

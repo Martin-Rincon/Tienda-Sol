@@ -8,6 +8,7 @@ import DireccionesMapper from "../mappers/direccionesMapper.js";
 import PedidosValidator from "./validators/pedidosValidator.js"
 import UsuariosValidator from "./validators/usuariosValidator.js";
 import ProductosValidator from "./validators/productosValidator.js"
+import productosService from "./productosService.js";
 
 
 
@@ -63,8 +64,11 @@ export class PedidosService {
                     .then(pedido => {
                         PedidosValidator.validarPedido(pedido)
                         PedidosValidator.validarCambioEstado(pedido, nuevoEstadoJson.estado)
-
-                        return this.pedidosRepository.update(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
+                        if(nuevoEstadoJson.estado==="ENVIADO") {
+                            console.log("Estado del pedido:", nuevoEstadoJson.estado);
+                            ProductosService.agregarVentas(pedido.items)
+                        }
+                        return this.pedidosRepository.updateState(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
                     })
             })
             .then(pedidoActualizado => {

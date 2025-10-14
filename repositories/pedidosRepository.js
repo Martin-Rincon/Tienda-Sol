@@ -11,7 +11,7 @@ class PedidosRepository extends Repository {
         return this.model.find(usuario_id)
     }
 
-    update(idPedido, usuario, nuevoEstado, motivo,) {
+    updateState(idPedido, usuario, nuevoEstado, motivo,) {
         return this.model.findById(idPedido)
             .then( pedido=>{
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)

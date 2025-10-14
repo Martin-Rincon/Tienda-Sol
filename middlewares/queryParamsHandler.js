@@ -55,7 +55,7 @@ function parseSort(req) {
     const sortOptions = {
         precio_asc: { precio: 1 },
         precio_desc: { precio: -1 },
-        most_sold: { mostSold: true }
+        most_sold: { cantidadVendida: -1 },
     }
 
     return sortOptions[req.query.sort] ||  { fechaCreacion: 1 }

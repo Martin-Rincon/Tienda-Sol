@@ -1,6 +1,6 @@
 import {Repository} from "./repository.js";
 import {ProductModel} from "../models/entities/producto.js";
-import {obtenerRango} from "./functions/obtenerRango.js";
+
 
 
 class ProductosRepository  extends Repository {
@@ -10,48 +10,34 @@ class ProductosRepository  extends Repository {
 
     findbyPage(pagina, filtros, ordenamiento) {
         const limit = 3
-        if(ordenamiento.mostSold) {
-            return this.findbyMostSold(pagina,limit, filtros)
-        }
         return this.model.find(filtros)
             .limit(limit)
             .skip((pagina - 1) * limit)
             .sort(ordenamiento)
     }
+    /*
+    updateQuantitySold(object) {
+       this.model.findByIdAndUpdate(object.producto,{ $inc: { cantidadVendida: Number(object.cantidad) }}, { new: true })
 
-    findbyMostSold(page, limitPerPage, filtros){
-        const skip = (page-1)*(limitPerPage)
-        return this.model.aggregate([
-            { $lookup:{
-                    from: "Pedidos",
-                    let: { productoId: "$_id" },
-                    pipeline: [
-                        {$match : {estado: "ENVIADO"}},
-                        {$unwind: "$items"},
-                        {$match : {$expr:{$eq: ["$items.producto", "$$productoId"]}}},
-                        {$group: {
-                                _id: "$items.producto",
-                                cantidadVendida: {$sum: "$items.cantidad"}
-                            }}
-                    ],
-                    as : "productosVendidos" }},
-            { $unwind: { path: "$productosVendidos", preserveNullAndEmptyArrays: true } }, // mantiene productos sin ventas
-            { $match: filtros },
-            { $sort: {"productosVendidos.cantidadVendida": -1}},
-            { $skip: skip },
-            { $limit: limitPerPage },
-            {$project:{
-                    vendedor: 1,
-                    titulo: 1,
-                    descripcion: 1,
-                    categorias: 1,
-                    precio: 1,
-                    moneda: 1,
-                    fotos: 1
+    }*/
+    updateQuantitySold(object) {
+        // Fire-and-forget pero loguea errores
+        this.model.findByIdAndUpdate(
+            object.producto,
+            { $inc: { cantidadVendida: Number(object.cantidad) || 0 } },
+            { new: true }
+        )
+            .then(productoActualizado => {
+                if (!productoActualizado) {
+                    console.warn("No se encontró el producto con id:", object.producto);
+                } else {
+                    console.log("CantidadVendida actualizada para:", object.producto);
                 }
-            }
-        ])
+            })
+            .catch(err => console.error("Error actualizando cantidadVendida:", err));
+
     }
+
 
 
 }

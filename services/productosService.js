@@ -31,6 +31,11 @@ class ProductosService {
                 const nuevo_producto = ProductosMapper.map(nuevoProductoJson, vendedor, categorias)
                 return this.productosRepository.save(nuevo_producto)})
     }
+    agregarVentas(items) {
+        items.forEach(item =>{
+            this.productosRepository.updateQuantitySold(item)});
+    }
+
 }
 
 
