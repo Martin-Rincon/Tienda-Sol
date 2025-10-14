@@ -1,47 +1,45 @@
 import UsuariosRepository from '../repositories/usuariosRepository.js';
 import PedidosService from './pedidosService.js';
+import ProductosService from "./productosService.js"
 import UsuariosMapper   from "../mappers/usuariosMapper.js";
 import NotificacionesService from './notificacionesService.js';
+import UsuariosValidator from "./validators/usuariosValidator.js";
 
-import {UsuariosClient} from "../clients/usuariosClient.js";
+
 
 class UsuariosService {
     constructor() {
         this.usuariosRepository = new UsuariosRepository()
-        //test
-        this.usuariosClient= new UsuariosClient
     }
-    /*
-    obtenerUsuario(id){
-        return this.usuariosClient.findById
+
+    obtenerUsuario(usuarioId) {
+        return this.usuariosRepository.findById(usuarioId)
+            .then(usuario => UsuariosValidator.validarUsuario(usuario))
     }
+
+    obtenerPedidosUsuario(usuarioId) {
+        return this.obtenerUsuario(usuarioId)
+            .then(usuario => PedidosService.obtenerPedidosPorIdUsuario(usuario._id))
+    }
+
+    obtenerProductosUsuario(usuarioId, pagina, filtros, ordenamiento) {
+        return this.obtenerUsuario(usuarioId)
+            .then(usuario => {
+                UsuariosValidator.validarVendedor(usuario)
+                return ProductosService.obtenerProductosPaginado(pagina,{ ...filtros, vendedor: usuario._id }, ordenamiento)
+            })
+    }
+
+    obtenerNotificacionesUsuario(usuarioId, filtros) {
+        return this.obtenerUsuario(usuarioId)
+            .then(usuario => NotificacionesService.obtenerNotificaciones({ ...filtros, usuario_destino: usuario._id }))
+    }
+
     crearUsuario(nuevoUsuarioJson) {
-        const nuevoUsuario = UsuariosMapper.map(nuevoUsuarioJson)
-
-        return this.usuariosClient.createUsers(nuevoUsuario)
-    }*/
-
-
-
-
-
-    obtenerUsuario(id) {
-        return this.usuariosRepository.findById(id)
-    }
-
-    obtenerPedidosUsuario(id) {
-        return PedidosService.obtenerPedidosPorUserId(id)
-    }
-
-    crearUsuario(nuevoUsuarioJson) {
-        const nuevoUsuario = UsuariosMapper.map(nuevoUsuarioJson)
-
-        return this.usuariosRepository.save(nuevoUsuario)
-    }
-
-    obtenerNotificaciones(userId){
-        return NotificacionesService.obtenerNotificaciones(userId)
+        const nuevo_usuario = UsuariosMapper.map(nuevoUsuarioJson)
+        return this.usuariosRepository.save(nuevo_usuario)
     }
 }
 
-export default new UsuariosService()
+
+export default new UsuariosService();

@@ -1,91 +1,55 @@
 import UsuariosService from "../services/usuariosService.js";
-import { usuarioToDTO } from "../DTOs/usuariosDTO.js";
-import {  usuarioSchema2, idTransform } from "./validadores.js"
+import { validarIdParam, showBodyErrors } from "./validadores.js"
+import { usuarioSchema } from "./schemas/usuarioSchema.js";
+import UsuariosDTOs from "../DTOs/usuariosDTO.js";
+import PedidosDTOs from "../DTOs/pedidosDTOs.js";
+import NotificacionesDTOs from "../DTOs/notificacionesDTOs.js";
+import ProductosDTOs from "../DTOs/productosDTO.js"
+
+
 
 class UsuariosController {
-    constructor() {
-        this.usuariosService = UsuariosService;
-    }
 
     obtenerUsuario(req, res) {
-        const result_id = idTransform.safeParse(req.params.id)
+        const usuario_id = validarIdParam(req, res)
 
-        if (result_id.error) {
-            res.status(400).json(result_id.error.issues)
-            return
-        }
-
-        const id = result_id.data
-        const usuario = this.usuariosService.obtenerUsuario(id);
-
-        if (!usuario) {
-            res.status(404).json({error: "Usuario no encontrado"})
-            return
-        }
-
-        res.status(200).json(usuario)
+        return UsuariosService.obtenerUsuario(usuario_id)
+            .then(usuario => res.status(200).json(UsuariosDTOs.usuarioToDTO(usuario)))
     }
 
-    obtenerNotificaciones(req, res){
-        const resultId = idTransform.safeParse(req.params.id)
+    obtenerNotificacionesUsuario(req, res) {
+        const usuario_id = validarIdParam(req, res)
 
-        if(resultId.error) {
-            res.status(400).json(resultId.error.issues)
-            return
-        }
-
-        const id = resultId.data
-        const notificaciones = this.usuariosService.obtenerNotificaciones(id);
-
-        if (!notificaciones) {
-            res.status(404).json({error: "El usuario no tiene notificaciones"})
-            return
-        }
-
-        res.status(200).json(notificaciones)
+        return UsuariosService.obtenerNotificacionesUsuario(usuario_id, req.filters)
+            .then(notificaciones => res.status(200).json(NotificacionesDTOs.notificacionesToDTO(notificaciones)))
     }
 
     obtenerPedidosUsuario(req, res) {
-        const result_id = idTransform.safeParse(req.params.id)
+        const usuario_id = validarIdParam(req, res)
 
-        if (result_id.error) {
-            res.status(400).json(result_id.error.issues)
-            return
-        }
+        return UsuariosService.obtenerPedidosUsuario(usuario_id)
+            .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
+    }
 
-        const id = result_id.data
-        const pedidos = this.usuariosService.obtenerPedidosUsuario(id);
+    obtenerProductosUsuario(req, res) {
+        const usuario_id = validarIdParam(req, res)
 
-        if (!pedidos) {
-            res.status(404).json({error: "El usuario no tiene pedidos"})
-            return
-        }
-
-        res.status(200).json(pedidos)
+        return UsuariosService.obtenerProductosUsuario(usuario_id, req.page, req.filters, req.sort)
+            .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))
     }
 
     crearUsuario(req, res) {
         const body = req.body
-        const result_body = usuarioSchema2.safeParse(body)
+        const result_body = usuarioSchema.safeParse(body)
 
         if (!result_body.success) {
-            const errores = result_body.error.issues.map(e => ({
-                path: e.path.join("."),
-                message: e.message
-            }));
-            res.status(400).json({errores})
-            return
+            return showBodyErrors(req, res, result_body)
         }
 
-        const usuario_creado = this.usuariosService.crearUsuario(result_body.data);
-
-        if (!usuario_creado) {
-            res.status(404).json({error: "Error al crear el usuario"})
-            return
-        }
-
-        res.status(201).json(usuario_creado)
+        return UsuariosService.crearUsuario(result_body.data)
+            .then(usuario_creado => res.status(201).json(UsuariosDTOs.usuarioToDTO(usuario_creado)))
     }
 }
+
 
 export default new UsuariosController();

@@ -1,74 +1,77 @@
 import PedidosRepository from "../repositories/pedidosRepository.js"
 import { ItemPedido } from "../models/entities/itemPedido.js"
-import ProductosService from "./productoService.js";
+import ProductosService from "./productosService.js";
 import UsuariosService from "./usuariosService.js"
 import PedidosMapper from "../mappers/pedidosMapper.js";
 import NotificacionesService from "./notificacionesService.js";
-import DireccionesService from "./direccionesService.js";
+import DireccionesMapper from "../mappers/direccionesMapper.js";
+import PedidosValidator from "./validators/pedidosValidator.js"
+import UsuariosValidator from "./validators/usuariosValidator.js";
+import ProductosValidator from "./validators/productosValidator.js"
 
 
 
-class PedidosService {
+export class PedidosService {
     constructor() {
         this.pedidosRepository = new PedidosRepository()
     }
 
-    obtenerPedido(id) {
-        return this.pedidosRepository.findById(id)
+    obtenerPedido(pedidoId) {
+        return this.pedidosRepository.findById(pedidoId)
+            .then(pedido => PedidosValidator.validarPedido(pedido))
+    }
+
+    obtenerPedidosPorIdUsuario(usuarioId) {
+        return this.pedidosRepository.findByUserId({ comprador: usuarioId })
+            .then(pedidos => PedidosValidator.validarPedidos(pedidos))
     }
 
     crearPedido(nuevoPedidoJson) {
-        const comprador = UsuariosService.obtenerUsuario(nuevoPedidoJson.compradorId)
-        const direccion = DireccionesService.obtenerDireccion(nuevoPedidoJson.direccionId)
+        const comprador_id = nuevoPedidoJson.compradorId
 
-        if (!comprador) {
-            throw new Error("El comprador no existe")
-        }
+        return UsuariosService.obtenerUsuario(comprador_id)
+            .then(comprador => {
+                UsuariosValidator.validarComprador(comprador)
+                // TODO: Copiar y pegar en el mapper?
+                return Promise.all(nuevoPedidoJson.items.map(itemJson => {
+                        return ProductosService.obtenerProducto(itemJson.productoId)
+                        .then(productoBuscado => {
+                            ProductosValidator.validarProducto(productoBuscado)
+                            ProductosValidator.validarStock(productoBuscado, itemJson.cantidad)
 
-        if (!direccion) {
-            throw new Error("La direccion no existe")
-        }
+                            return new ItemPedido(productoBuscado, itemJson.cantidad);
+                        })
+                }))
+                    // ItemsPedidoMapper.mapAll(nuevoPedidoJson.items)
+                .then(items => {
+                    const direccion = DireccionesMapper.map(nuevoPedidoJson.direccionEntrega)
+                    const nuevo_pedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
 
-        const items = nuevoPedidoJson.items.map(itemJson => {
-            const productoBuscado = ProductosService.obtenerProducto(itemJson.productoId);
-            if (!productoBuscado) {
-                throw new Error(`Producto con id ${itemJson.productoId} no existe`);
-            }
+                    NotificacionesService.crearNotificacion(nuevo_pedido)
 
-            return new ItemPedido(productoBuscado, itemJson.cantidad, productoBuscado.getPrecio());
-        });
-
-        const nuevoPedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
-        NotificacionesService.crearNotificacion(nuevoPedido)
-        return this.pedidosRepository.save(nuevoPedido)
-    }
-
-    obtenerPedidosPorUserId(userId) {
-        return this.pedidosRepository.findByUserId(userId)
+                    return this.pedidosRepository.save(nuevo_pedido)
+                })
+            })
     }
 
     actualizarPedido(idPedido, nuevoEstadoJson) {
-        const usuario = UsuariosService.obtenerUsuario(nuevoEstadoJson.usuarioId)
-        const pedido = this.pedidosRepository.findById(idPedido)
+        const usuario_id = nuevoEstadoJson.usuarioId
+        return UsuariosService.obtenerUsuario(usuario_id)
+            .then(usuario => {
+                UsuariosValidator.validarUsuario(usuario)
+                return this.pedidosRepository.findById(idPedido)
+                    .then(pedido => {
+                        PedidosValidator.validarPedido(pedido)
+                        PedidosValidator.validarCambioEstado(pedido, nuevoEstadoJson.estado)
 
-        if (pedido.estado === "ENVIADO" && nuevoEstadoJson.estado === "CANCELADO") {
-            throw new Error(`Ups. No se puede modificar el pedido...`)
-        }
-
-        const pedido_actualizado = this.pedidosRepository.update(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
-
-        if (pedido_actualizado){
-            NotificacionesService.crearNotificacion(pedido_actualizado)
-        }
-
-        return pedido_actualizado
-    }
-
-    eliminarPedido(id) {
-        return this.pedidosRepository.deleteById(id)
+                        return this.pedidosRepository.update(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
+                    })
+            })
+            .then(pedidoActualizado => {
+                NotificacionesService.crearNotificacion(pedidoActualizado)
+                return pedidoActualizado
+            })
     }
 }
-
-
 
 export default new PedidosService()

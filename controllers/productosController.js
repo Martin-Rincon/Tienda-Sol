@@ -1,54 +1,34 @@
-import ProductoService from "../services/productoService.js";
-import { productoToDTO } from "../DTOs/productosDTO.js";
-import {  productoSchema2, idTransform } from "./validadores.js"
+import ProductosService from "../services/productosService.js";
+import { showBodyErrors, validarIdParam } from "./validadores.js"
+import { productoSchema } from "./schemas/productoSchema.js";
+import ProductosDTOs from "../DTOs/productosDTO.js";
 
 
 
 class ProductosController {
-    constructor() {
-        this.productosService = ProductoService;
-    }
 
     obtenerProducto(req, res) {
-        const result_id = idTransform.safeParse(req.params.id)
+        const producto_id = validarIdParam(req, res)
 
-        if (result_id.error) {
-            res.status(400).json(result_id.error.issues)
-            return
-        }
+        return ProductosService.obtenerProducto(producto_id)
+            .then(productoBuscado => res.status(200).json(ProductosDTOs.productoToDTO(productoBuscado)))
+    }
 
-        const id = result_id.data
-        const producto = this.productosService.obtenerProducto(id);
-
-        if (!producto) {
-            res.status(404).json({error: "Producto no encontrado"})
-            return
-        }
-
-        res.status(200).json(producto)
+    obtenerProductosPaginado(req, res) {
+        return ProductosService.obtenerProductosPaginado(req.page, req.filters, req.sort)
+            .then(productos => res.status(200).json(ProductosDTOs.productosToDTO(productos)))
     }
 
     crearProducto(req, res) {
         const body = req.body
-        const result_body = productoSchema2.safeParse(body)
+        const result_body = productoSchema.safeParse(body)
 
         if (!result_body.success) {
-            const errores = result_body.error.issues.map(e => ({
-                path: e.path.join("."),
-                message: e.message
-            }));
-            res.status(400).json({errores})
-            return
+            return showBodyErrors(req, res, result_body)
         }
 
-        const producto_creado = this.productosService.crearProducto(result_body.data);
-
-        if (!producto_creado) {
-            res.status(500).json({error: "Error al crear el producto"})
-            return
-        }
-
-        res.status(201).json(producto_creado)
+        return ProductosService.crearProducto(result_body.data)
+            .then(producto_creado => res.status(201).json(ProductosDTOs.productoToDTO(producto_creado)))
     }
 }
 

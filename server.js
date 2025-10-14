@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
-import routes from "./routes/routes.js";
+import router from "./routes/routes.js";
+import {connect} from "./clients/mongoClient.js";
 
 
 const envFile = process.env.NODE_ENV === "production" ? ".env.production" : ".env.development"; //
@@ -9,6 +10,8 @@ const app = express();
 
 app.use(express.json());
 
+
+
 console.log(`Environment: ${process.env.NODE_ENV}`);
 console.log(`API Base URL: ${process.env.API_BASE_URL}`);
 
@@ -16,8 +19,17 @@ console.log(`API Base URL: ${process.env.API_BASE_URL}`);
 
 
 const PORT = process.env.PORT;
-routes.forEach(router => app.use(router));
+app.use(router);
 
-app.listen(PORT, () => {
-  console.log(`API Testing demo running on http://localhost:${PORT}`);
-});
+connect()
+    .then(() => {
+      console.info("✅ Conectado a MongoDB");
+      app.listen(PORT, () => {
+        console.log(`API Testing demo running on http://localhost:${PORT}`);
+      });
+    })
+    .catch(err => {
+      console.error("❌ No se pudo conectar a MongoDB:", err);
+      process.exit(1); // corta el proceso si no hay DB
+    });
+

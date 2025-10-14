@@ -1,43 +1,25 @@
-class PedidosRepository {
+import {Repository} from "./repository.js";
+import {OrderModel} from "../models/entities/pedido.js"
+
+
+class PedidosRepository extends Repository {
     constructor() {
-        this.pedidos = []
-        this.ultimo_id = 1
+        super(OrderModel);
     }
 
-    findById(id) {
-        return this.pedidos.find(pedido => pedido.id === id)
-    }
-
-    save(pedido) {
-        pedido.id = this.ultimo_id++
-        this.pedidos.push(pedido)
-
-        return pedido
-    }
-
-    findByUserId(userId) {
-        return this.pedidos.filter(p => p.comprador.getId() === userId)
-    }
-
-    deleteById(id) {
-        const index = this.pedidos.findIndex(pedido => pedido.id === id)
-        if (index !== -1) {
-            const pedidoEliminado = this.pedidos.splice(index, 1)[0]
-            return pedidoEliminado
-        }
-        return null
+    findByUserId(usuario_id) {
+        return this.model.find(usuario_id)
     }
 
     update(idPedido, usuario, nuevoEstado, motivo,) {
-        const indice = this.pedidos.findIndex(p => p.id === idPedido);
-        if (indice === -1) {
-            return null
-        }
-        const pedido = this.pedidos[indice]
-        pedido.actualizarEstado(nuevoEstado, usuario, motivo)
-        this.pedidos[indice] = pedido
-        return pedido
+        return this.model.findById(idPedido)
+            .then( pedido=>{
+                pedido.actualizarEstado(nuevoEstado, usuario, motivo)
+                return pedido.save()
+            })
+        //TODO
     }
+
 }
 
 export default PedidosRepository

@@ -1,6 +1,6 @@
 import NotificacionesRepository from "../repositories/notificacionesRepository.js";
-import { Notificacion } from "../models/entities/notificacion.js";
-import { FactoryNotificacion } from "../models/entities/factoryNotificacion.js";
+import FactoryNotificacion from "../models/entities/factoryNotificacion.js"
+import NotificacionValidator from "./validators/NotificacionValidator.js";
 
 class NotificacionesService{
     constructor() {
@@ -8,14 +8,19 @@ class NotificacionesService{
     }
 
     crearNotificacion(pedido){
-        const factoryNotificacion = new FactoryNotificacion()
-        const nuevaNotificacion = factoryNotificacion.crearSegunPedido(pedido)
-        this.notificacionesRepository.save(nuevaNotificacion)
-
+        const nueva_notificacion = FactoryNotificacion.crearSegunPedido(pedido)
+        this.notificacionesRepository.save(nueva_notificacion)
     }
-    obtenerNotificaciones(userId){
-        return this.notificacionesRepository.findByUserId(userId)
+
+    obtenerNotificaciones(filtros) {
+        return this.notificacionesRepository.findByUserId(filtros)
+    }
+
+    leerNotificacion(notificacion_id) {
+        return this.notificacionesRepository.readNotification(notificacion_id)
+            .then(notificacion => NotificacionValidator.validarNotificaciones(notificacion))
     }
 }
+
 
 export default new NotificacionesService()
