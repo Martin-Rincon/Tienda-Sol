@@ -1,81 +1,36 @@
 import { z } from "zod";
+import { Types } from "mongoose";
 
-export const idTransform = z.string().transform(((val, ctx)  => {
-    const num = Number(val);
-    if (isNaN(num)) {
+
+export const idTransform = z.string().transform((value, ctx) => {
+    if (!Types.ObjectId.isValid(value)) {
         ctx.addIssue({
             code: "INVALID_ID",
-            message: "id must be a number"
+            message: "Debe ser un ObjectId"
         });
         return z.NEVER;
     }
-    return num;
-}))
+    return value; // devuelve el string válido
+});
 
-export const compradorSchema = z.object({
-    id: z.number(),    //idTransform,
-    nombre: z.string(),
-    email: z.string(),
-    telefono: z.string(),
-    tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"]),
-    fecha: z.preprocess(val => new Date(val), z.date()) // z.date()
-})
 
-export const usuarioSchema2 = z.object({
-    nombre: z.string(),
-    email: z.string(),
-    telefono: z.string(),
-    tipo: z.enum(["COMPRADOR", "VENDEDOR", "ADMIN"])
-})
+export function validarIdParam(req, res) {
+    const result = idTransform.safeParse(req.params.id);
 
-const categoriaSchema = z.object(
-    {
-        nombre: z.string()
-
+    if (!result.success) {
+        return res.status(400).json(result.error.issues);
     }
-)
+
+    return result.data; // devuelve el string validado
+}
 
 
-const itemPedidoSchema = z.object({
-    productoId: z.number(),
-    cantidad: z.number().min(1)
-})
 
-export const direccionEntregaSchema= z.object({
-    usuarioId: z.number(),
-    calle: z.string(),
-    altura: z.number(),
-    piso : z.number(),
-    departamento: z.string(),
-    codigo_postal: z.string(),
-    ciudad: z.string(),
-    provincia: z.string(),
-    pais: z.string(),
-    latitud: z.number(),
-    longitud: z.number()
-})
+export function showBodyErrors(req, res, result_body) {
+    const errores = result_body.error.issues.map(e => ({
+        path: e.path.join("."),
+        message: e.message
+    }));
 
-export const pedidoSchema = z.object({
-    compradorId: z.number(),
-    items: itemPedidoSchema.array().min(1),
-    moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]),
-    direccionId: z.number()
-})
-
-export const cambioEstadoSchema = z.object({
-    usuarioId: z.number(), //
-    estado: z.enum(["PENDIENTE","CONFIRMADO","EN_PREPARACION" ,"ENVIADO", "ENTREGADO", "CANCELADO"]),
-    motivo: z.string()
-})
-
-
-export const productoSchema2 = z.object({
-    vendedorId: z.number(),
-    titulo: z.string(),
-    descripcion: z.string(),
-    categorias: z.array(categoriaSchema),
-    precio: z.number(),
-    moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]),
-    stock: z.number(),
-    fotos: z.string().array().min(1)
-})
+    return res.status(400).json({errores})
+}

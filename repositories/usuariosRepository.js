@@ -1,17 +1,10 @@
-class UsuariosRepository {
+import {Repository} from "./repository.js";
+import {UserModel} from "../models/entities/usuario.js";
+
+
+class UsuariosRepository extends Repository {
     constructor() {
-        this.usuarios = []
-        this.ultimo_id = 1;
-    }
-
-    findById(id) {
-        return this.usuarios.find(usuario => usuario.id === id)
-    }
-
-    save(usuario) {
-        usuario.id = this.ultimo_id++
-        this.usuarios.push(usuario)
-        return usuario
+        super(UserModel);
     }
 }
 

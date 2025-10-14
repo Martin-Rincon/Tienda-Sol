@@ -1,16 +1,25 @@
-class NotificacionesRepository {
+import {Repository} from "./repository.js";
+import {NotificationModel} from "../models/entities/notificacion.js"
+
+
+class NotificacionesRepository extends Repository {
+
     constructor() {
-        this.notificaciones = []
-        this.ultimo_id = 1;
+        super(NotificationModel);
     }
 
-    save(notificacion) {
-        notificacion.id = this.ultimo_id++;
-        this.notificaciones.push(notificacion)
+    findByUserId(filtros) {
+        return this.model.find(filtros)
     }
-    findByUserId(user) {
-        return this.notificaciones.filter(n => n.usuario_destino.id === user)
+
+    readNotification(notificationId) {
+        return this.model.findById(notificationId)
+            .then( notificacion=>{
+                notificacion.marcarComoLeida()
+                return notificacion.save()
+            })
     }
 }
+
 
 export default NotificacionesRepository
