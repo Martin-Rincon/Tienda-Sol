@@ -51,6 +51,5 @@ class ProductosRepository  extends Repository {
             })
             .catch(err => console.error("Error actualizando stock:", err));*/
     }
-}
 
 export default ProductosRepository
