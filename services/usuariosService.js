@@ -12,29 +12,29 @@ class UsuariosService {
         this.usuariosRepository = new UsuariosRepository()
     }
 
-    obtenerUsuario(usuarioId) {
-        return this.usuariosRepository.findById(usuarioId)
+    obtenerUsuario(usuario_id) {
+        return this.usuariosRepository.findById(usuario_id)
             .then(usuario => UsuariosValidator.validarUsuario(usuario))
     }
-
-    obtenerPedidosUsuario(usuarioId) {
-        return this.obtenerUsuario(usuarioId)
-            .then(usuario => PedidosService.obtenerPedidosPorIdUsuario(usuario._id))
+    
+    obtenerNotificacionesUsuario(usuario_id, filtros) {
+        return this.obtenerUsuario(usuario_id)
+            .then(usuario => NotificacionesService.obtenerNotificaciones({ ...filtros, usuario_destino: usuario._id }))
+    }
+    
+    obtenerPedidosUsuario(usuario_id, filtros) {
+        return this.obtenerUsuario(usuario_id)
+            .then(usuario => PedidosService.obtenerPedidos({ ...filtros, comprador: usuario._id }))
     }
 
-    obtenerProductosUsuario(usuarioId, pagina, filtros, ordenamiento) {
-        return this.obtenerUsuario(usuarioId)
+    obtenerProductosUsuario(usuario_id, pagina, filtros, ordenamiento) {
+        return this.obtenerUsuario(usuario_id)
             .then(usuario => {
                 UsuariosValidator.validarVendedor(usuario)
                 return ProductosService.obtenerProductosPaginado(pagina,{ ...filtros, vendedor: usuario._id }, ordenamiento)
             })
     }
-
-    obtenerNotificacionesUsuario(usuarioId, filtros) {
-        return this.obtenerUsuario(usuarioId)
-            .then(usuario => NotificacionesService.obtenerNotificaciones({ ...filtros, usuario_destino: usuario._id }))
-    }
-
+    
     crearUsuario(nuevoUsuarioJson) {
         const nuevo_usuario = UsuariosMapper.map(nuevoUsuarioJson)
         return this.usuariosRepository.save(nuevo_usuario)

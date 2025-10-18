@@ -17,13 +17,13 @@ export class PedidosService {
         this.pedidosRepository = new PedidosRepository()
     }
 
-    obtenerPedido(pedidoId) {
-        return this.pedidosRepository.findById(pedidoId)
+    obtenerPedido(usuario_id) {
+        return this.pedidosRepository.findById(usuario_id)
             .then(pedido => PedidosValidator.validarPedido(pedido))
     }
-
-    obtenerPedidosPorIdUsuario(usuarioId) {
-        return this.pedidosRepository.findByUserId({ comprador: usuarioId })
+    
+    obtenerPedidos(filtros) {
+        return this.pedidosRepository.findBy(filtros)
             .then(pedidos => PedidosValidator.validarPedidos(pedidos))
     }
 
@@ -48,29 +48,31 @@ export class PedidosService {
                     const direccion = DireccionesMapper.map(nuevoPedidoJson.direccionEntrega)
                     const nuevo_pedido = PedidosMapper.map(nuevoPedidoJson, comprador, items, direccion)
 
-                    ProductosService.reducirStock(items)
-
-                    NotificacionesService.crearNotificacion(nuevo_pedido)
-
-                    return this.pedidosRepository.save(nuevo_pedido)
+                    return ProductosService.reducirStock(items)
+                        .then(() => {
+                            NotificacionesService.crearNotificacion(nuevo_pedido)
+                            return this.pedidosRepository.save(nuevo_pedido)
+                        })
                 })
             })
     }
 
-    actualizarPedido(idPedido, nuevoEstadoJson) {
+    actualizarPedido(pedidoId, nuevoEstadoJson) {
         const usuario_id = nuevoEstadoJson.usuarioId
         return UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario => {
                 UsuariosValidator.validarUsuario(usuario)
-                return this.pedidosRepository.findById(idPedido)
+                return this.pedidosRepository.findById(pedidoId)
                     .then(pedido => {
                         PedidosValidator.validarPedido(pedido)
                         PedidosValidator.validarCambioEstado(pedido, nuevoEstadoJson.estado)
-                        if(nuevoEstadoJson.estado==="ENVIADO") {
-                            console.log("Estado del pedido:", nuevoEstadoJson.estado);
-                            ProductosService.agregarVentas(pedido.items)
+                        if (pedido.estado === nuevoEstadoJson.estado) {
+                            return pedido
+                        } else if (nuevoEstadoJson.estado === "ENVIADO") {
+                            return ProductosService.agregarVentas(pedido.items)
+                                .then(() => this.pedidosRepository.updateState(pedidoId, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo))
                         }
-                        return this.pedidosRepository.updateState(idPedido, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
+                        return this.pedidosRepository.updateState(pedidoId, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
                     })
             })
             .then(pedidoActualizado => {

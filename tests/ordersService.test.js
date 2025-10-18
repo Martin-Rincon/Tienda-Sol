@@ -121,7 +121,7 @@ describe("PedidosService", ()=>{
         mockRepoPedido.findByUserId.mockResolvedValue(pedidosMock);
         PedidosValidator.validarPedidos.mockReturnValue(pedidosMock);
 
-        return PedidosService.obtenerPedidosPorIdUsuario("68e179db83b5fdd20617afb2")
+        return PedidosService.obtenerPedidos("68e179db83b5fdd20617afb2")
             .then((pedidos) => {
                 expect(mockRepoPedido.findByUserId).toHaveBeenCalledWith({ comprador: "68e179db83b5fdd20617afb2" });
                 expect(PedidosValidator.validarPedidos).toHaveBeenCalledWith(pedidosMock);

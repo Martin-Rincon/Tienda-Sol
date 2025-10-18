@@ -27,7 +27,7 @@ class UsuariosController {
     obtenerPedidosUsuario(req, res) {
         const usuario_id = validarIdParam(req, res)
 
-        return UsuariosService.obtenerPedidosUsuario(usuario_id)
+        return UsuariosService.obtenerPedidosUsuario(usuario_id, req.filters)
             .then(pedidos => res.status(200).json(PedidosDTOs.pedidosToDTO(pedidos)))
     }
 

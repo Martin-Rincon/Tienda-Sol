@@ -180,7 +180,7 @@ describe("UsuariosService", () => {
 
         UsuariosValidator.validarUsuario.mockReturnValue(usuario);
         usuariosRepositoryMock.findById.mockResolvedValue(usuario);
-        PedidosService.obtenerPedidosPorIdUsuario.mockResolvedValue(pedidosMock);   
+        PedidosService.obtenerPedidos.mockResolvedValue(pedidosMock);
         return UsuariosService.obtenerUsuario("68e179db83b5fdd20617afb2")
             .then((usuario)=>{
                 expect(usuariosRepositoryMock.findById).toHaveBeenCalledWith("68e179db83b5fdd20617afb2");
@@ -190,8 +190,8 @@ describe("UsuariosService", () => {
                 return UsuariosService.obtenerPedidosUsuario("68e179db83b5fdd20617afb2")
             })  
             .then((pedidosObtenidos)=>{
-                expect(PedidosService.obtenerPedidosPorIdUsuario).toHaveBeenCalledWith("68e179db83b5fdd20617afb2");
-                expect(PedidosService.obtenerPedidosPorIdUsuario).toHaveBeenCalledTimes(1);
+                expect(PedidosService.obtenerPedidos).toHaveBeenCalledWith("68e179db83b5fdd20617afb2");
+                expect(PedidosService.obtenerPedidos).toHaveBeenCalledTimes(1);
                 expect(pedidosObtenidos).toEqual(pedidosMock);
             })  
         })

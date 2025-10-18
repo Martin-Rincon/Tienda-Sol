@@ -13,7 +13,7 @@ class NotificacionesService{
     }
 
     obtenerNotificaciones(filtros) {
-        return this.notificacionesRepository.findByUserId(filtros)
+        return this.notificacionesRepository.findBy(filtros)
     }
 
     leerNotificacion(notificacion_id) {

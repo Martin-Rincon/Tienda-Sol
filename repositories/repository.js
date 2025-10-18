@@ -3,8 +3,8 @@ export class Repository {
         this.model = model
     }
 
-    findAll() {
-        return this.model.find()
+    findBy(filters) {
+        return this.model.find(filters)
     }
 
     findById(object_id) {

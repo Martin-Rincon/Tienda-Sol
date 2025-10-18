@@ -8,13 +8,9 @@ class NotificacionesRepository extends Repository {
         super(NotificationModel);
     }
 
-    findByUserId(filtros) {
-        return this.model.find(filtros)
-    }
-
     readNotification(notificationId) {
         return this.model.findById(notificationId)
-            .then( notificacion=>{
+            .then( notificacion => {
                 notificacion.marcarComoLeida()
                 return notificacion.save()
             })

@@ -12,13 +12,14 @@ class ProductosService {
         this.productosRepository = new ProductosRepository()
     }
 
-    obtenerProducto(productoId) {
-        return this.productosRepository.findById(productoId)
+    obtenerProducto(producto_id) {
+        return this.productosRepository.findById(producto_id)
             .then(producto => ProductosValidator.validarProducto(producto))
     }
 
     obtenerProductosPaginado(pagina, filtros, ordenamiento) {
         return this.productosRepository.findbyPage(pagina, filtros, ordenamiento)
+            .then(productos => ProductosValidator.validarProductos(productos))
     }
 
     crearProducto(nuevoProductoJson) {
@@ -32,13 +33,16 @@ class ProductosService {
                 return this.productosRepository.save(nuevo_producto)})
     }
 
-    agregarVentas(items) {
-        items.forEach(item =>{
-            this.productosRepository.updateQuantitySold(item)});
+    reducirStock(items) {
+        return Promise.all(
+            items.map(item => this.productosRepository.decreaseStock(item))
+        )
     }
 
-    reducirStock(items) {
-        items.forEach(item => this.productosRepository.decreaseStock(item))
+    agregarVentas(items) {
+        return Promise.all(
+            items.map(item => this.productosRepository.updateQuantitySold(item))
+        )
     }
 }
 

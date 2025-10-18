@@ -7,19 +7,13 @@ class PedidosRepository extends Repository {
         super(OrderModel);
     }
 
-    findByUserId(usuario_id) {
-        return this.model.find(usuario_id)
-    }
-
-    updateState(idPedido, usuario, nuevoEstado, motivo,) {
-        return this.model.findById(idPedido)
-            .then( pedido=>{
+    updateState(pedidoId, usuario, nuevoEstado, motivo,) {
+        return this.model.findById(pedidoId)
+            .then(pedido => {
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)
                 return pedido.save()
             })
-        //TODO
     }
-
 }
 
 export default PedidosRepository

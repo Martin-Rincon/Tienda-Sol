@@ -7,10 +7,10 @@ export function queryParamsHandler(req, res, next) {
 }
 
 function parsePage(req) {
-    const page = Number(req.query.page);
+    const page = Math.max(1, Number(req.query.page))
 
     if (!page || page <= 0) {
-        return { page: 1 };
+        return { page: 1 }
     }
 
     return page
@@ -47,7 +47,6 @@ function parseFilters(req) {
         filtros.leida = req.query.leida === "true"
     }
 
-
     return filtros;
 }
 
@@ -55,7 +54,7 @@ function parseSort(req) {
     const sortOptions = {
         precio_asc: { precio: 1 },
         precio_desc: { precio: -1 },
-        most_sold: { cantidadVendida: -1 },
+        most_sold: { cantidad_vendida: -1 },
     }
 
     return sortOptions[req.query.sort] ||  { fechaCreacion: 1 }
