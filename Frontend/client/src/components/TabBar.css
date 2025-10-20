@@ -1,0 +1,17 @@
+.tabbar-bg{
+    background-color: var(--silver);
+    color:var(--paperWhite);
+    padding: 5px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tabbar-bg > div {
+    border-right: 1px solid var(--paperWhite);
+    padding: 0 15px;
+}
+
+.tabbar-bg > div:last-child {
+    border-right: none;
+}

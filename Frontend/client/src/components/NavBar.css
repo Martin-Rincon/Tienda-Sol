@@ -1,0 +1,193 @@
+.navbar-bg{
+    background-color: var(--balckSteel); /* Azul oscuro */
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;}
+
+.navbar-title{
+    color:var(--gold);
+
+
+}
+.navbar-logo{
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #d9d9d9;
+    border-radius: 20px;
+    padding: 5px 10px;
+    width: 350px;
+    transition: all 0.2s ease;
+}
+.navbar-section-left,
+.navbar-section-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Evita que se encojan */
+}
+
+/* ======================== */
+/* NavBar.css */
+/* ======================== */
+
+/* --- Contenedor del Header Principal (ajustado un poco) --- */
+.navbar-bg {
+    background-color: #1a1a1a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    padding: 15px 30px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* --- Secciones Izquierda, Centro, Derecha --- */
+.navbar-section-left,
+.navbar-section-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.navbar-section-center {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+    padding: 0 20px; /* Sigue siendo importante para el espaciado alrededor */
+}
+
+/* --- Logo y Título (ajustado si es necesario) --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.navbar-logo-image {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    /* Si el logo tiene un fondo blanco y quieres que se "mezcle" */
+    /* filter: brightness(0) invert(1) grayscale(1); /* Intenta esto si tu logo es oscuro y quieres que sea blanco */
+}
+
+.navbar-title {
+    font-size: 2.2rem;
+    margin: 0;
+}
+/* La fuente y el color se manejan en .tienda-sol-title-font del index.css */
+
+
+/* =========================================== */
+/* === ¡LA CLAVE PARA LA BARRA DE BÚSQUEDA PÍLDORA! === */
+/* =========================================== */
+
+.navbar-section-center {
+    display: flex;
+    align-items: center; /* Alinea verticalmente input y botón */
+    flex-grow: 1;
+    max-width: 550px;
+    height: 45px; /* Altura de la píldora */
+
+    /* PROPIEDADES CLAVE PARA LA FORMA Y FONDO */
+    background-color: #333; /* Fondo oscuro consistente para toda la píldora */
+    border-radius: 22.5px; /* Mitad de la altura para el redondeo perfecto */
+    border: none; /* <-- ¡Asegura que no haya bordes externos! */
+    overflow: hidden; /* Recorta cualquier contenido que se salga de los bordes redondeados */
+    box-sizing: border-box; /* Asegura que padding y border se incluyan en el height/width */
+}
+
+.search-input {
+    border: none !important; /* <-- ¡Forzar sin bordes! */
+    background: none !important; /* <-- ¡Forzar fondo transparente! */
+    padding: 0 15px; /* Padding interno para el texto */
+    font-size: 1rem;
+    flex-grow: 1; /* Ocupa el espacio restante */
+    outline: none !important; /* <-- Quita el contorno al enfocar */
+    color: #fff !important; /* <-- Texto blanco! */
+    height: 100%; /* El input ocupa toda la altura de la píldora */
+    box-sizing: border-box;
+}
+
+.search-input::placeholder {
+    color: #bbb !important; /* Placeholder más claro */
+}
+
+.search-button {
+    background: none !important; /* <-- ¡Forzar fondo transparente! */
+    border: none !important; /* <-- ¡Forzar sin bordes! */
+    cursor: pointer;
+    padding: 0 15px; /* Padding alrededor del icono */
+    height: 100%; /* El botón ocupa toda la altura de la píldora */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #bbb !important; /* <-- Color del icono de búsqueda! */
+    transition: color 0.2s;
+    box-sizing: border-box;
+}
+
+.search-button:hover {
+    color: #fff !important; /* Icono blanco al pasar el ratón */
+}
+
+/* Estilos para el icono de Font Awesome dentro del botón */
+.search-button .svg-inline--fa {
+    font-size: 1.2rem;
+    color: currentColor; /* Hereda el color del botón padre */
+}
+
+
+/* --- Íconos de Acción (Carrito, Usuario) --- */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    position: relative;
+    color: #fff; /* Íconos blancos */
+    transition: color 0.2s ease-in-out;
+}
+
+.icon-button:hover {
+    color: #FFD700;
+}
+
+.cart-icon-img,
+.user-icon-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    /* Si tus imágenes de ícono son oscuras y necesitas que se vean blancas en el fondo oscuro,
+       considera usar SVGs o PNGs blancos transparentes. O intenta un filtro: */
+    /* filter: brightness(0) invert(1) grayscale(1); */
+}
+
+
+
+
+
+
+
+
