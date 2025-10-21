@@ -3,7 +3,7 @@ import './Header.css';
 const Header = () => {
     return (
         <header className="header">
-            !10% de descuento a nuestros primeros clientes!
+            ¡10% de descuento a nuestros primeros clientes!
         </header>
     )
 }

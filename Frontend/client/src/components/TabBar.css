@@ -1,17 +1,45 @@
-.tabbar-bg{
+.tabbar-bg {
+    background-color: var(--silver);
+}
+
+.tabbar-menu {
+    color: var(--paperWhite);
+    font-family: "krub-regular";
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    cursor: pointer;
+}
+
+.tabbar-menu > li:hover {
+    color: gainsboro;
+}
+
+
+/*.tabbar-bg{
     background-color: var(--silver);
     color:var(--paperWhite);
-    padding: 5px 30px;
+    padding: 0 30px;
     display: flex;
-    align-items: center;
+    justify-content: center;
+    max-height: 25px;
+}
+
+.tabbar-menu  {
+    font-family: "krub-regular";
+    list-style: none;
+    display: flex;
+    max-height: 15px;
+}
+
+.tabbar-menu > li {
+    display: flex;
+    padding-right: 28px;
     justify-content: center;
 }
 
-.tabbar-bg > div {
-    border-right: 1px solid var(--paperWhite);
-    padding: 0 15px;
-}
-
-.tabbar-bg > div:last-child {
-    border-right: none;
-}
+.tabbar-menu > li:hover {
+    cursor: pointer;
+    color: gainsboro;
+}*/

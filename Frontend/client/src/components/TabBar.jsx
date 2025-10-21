@@ -3,23 +3,15 @@ import "./TabBar.css"
 const TabBar = () => {
     return(
         <>
-            <header className="tabbar-bg krub-regular">
-                <div className="tabbar-categorias">
-                    <p>Categorías</p>
-                </div>
-                <div className={"tabbar-ofertas"}>
-                    <p>Ofertas</p>
-                </div>
-                <div className={"tabbar-destacados"}>
-                    <p>Destacados</p>
-                </div>
-                <div className={"tabbar-vender"}>
-                    <p>Vender</p>
-                </div>
-                <div className={"tabbar-ayuda"}>
-                    <p>Ayuda</p>
-                </div>
-            </header>
+            <div className="tabbar-bg krub-regular">
+                <ul className="tabbar-menu">
+                    <li className="tabbar-categorias">Categorias</li>
+                    <li className="tabbar-ofertas">Ofertas</li>
+                    <li className="tabbar-destacados">Destacados</li>
+                    <li className="tabbar-vender">Vender</li>
+                    <li className="tabbar-ayuda">Ayuda</li>
+                </ul>
+            </div>
         </>
     )
 }
