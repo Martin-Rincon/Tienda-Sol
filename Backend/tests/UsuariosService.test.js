@@ -1,5 +1,5 @@
 import { beforeEach, expect } from "@jest/globals"
-import {Usuario} from "../models/entities/usuario.js"
+import {Usuario} from "../models/entities/usuario"
 
 describe("UsuariosService", ()=>{
     let mockRepo

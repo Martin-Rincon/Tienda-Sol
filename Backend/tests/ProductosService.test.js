@@ -1,5 +1,5 @@
 import { beforeEach, expect, jest } from "@jest/globals"
-import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist.js"
+import {ProductoDoesNotExist} from "../errors/ProductoDoesNotExist"
 describe("ProductosService", ()=>{
     let mockRepoProducto
     let producto

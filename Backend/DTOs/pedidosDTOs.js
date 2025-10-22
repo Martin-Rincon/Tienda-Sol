@@ -2,7 +2,7 @@ class PedidosDTOs {
     pedidoToDTO(pedido) {
         return {
             "id": pedido._id,
-            "comprador": pedido.compradorId,
+            "comprador": pedido.comprador,
             "items": pedido.items,
             "total": pedido.total,
             "moneda": pedido.moneda,

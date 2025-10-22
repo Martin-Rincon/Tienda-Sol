@@ -13,6 +13,10 @@ class PedidosRepository extends Repository {
                 pedido.actualizarEstado(nuevoEstado, usuario, motivo)
                 return pedido.save()
             })
+            .then(pedidoGuardado => {
+                console.log("✅ Pedido guardado en BD:", pedidoGuardado)
+                return pedidoGuardado
+            })
     }
 }
 

@@ -45,7 +45,6 @@ class FactoryNotificacion {
                     this.crearSegunEstadoPedido(pedido.estado)
                 );
                 break;
-
         }
 
         return notificacion;

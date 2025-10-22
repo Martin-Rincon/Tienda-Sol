@@ -58,24 +58,35 @@ export class PedidosService {
     }
 
     actualizarPedido(pedidoId, nuevoEstadoJson) {
+        console.log("🟦 Entrando a actualizarPedido con:", pedidoId, nuevoEstadoJson)
         const usuario_id = nuevoEstadoJson.usuarioId
+        console.log("🟩 Buscando usuario:", usuario_id)
         return UsuariosService.obtenerUsuario(usuario_id)
             .then(usuario => {
+                console.log("🟨 Usuario obtenido:", usuario)
                 UsuariosValidator.validarUsuario(usuario)
+                console.log("🟧 Usuario validado, buscando pedido:", pedidoId)
                 return this.pedidosRepository.findById(pedidoId)
                     .then(pedido => {
+                        console.log("1️⃣ Pedido encontrado:", pedido.estado)
                         PedidosValidator.validarPedido(pedido)
                         PedidosValidator.validarCambioEstado(pedido, nuevoEstadoJson.estado)
+                        console.log("2️⃣ Estado nuevo:", nuevoEstadoJson.estado)
                         if (pedido.estado === nuevoEstadoJson.estado) {
+                            console.log("⚠️ Mismo estado, no actualiza")
                             return pedido
-                        } else if (nuevoEstadoJson.estado === "ENVIADO") {
+                        }
+                        if (nuevoEstadoJson.estado === "ENVIADO") {
+                            console.log("📦 Agregando ventas (ENVIADO)")
                             return ProductosService.agregarVentas(pedido.items)
                                 .then(() => this.pedidosRepository.updateState(pedidoId, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo))
                         }
+                        console.log("➡️ Llamando a updateState con:", nuevoEstadoJson.estado)
                         return this.pedidosRepository.updateState(pedidoId, usuario, nuevoEstadoJson.estado, nuevoEstadoJson.motivo)
                     })
             })
             .then(pedidoActualizado => {
+                console.log("Pedido actualizado:", pedidoActualizado)
                 NotificacionesService.crearNotificacion(pedidoActualizado)
                 return pedidoActualizado
             })
