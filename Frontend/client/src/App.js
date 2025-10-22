@@ -1,13 +1,16 @@
 import './App.css';
-import Header from "./components/Header";
 import NavBar from "./components/NavBar";
 import TabBar from "./components/TabBar";
+import Home from "./components/Home";
 
 function App() {
   return (
       <>
-        <NavBar></NavBar>
-        <TabBar></TabBar>
+          <header>
+              <NavBar></NavBar>
+              <TabBar></TabBar>
+          </header>
+          <Home></Home>
       </>
   );
 }

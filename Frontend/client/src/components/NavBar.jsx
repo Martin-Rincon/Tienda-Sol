@@ -1,23 +1,25 @@
 import React from 'react'
 import logo from "../iconos/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch, faBell, faCircleUser, faCartShopping} from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
 
 const NavBar = () => {
 
     return (
-    <>
-        <header className='navbar-bg'>
+        <div className='navbar-bg'>
             <nav className='navbar'>
                 <div className='navbar-section-left'>
                     <img src={logo} alt="Tienda Sol Logo" className='navbar-logo'/>
                     <h1 className='navbar-title krub-bold'>TIENDA SOL</h1>
+                    <button className='menu-secondary-bg'>
+                        <FontAwesomeIcon className='menu-icon' icon={faBars}/>
+                    </button>
                 </div>
                 <div className='navbar-section-center'>
                     <input
                         type="text"
-                        placeholder="Buscar productos..."
+                        placeholder="Buscar en Tienda Sol..."
                         className= 'search-input'
                     />
                     <button type="submit" className='search-button'>
@@ -30,19 +32,22 @@ const NavBar = () => {
                     </button>
                     <button className='cart-bg'>
                         <FontAwesomeIcon className='cart-icon' icon={faCartShopping}/>
-                        <span>0</span>
+                        <span className='cart-count'>0</span>
                     </button>
                     <button className='notification-bg'>
                         <FontAwesomeIcon className='notification-icon' icon={faBell} />
+                        <span className='notification-count'>0</span>
                     </button>
                     <button className='user-bg'>
                         <FontAwesomeIcon className='user-icon' icon={faCircleUser}/>
                     </button>
+                    <button className='menu-bg'>
+                        <FontAwesomeIcon className='menu-icon' icon={faBars}/>
+                    </button>
                 </div>
             </nav>
-        </header>
-    </>
-  )
+        </div>
+    )
 }
 
 export default NavBar
