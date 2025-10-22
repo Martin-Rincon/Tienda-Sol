@@ -8,7 +8,7 @@ class ProductosRepository  extends Repository {
     }
 
     findbyPage(page, filters, sort) {
-        const limit = 4
+        const limit = 3
 
         return this.model.countDocuments(filters)
             .then(total_documents => {
