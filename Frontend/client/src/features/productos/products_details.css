@@ -1,0 +1,34 @@
+.producto-detalle {
+    cursor: pointer;
+    max-width: 100rem;
+    margin: 20px auto;
+    background-color: var(--paperWhite);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    max-height: 100rem
+}
+
+.producto-imagenes{
+    flex: 0 0 300px;
+    position: relative;
+}
+
+.producto-nombre {
+    white-space: normal;       /* Permite saltos de línea */
+    overflow-wrap: break-word; /* Corta palabras largas si es necesario */
+    word-wrap: break-word;     /* Compatibilidad con navegadores viejos */
+    text-align: center;        /* (opcional) centra el texto */
+    line-height: 1.2;          /* mejora la legibilidad */
+}
+
+.producto-imagen-principal {
+
+    width: 100px;
+    height: 100px;
+}
+
+.precio {
+    font-size: 20px;
+}

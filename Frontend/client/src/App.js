@@ -1,7 +1,8 @@
 import './App.css';
-import NavBar from "./components/NavBar";
-import TabBar from "./components/TabBar";
-import Home from "./components/Home";
+import NavBar from "./components/navBar/NavBar";
+import TabBar from "./components/tabBar/TabBar";
+import Home from "./components/home/Home";
+import ProductsDetails from "./features/productos/products_details";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
               <TabBar></TabBar>
           </header>
           <Home></Home>
+          <ProductsDetails id="2"></ProductsDetails>
       </>
   );
 }

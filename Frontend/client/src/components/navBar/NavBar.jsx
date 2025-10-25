@@ -1,5 +1,5 @@
 import React from 'react'
-import logo from "../iconos/logo-tienda-sol.png";
+import logo from "../../iconos/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
