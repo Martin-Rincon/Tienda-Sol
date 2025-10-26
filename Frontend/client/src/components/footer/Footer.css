@@ -1,0 +1,76 @@
+/* Footer.css */
+
+.site-footer {
+    background-color: #222;        /* fondo oscuro */
+    color: #fff;                   /* texto blanco */
+    padding: 2rem 1rem;            /* espacio interno */
+    font-family: sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;             /* ancho máximo del contenido */
+    margin: 0 auto;                /* centrado horizontal */
+    display: flex;
+    justify-content: space-around; /* separa secciones horizontalmente */
+    flex-wrap: wrap;               /* baja a otra fila en pantallas chicas */
+    gap: 2rem;                     /* espacio entre secciones */
+}
+
+.footer-section h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.footer-section p,
+.footer-section a {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    border-top: var(--blackSteel);
+    padding-top: 1rem;
+}
+
+/* Responsive: en pantallas pequeñas */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;    /* apila las secciones verticalmente */
+        align-items: center;       /* centra las secciones */
+        gap: 1.5rem;
+    }
+
+    .footer-section {
+        text-align: center;
+    }
+}
+
+
+/*Tarjetas*/
+.payment-cards {
+    display: flex;           /* pone los logos en fila */
+    gap: 10px;               /* espacio entre cada tarjeta */
+    align-items: center;     /* centra verticalmente los logos */
+    margin-top: 0.5rem;      /* un pequeño espacio desde el título */
+}
+
+.payment-cards img {
+    height: 30px;            /* altura uniforme de los logos */
+    width: auto;             /* mantiene proporción */
+    object-fit: contain;     /* evita que se deformen */
+}
+
+@media (max-width: 768px) {
+    .payment-cards img {
+        height: 25px;
+    }
+}

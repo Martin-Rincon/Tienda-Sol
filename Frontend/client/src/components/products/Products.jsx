@@ -1,5 +1,5 @@
 import "./Products.css"
-import ProductItem from "../productItem/ProductItem"
+import ProductItem from "../productItem/productItem.jsx"
 
 const Products = () => {
     return(

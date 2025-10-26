@@ -1,8 +1,11 @@
 import { productos } from '../../mockdata/Productos'
-import "./ProductItem.css"
+import "./productItem.css"
 
 const ProductItem = (props) => {
     const producto = productos.find((producto) => producto.id === parseInt(props.id));
+
+    console.log("ID recibido:", props.id);
+    console.log("Productos disponibles:", productos.map(p => p.id));
 
     if (!producto) {
         return (

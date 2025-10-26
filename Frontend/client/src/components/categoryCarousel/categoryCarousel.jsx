@@ -3,7 +3,6 @@ import {useState} from "react";
 import {categorias} from "../../mockdata/Categorias"
 import CategoryItem from "../categoryItem/categoryItem";
 
-
 export function CategoryCarousel() {
     const [indice, setIndice] = useState(0)
     const visible = 1
