@@ -15,9 +15,9 @@ function App() {
                 <Route path="/" element={<Layout/>}>
                     <Route index element={<Home/>} />
                     <Route path="/productos/:id" element={<ProductDetail/>}/>
+                    <Route path="/contacto" element={<ContactPage/>}></Route>
                     <Route path="/destacados" element={<DestacadoDetail/>}></Route>
                     <Route path="/ayuda" element={<HelpPage/>}></Route>
-                    <Route path="/contacto" element={<ContactPage/>}></Route>
                 </Route>
             </Routes>
         </BrowserRouter>
@@ -26,11 +26,3 @@ function App() {
 
 export default App;
 
-/*<>
-          <header>
-              <NavBar></NavBar>
-              <TabBar></TabBar>
-          </header>
-          <Home></Home>
-          <Footer></Footer>
-      </>*/

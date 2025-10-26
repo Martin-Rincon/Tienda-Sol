@@ -25,12 +25,18 @@ export function CategoryCarousel() {
 
     useEffect(() => {
         const interval = setInterval(() => {
-            siguiente();
+            // Utilizamos la función de actualización para obtener el estado anterior (prevIndice)
+            setIndice(prevIndice => {
+                if (prevIndice >= categorias.length - visible) {
+                    return 0; // Vuelve al inicio
+                } else {
+                    return prevIndice + 1; // Avanza
+                }
+            });
         }, 3000);
 
         return () => clearInterval(interval);
-    }, [indice]);
-
+    }, []);
     return (
         <div className="carousel-container">
             <div className="categoria-item">

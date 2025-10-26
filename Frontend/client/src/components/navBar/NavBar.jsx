@@ -3,7 +3,7 @@ import logo from "../../iconos/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
-import {Link} from "react-router";
+import {Link} from "react-router-dom";
 
 const NavBar = () => {
     return (

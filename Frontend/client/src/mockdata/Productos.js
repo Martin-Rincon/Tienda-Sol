@@ -87,7 +87,7 @@ export const productos = [
     {
         id: 7,
         vendedor: "68dd2ca0c4db8b5f969311d4",
-        titulo: Lámpara de escritorio",
+        titulo: "Lámpara de escritorio",
         descripcion: "Lámpara LED con brazo flexible",
         categorias: [
             { "nombre": "iluminación" }
@@ -137,7 +137,7 @@ export const productos = [
         "precio": 800,
         "moneda": "PESO_ARG",
         "stock": 50,
-        "fotos": ["/assets/macetas.j,pg"]
-    cantidadVendida : 1
+        "fotos": ["/assets/macetas.j,pg"],
+        cantidadVendida : 1
     }
 ]

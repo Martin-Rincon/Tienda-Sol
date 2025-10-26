@@ -1,46 +1,53 @@
-import '../helpPage/helpPage.css'
-
+import "./helpPage.css"
+import { useState } from "react";
 
 const preguntas = [
     {
         pregunta: "¿Quiénes somos?",
-        respuesta: "Somos el grupo 2"
+        respuesta: "Somos el grupo 2."
     },
     {
         pregunta: "¿Voy a recibir una confirmación de compra?",
-        respuesta: "Sí, una vez finalizada la compra recibirás una notificación de la confirmación..."
+        respuesta: "No."
+    },
+    {
+        pregunta: "¿Cuál es el costo de envío?",
+        respuesta: "El costo de envío será mostrado en base al total de la compra y ubicación en el momento previo a la compra."
     }
 ];
 
+
 const HelpPage = () => {
-    const [activeIndex, setActiveIndex] = useState(null);
+    const [activeIndex, setActiveIndice] = useState(null);
 
     const toggleFAQ = (index) => {
         if (activeIndex === index) {
-            setActiveIndex(null);
+            setActiveIndice(null);
         } else {
-            setActiveIndex(index);
+            setActiveIndice(index);
         }
     };
-    
+
     return (
         <div className="faq-container">
-            {preguntas.map((pregunta, index) => (
+            {preguntas.map((item, indice) => (
                 <div
-                    className={`faq-item ${activeIndex === index ? "active" : ""}`}>
+                    className={`faq-item ${activeIndex === indice ? "active" : ""}`}>
                     <div
                         className="faq-question"
-                        onClick={() => toggleFAQ(index)}>
-                        {faq.question}
+                        onClick={() => toggleFAQ(indice)}>
+                        {item.pregunta}
                     </div>
-                    <div className="faq-answer">
-                        {faq.answer}
-                    </div>
+                    {activeIndex === indice && (
+                        <div
+                            className="faq-answer">
+                            {item.respuesta}
+                        </div>
+                    )}
                 </div>
             ))}
         </div>
     );
-}
-
+};
 
 export default HelpPage;
