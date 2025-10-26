@@ -2,7 +2,7 @@ import './App.css';
 import NavBar from "./components/navBar/NavBar";
 import TabBar from "./components/tabBar/TabBar";
 import Home from "./components/home/Home";
-import ProductsDetails from "./features/productos/products_details";
+import ProductsDetails from "./components/productItem/productItem";
 
 function App() {
   return (

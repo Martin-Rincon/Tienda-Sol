@@ -7,7 +7,7 @@ export const categorySchema = new mongoose.Schema({
 }, {_id: false})
 
 export class Categoria {
-    constructor(nombre) {
+    constructor(nombre, imagen) {
         this.nombre = nombre
     }
 }

@@ -1,7 +1,7 @@
 import { productos } from '../../mockdata/Productos'
-import "./products_details.css"
+import "./productItem.css"
 
-const ProductsDetails = (props) => {
+const ProductItem = (props) => {
     const producto = productos.find((producto) => producto.id === parseInt(props.id));
 
     if (!producto) {
@@ -42,4 +42,4 @@ const ProductsDetails = (props) => {
     );
 }
 
-export default ProductsDetails;
+export default ProductItem;
