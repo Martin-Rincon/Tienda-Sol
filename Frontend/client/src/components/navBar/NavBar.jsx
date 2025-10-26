@@ -3,19 +3,21 @@ import logo from "../../iconos/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
+import {Link} from "react-router";
 
 const NavBar = () => {
-
     return (
         <div className='navbar-bg'>
             <nav className='navbar'>
-                <div className='navbar-section-left'>
-                    <img src={logo} alt="Tienda Sol Logo" className='navbar-logo'/>
-                    <h1 className='navbar-title krub-bold'>TIENDA SOL</h1>
-                    <button className='menu-secondary-bg'>
-                        <FontAwesomeIcon className='menu-icon' icon={faBars}/>
-                    </button>
-                </div>
+                <Link to="/" style={{textDecoration: 'none'}}>
+                    <div className='navbar-section-left'>
+                        <img src={logo} alt="Tienda Sol Logo" className='navbar-logo'/>
+                        <h1 className='navbar-title krub-bold'>TIENDA SOL</h1>
+                    </div>
+                </Link>
+                <button className='menu-secondary-bg'>
+                    <FontAwesomeIcon className='menu-icon' icon={faBars}/>
+                </button>
                 <div className='navbar-section-center'>
                     <input
                         type="text"
@@ -27,9 +29,9 @@ const NavBar = () => {
                     </button>
                 </div>
                 <div className='navbar-section-right'>
-                    <button className='contact'>
+                    <Link to="/contacto" className="contact" style={{textDecoration: 'none'}}>
                         Contacto
-                    </button>
+                    </Link>
                     <button className='cart-bg'>
                         <FontAwesomeIcon className='cart-icon' icon={faCartShopping}/>
                         <span className='cart-count'>0</span>

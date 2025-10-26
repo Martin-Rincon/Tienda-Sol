@@ -11,6 +11,7 @@ export const productos = [
         moneda: "PESO_ARG",
         stock: 40,
         fotos: ["/assets/plato_grande.jpg"],
+        cantidadVendida : 1
     },
     {
         id: 2,
@@ -25,6 +26,7 @@ export const productos = [
         moneda: "PESO_ARG",
         stock: 40,
         fotos: ["/assets/mesa_madera.jpg"],
+        cantidadVendida : 1
     },
     {
         id: 3,
@@ -37,7 +39,8 @@ export const productos = [
         precio: 200,
         moneda: "PESO_ARG",
         stock: 40,
-        fotos: ["/assets/televisor.jpg"]
+        fotos: ["/assets/televisor.jpg"],
+        cantidadVendida : 1
     },
     {
         id: 4,
@@ -51,45 +54,49 @@ export const productos = [
         moneda: "PESO_ARG",
         stock: 20,
         fotos: ["/assets/plato_grande.jpg"],
+        cantidadVendida : 1
     },
         {
-        "id": 5,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
-        "titulo": "Fuente rectangular de vidrio para brownies",
-        "descripcion": "Fuente rectangular de vidrio",
-        "categorias": [
-            { "nombre": "cocina" }
+        id: 5,
+        vendedor: "68dd2ca0c4db8b5f969311d4",
+        titulo: "Fuente rectangular de vidrio para brownies",
+        descripcion: "Fuente rectangular de vidrio",
+        categorias: [
+            { nombre: "cocina" }
         ],
-        "precio": 120,
-        "moneda": "PESO_ARG",
-        "stock": 10,
-        "fotos": ["/assets/fuente.jpg"]
+        precio: 120,
+        moneda: "PESO_ARG",
+        stock: 10,
+        fotos: ["/assets/fuente.jpg"],
+        cantidadVendida : 1
+        },
+    {
+        id: 6,
+        vendedor: "68dd2ca0c4db8b5f969311d4",
+        titulo: "Silla de oficina",
+        descripcion: "Silla ergonómica con ruedas y respaldo ajustable",
+        categorias: [
+            { nombre: "muebles" }
+        ],
+        precio: 4500,
+        moneda: "PESO_ARG",
+        stock: 15,
+        fotos: ["/assets/silla_oficina.jpeg"],
+        cantidadVendida : 1
     },
     {
-        "id": 6,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
-        "titulo": "Silla de oficina",
-        "descripcion": "Silla ergonómica con ruedas y respaldo ajustable",
-        "categorias": [
-            { "nombre": "muebles" }
-        ],
-        "precio": 4500,
-        "moneda": "PESO_ARG",
-        "stock": 15,
-        "fotos": ["/assets/silla_oficina.jpeg"]
-    },
-    {
-        "id": 7,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
-        "titulo": "Lámpara de escritorio",
-        "descripcion": "Lámpara LED con brazo flexible",
-        "categorias": [
+        id: 7,
+        vendedor: "68dd2ca0c4db8b5f969311d4",
+        titulo: Lámpara de escritorio",
+        descripcion: "Lámpara LED con brazo flexible",
+        categorias: [
             { "nombre": "iluminación" }
         ],
         "precio": 1200,
         "moneda": "PESO_ARG",
         "stock": 40,
-        "fotos": ["assets/lampara_escritorio.jpg"]
+        "fotos": ["assets/lampara_escritorio.jpg"],
+        cantidadVendida : 1
     },
     {
         "id": 8,
@@ -102,7 +109,8 @@ export const productos = [
         "precio": 3500,
         "moneda": "PESO_ARG",
         "stock": 20,
-        "fotos": ["/assets/alfombra_gris.jpg"]
+        "fotos": ["/assets/alfombra_gris.jpg"],
+        cantidadVendida : 1
     },
     {
         "id": 9,
@@ -115,7 +123,8 @@ export const productos = [
         "precio": 2500,
         "moneda": "PESO_ARG",
         "stock": 35,
-        "fotos": ["/assets/auriculares_inalambricos.jpeg"]
+        "fotos": ["/assets/auriculares_inalambricos.jpeg"],
+        cantidadVendida : 1
     },
     {
         "id": 10,
@@ -128,6 +137,7 @@ export const productos = [
         "precio": 800,
         "moneda": "PESO_ARG",
         "stock": 50,
-        "fotos": ["/assets/macetas.jpg"]
+        "fotos": ["/assets/macetas.j,pg"]
+    cantidadVendida : 1
     }
 ]

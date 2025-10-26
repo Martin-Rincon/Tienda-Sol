@@ -29,7 +29,7 @@ export function ProductsCarousel() {
                 <div className="productos-container">
                     {productos.slice(indice, indice + visible).map((producto) => (
                         <div className="producto-wrapper" key={producto.id}>
-                            <ProductItem id={producto.id} />
+                            <ProductItem producto={producto} />
                         </div>
                     ))}
                 </div>

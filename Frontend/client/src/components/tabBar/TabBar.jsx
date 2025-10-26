@@ -1,4 +1,5 @@
 import "./TabBar.css"
+import {Link} from "react-router";
 
 const TabBar = () => {
     return(
@@ -6,13 +7,29 @@ const TabBar = () => {
             <ul className="tabbar-menu">
                 <li className="tabbar-categorias">Categorias</li>
                 <li className="tabbar-ofertas">Ofertas</li>
-                <li className="tabbar-destacados">Destacados</li>
+
+                <li className="tabbar-destacados">
+                    <Link to="/destacados" style={{textDecoration: 'none'}}>
+                        Destacados
+                    </Link>
+                </li>
+
                 <li className="tabbar-vender">Vender</li>
-                <li className="tabbar-ayuda">Ayuda</li>
-                <li className="tabbar-contacto">Contacto</li>
+
+                <li className="tabbar-ayuda">
+                    <Link to="/ayuda" style={{textDecoration: 'none'}}>
+                        Ayuda
+                    </Link>
+                </li>
+
+                <li className="tabbar-contacto">
+                    <Link to="/contacto" style={{textDecoration: 'none'}}>
+                        Contacto
+                    </Link>
+                </li>
             </ul>
         </nav>
     )
 }
 
-export default TabBar
+export default TabBar;

@@ -1,5 +1,5 @@
 import "./categoryCarousel.css"
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {categorias} from "../../mockdata/Categorias"
 import CategoryItem from "../categoryItem/categoryItem";
 
@@ -22,6 +22,14 @@ export function CategoryCarousel() {
             setIndice(indice - 1)
         }
     }
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            siguiente();
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [indice]);
 
     return (
         <div className="carousel-container">

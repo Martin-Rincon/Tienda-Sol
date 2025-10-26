@@ -1,43 +1,30 @@
-import { productos } from '../../mockdata/Productos'
 import "./productItem.css"
+import {Link} from "react-router";
 
-const ProductItem = (props) => {
-    const producto = productos.find((producto) => producto.id === parseInt(props.id));
 
-    console.log("ID recibido:", props.id);
-    console.log("Productos disponibles:", productos.map(p => p.id));
+const ProductItem = ({producto}) => {
 
-    if (!producto) {
-        return (
-            <div className="producto-item">
-                <div className="producto-header">
-                    <h1>Producto no encontrado</h1>
-                    <p>No pudimos encontrar el producto deseado</p>
-                </div>
-            </div>
-        );
-    }
 
     return (
-        <button className="producto-item">
-            <div className="producto-item-body">
-                <div className="producto-imagen">
+        <div key={producto.id} className="carousel-card">
+            <Link to={`/productos/${producto.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="producto-card">
+
                     <img
                         src={producto.fotos[0]}
                         alt={producto.titulo}
-                        className="imagen"
+                        className="producto-imagen"
                     />
+
+                    <div className="producto-info">
+                        <h3 className="producto-name">{producto.titulo}</h3>
+                        <div className="producto-details">
+                            <span className="producto-price">$ {producto.precio?.toLocaleString()}</span>
+                        </div>
+                    </div>
                 </div>
-                
-                    <h1 className="titulo">
-                        {producto.titulo}
-                    </h1>
-                    <h2 className="precio">
-                        ${producto.precio}
-                    </h2>
-                
-            </div>
-        </button>
+            </Link>
+        </div>
     );
 }
 
