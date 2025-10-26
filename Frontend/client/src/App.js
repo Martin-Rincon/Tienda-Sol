@@ -2,7 +2,6 @@ import './App.css';
 import NavBar from "./components/navBar/NavBar";
 import TabBar from "./components/tabBar/TabBar";
 import Home from "./components/home/Home";
-import ProductsDetails from "./components/productItem/productItem";
 
 function App() {
   return (
@@ -12,7 +11,6 @@ function App() {
               <TabBar></TabBar>
           </header>
           <Home></Home>
-          <ProductsDetails id="2"></ProductsDetails>
       </>
   );
 }

@@ -1,21 +1,17 @@
-import electronica from '../assets/electronica.jpg'
-import muebles from '../assets/mueble.jpeg'
-import cocina from '../assets/cocina.jpg'
-
 export const categorias = [
     {
         id: 1,
         nombre: "Electrónica",
-        imagen: electronica
+        imagen: '/assets/electronica.jpg'
     },
     {
         id: 2,
         nombre: "Muebles",
-        imagen: muebles
+        imagen: '/assets/mueble.jpeg'
     },
     {
         id: 3,
         nombre: "Cocina",
-        imagen: cocina
+        imagen: "/assets/cocina.jpg"
     }
 ]

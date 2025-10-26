@@ -2,7 +2,7 @@ export const productos = [
     {
         id: 1,
         vendedor: "68dd2ca0c4db8b5f969311d4",
-        titulo: "Plato grande",
+        titulo: "Plato grande de cerámica",
         descripcion: "Cerámica blanca",
         categorias: [
             { "nombre": "cocina" }
@@ -10,7 +10,7 @@ export const productos = [
         precio: 100,
         moneda: "PESO_ARG",
         stock: 40,
-        fotos: ["../../public/imagenes/plato_grande.jpg"],
+        fotos: ["/assets/plato_grande.jpg"],
     },
     {
         id: 2,
@@ -24,12 +24,12 @@ export const productos = [
         precio: 110,
         moneda: "PESO_ARG",
         stock: 40,
-        fotos: ["/imagenes/mesa_madera.jpg"],
+        fotos: ["/assets/mesa_madera.jpg"],
     },
     {
         id: 3,
         vendedorId: "68dd2ca0c4db8b5f969311d4",
-        titulo: "Televisor 4K",
+        titulo: "Televisor 4K 144hz 24 pulgadas (casi como nuevo)",
         descripcion: "144hz 4k 24 pulgadas",
         categorias: [
             { nombre: "tecnologia" }
@@ -37,7 +37,8 @@ export const productos = [
         precio: 200,
         moneda: "PESO_ARG",
         stock: 40,
-        fotos: ["../../public/imagenes/televisor.jpg"]    },
+        fotos: ["/assets/televisor.jpg"]
+    },
     {
         id: 4,
         vendedor: "68dd2ca0c4db8b5f969311d4",
@@ -49,6 +50,84 @@ export const productos = [
         precio: 90,
         moneda: "PESO_ARG",
         stock: 20,
-        fotos: ["../../public/imagenes/plato_decorativo.jpg"],
+        fotos: ["/assets/plato_grande.jpg"],
+    },
+        {
+        "id": 5,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Fuente rectangular de vidrio para brownies",
+        "descripcion": "Fuente rectangular de vidrio",
+        "categorias": [
+            { "nombre": "cocina" }
+        ],
+        "precio": 120,
+        "moneda": "PESO_ARG",
+        "stock": 10,
+        "fotos": ["/assets/fuente.jpg"]
+    },
+    {
+        "id": 6,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Silla de oficina",
+        "descripcion": "Silla ergonómica con ruedas y respaldo ajustable",
+        "categorias": [
+            { "nombre": "muebles" }
+        ],
+        "precio": 4500,
+        "moneda": "PESO_ARG",
+        "stock": 15,
+        "fotos": ["/assets/silla_oficina.jpeg"]
+    },
+    {
+        "id": 7,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Lámpara de escritorio",
+        "descripcion": "Lámpara LED con brazo flexible",
+        "categorias": [
+            { "nombre": "iluminación" }
+        ],
+        "precio": 1200,
+        "moneda": "PESO_ARG",
+        "stock": 40,
+        "fotos": ["assets/lampara_escritorio.jpg"]
+    },
+    {
+        "id": 8,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Alfombra gris de lana",
+        "descripcion": "Alfombra rectangular de lana, color gris",
+        "categorias": [
+            { "nombre": "decoración" }
+        ],
+        "precio": 3500,
+        "moneda": "PESO_ARG",
+        "stock": 20,
+        "fotos": ["/assets/alfombra_gris.jpg"]
+    },
+    {
+        "id": 9,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Auriculares inalámbricos rosa con micrófono incluido",
+        "descripcion": "Auriculares inalámbricos con micrófono",
+        "categorias": [
+            { "nombre": "tecnología" }
+        ],
+        "precio": 2500,
+        "moneda": "PESO_ARG",
+        "stock": 35,
+        "fotos": ["/assets/auriculares_inalambricos.jpeg"]
+    },
+    {
+        "id": 10,
+        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "titulo": "Macetas para plantas pequeñas",
+        "descripcion": "Maceta de cerámica para plantas pequeñas",
+        "categorias": [
+            { "nombre": "jardinería" }
+        ],
+        "precio": 800,
+        "moneda": "PESO_ARG",
+        "stock": 50,
+        "fotos": ["/assets/macetas.jpg"]
     }
 ]

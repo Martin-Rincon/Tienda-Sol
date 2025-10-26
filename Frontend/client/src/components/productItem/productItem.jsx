@@ -1,14 +1,14 @@
 import { productos } from '../../mockdata/Productos'
-import "./productItem.css"
+import "./ProductItem.css"
 
 const ProductItem = (props) => {
     const producto = productos.find((producto) => producto.id === parseInt(props.id));
 
     if (!producto) {
         return (
-            <div className="producto-detalle">
+            <div className="producto-item">
                 <div className="producto-header">
-                    <h1>Producto no encontrado</h1>)
+                    <h1>Producto no encontrado</h1>
                     <p>No pudimos encontrar el producto deseado</p>
                 </div>
             </div>
@@ -16,28 +16,24 @@ const ProductItem = (props) => {
     }
 
     return (
-        <button className="producto-detalle">
-
-            <div className="producto-body">
-                <div className="producto-imagenes">
+        <button className="producto-item">
+            <div className="producto-item-body">
+                <div className="producto-imagen">
                     <img
                         src={producto.fotos[0]}
                         alt={producto.titulo}
-                        className="producto-imagen-principal"
+                        className="imagen"
                     />
                 </div>
+                
+                    <h1 className="titulo">
+                        {producto.titulo}
+                    </h1>
+                    <h2 className="precio">
+                        ${producto.precio}
+                    </h2>
+                
             </div>
-
-
-            <div className="producto-header">
-                <h1 className="producto-nombre">{producto.titulo}</h1>
-            </div>
-
-
-            <div className="productoc-precio">
-                <p className="precio">${producto.precio}</p>
-            </div>
-
         </button>
     );
 }

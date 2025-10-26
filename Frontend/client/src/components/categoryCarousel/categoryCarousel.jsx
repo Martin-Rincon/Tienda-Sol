@@ -26,13 +26,8 @@ export function CategoryCarousel() {
 
     return (
         <div className="carousel-container">
-            <div className="carousel-wrapper">
-                <div className="carousel-viewport">
-                    <div className="carousel-track">
-                        <CategoryItem categoria={categorias[indice]}/>
-                    </div>
-                </div>
-
+            <div className="categoria-item">
+                <CategoryItem categoria={categorias[indice]}/>
                 <button
                     onClick={anterior}
                     disabled={indice === 0}
@@ -40,13 +35,15 @@ export function CategoryCarousel() {
                 >
                     ◀
                 </button>
-
                 <button
                     onClick={siguiente}
                     disabled={indice >= categorias.length - visible}
                     className={`carousel-btn right-btn ${indice >= categorias.length - visible ? "disabled" : ""}`}
                 >
                     ▶
+                </button>
+                <button className="categoria-productos-btn">
+                    Ver Productos
                 </button>
             </div>
         </div>

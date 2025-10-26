@@ -1,4 +1,60 @@
-.producto-detalle {
+.producto-item {
+    cursor: pointer;
+    max-width: 100%;
+    max-height: 100%;
+    background-color: var(--paperWhite);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: center;
+}
+
+.producto-item:hover {
+    background-color: var(--gold);
+}
+
+.producto-item-body {
+    overflow: hidden;
+    margin-top: 1rem;
+    width: 90%;
+    position: relative;
+}
+
+.producto-imagen {
+    background-color: gainsboro;
+    height: 60%;
+}
+
+@media (max-width: 825px) {
+    .producto-imagen {
+        height: 40%;
+    }
+}
+
+.imagen {
+    object-fit: contain; /* debatir si usar cover o contain */
+    width: 100%;
+    height: 100%;
+}
+
+.titulo {
+    font-size: 1rem;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* 👈 muestra solo 2 líneas */
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.precio {
+    position: absolute;
+    bottom: 0;
+}
+
+/*.producto-detalle {
     cursor: pointer;
     max-width: 100rem;
     margin: 20px auto;
@@ -16,11 +72,11 @@
 }
 
 .producto-nombre {
-    white-space: normal;       /* Permite saltos de línea */
-    overflow-wrap: break-word; /* Corta palabras largas si es necesario */
-    word-wrap: break-word;     /* Compatibilidad con navegadores viejos */
-    text-align: center;        /* (opcional) centra el texto */
-    line-height: 1.2;          /* mejora la legibilidad */
+    white-space: normal;       Permite saltos de línea 
+    overflow-wrap: break-word;  Corta palabras largas si es necesario 
+    word-wrap: break-word;      Compatibilidad con navegadores viejos 
+    text-align: center;         (opcional) centra el texto 
+    line-height: 1.2;           mejora la legibilidad 
 }
 
 .producto-imagen-principal {
@@ -32,3 +88,4 @@
 .precio {
     font-size: 20px;
 }
+*/
