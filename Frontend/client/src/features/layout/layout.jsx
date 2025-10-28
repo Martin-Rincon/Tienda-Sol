@@ -9,12 +9,12 @@ const Layout = () => {
     return (
         <>
             <header>
-                <NavBar></NavBar>
-                <TabBar></TabBar>
+                <NavBar/>
+                <TabBar/>
             </header>
-            <Outlet></Outlet>
+            <Outlet/>
 
-            <Footer></Footer>
+            <Footer/>
         </>
     );
 }

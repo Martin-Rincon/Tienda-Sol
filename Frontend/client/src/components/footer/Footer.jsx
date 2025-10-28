@@ -10,11 +10,11 @@ const Footer = () => {
             <div className="footer-section">
                 <h3>Contacto</h3>
                 <p>Email: jmartinez@ng.com</p>
-                <p>Tel: 11 22334455</p>
+                <p>Tel: 11 2233-4455</p>
             </div>
 
             <div className="footer-section">
-                <h3>Encuéstranos en</h3>
+                <h3>Encuéntranos en</h3>
                 <p>Facebook | Instagram | Twitter | Pinterest</p>
             </div>
 

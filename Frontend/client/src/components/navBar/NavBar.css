@@ -23,6 +23,11 @@ NAVBAR-SECTION-LEFT
 */
 .navbar-section-left {
     display: flex;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
     align-items: center;
     gap: 5px;
     cursor: pointer;
@@ -218,7 +223,7 @@ NAVBAR MEDIA
         font-size: 25px
     }
 
-    .navbar-section-left {
+    .navbar-brand {
         position: relative;
         height: 70px;
     }
@@ -229,7 +234,6 @@ NAVBAR MEDIA
 
     .menu-secondary-bg {
         display: block;
-        position: absolute;
         right: 10px;
     }
 

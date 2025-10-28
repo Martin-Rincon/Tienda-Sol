@@ -61,6 +61,7 @@
     gap: 10px;               /* espacio entre cada tarjeta */
     align-items: center;     /* centra verticalmente los logos */
     margin-top: 0.5rem;      /* un pequeño espacio desde el título */
+    justify-content: center;
 }
 
 .payment-cards img {

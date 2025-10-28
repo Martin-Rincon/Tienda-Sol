@@ -137,7 +137,7 @@ export const productos = [
         "precio": 800,
         "moneda": "PESO_ARG",
         "stock": 50,
-        "fotos": ["/assets/macetas.j,pg"],
+        "fotos": ["/assets/macetas.jpg"],
         cantidadVendida : 1
     }
 ]

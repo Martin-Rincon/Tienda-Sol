@@ -18,6 +18,11 @@
     cursor: pointer;
 }
 
+.simple-redirection {
+    text-decoration: none;
+    color: var(--paperWhite);
+}
+
 @media (min-width: 1171px) {
     .tabbar-contacto {
         display: none;

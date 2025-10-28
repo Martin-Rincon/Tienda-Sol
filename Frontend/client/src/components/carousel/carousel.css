@@ -1,0 +1,52 @@
+.carousel-container {
+    display: flex;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.carousel-btn {
+    box-shadow: 0 2px 12px black;
+    font-size: 30px;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+}
+
+.carousel-data {
+    display: flex;
+    gap: 2rem;
+}
+
+.carousel-btn.disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.left-btn {
+    left: 1rem;
+}
+
+.right-btn {
+    right: 1rem;
+}
+
+@media (max-width: 1024px) {
+    .carousel-btn {
+        font-size: 24px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+
+@media (max-width: 390px) {
+    .carousel-btn {
+        font-size: 18px;
+        width: 35px;
+        height: 35px;
+    }
+}

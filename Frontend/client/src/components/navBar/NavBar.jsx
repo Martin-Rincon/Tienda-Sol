@@ -1,5 +1,5 @@
 import React from 'react'
-import logo from "../../iconos/logo-tienda-sol.png";
+import logo from "../../icons/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
@@ -9,15 +9,17 @@ const NavBar = () => {
     return (
         <div className='navbar-bg'>
             <nav className='navbar'>
-                <Link to="/" style={{textDecoration: 'none'}}>
-                    <div className='navbar-section-left'>
-                        <img src={logo} alt="Tienda Sol Logo" className='navbar-logo'/>
-                        <h1 className='navbar-title krub-bold'>TIENDA SOL</h1>
-                    </div>
-                </Link>
-                <button className='menu-secondary-bg'>
-                    <FontAwesomeIcon className='menu-icon' icon={faBars}/>
-                </button>
+                <div className="navbar-section-left">
+                    <Link to="/" style={{textDecoration: 'none'}}>
+                        <div className='navbar-brand'>
+                            <img src={logo} alt="Tienda Sol Logo" className='navbar-logo'/>
+                            <h1 className='navbar-title krub-bold'>TIENDA SOL</h1>
+                        </div>
+                    </Link>
+                    <button className='menu-secondary-bg'>
+                        <FontAwesomeIcon className='menu-icon' icon={faBars}/>
+                    </button>
+                </div>
                 <div className='navbar-section-center'>
                     <input
                         type="text"

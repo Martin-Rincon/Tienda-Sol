@@ -6,9 +6,9 @@ const ProductItem = ({producto}) => {
 
 
     return (
-        <div key={producto.id} className="carousel-card">
+        <div key={producto.id} className="producto-card">
             <Link to={`/productos/${producto.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div className="producto-card">
+                <div className="producto-card-2">
 
                     <img
                         src={producto.fotos[0]}
