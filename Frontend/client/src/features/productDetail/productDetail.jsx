@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
 import './productDetail.css'
-//import {productos} from "../../mockdata/Productos";
+
 import {useEffect, useState} from "react";
-import {getProducto} from "../../ProductosService";
+import {getProductoById} from "../../services/ProductosService";
 import {useCartContext} from "../../contexts/cart/cartContext";
 
 const ProductDetail = () => {
@@ -12,7 +12,7 @@ const ProductDetail = () => {
     const {addToCart} = useCartContext()
 
     useEffect(() => {
-        getProducto(id)
+        getProductoById(id)
             .then((producto_buscado) => setProducto(producto_buscado))
             .catch((err) => console.error(err))
     }, [id]);
@@ -30,7 +30,7 @@ const ProductDetail = () => {
 
     const clicComprarProducto = () => {
         addToCart({
-            producto_id: producto.id,
+            id: producto.id,
             titulo: producto.titulo,
             precio: producto.precio,
         })

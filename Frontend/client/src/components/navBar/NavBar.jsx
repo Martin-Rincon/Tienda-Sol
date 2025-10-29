@@ -1,16 +1,28 @@
-import React from 'react'
+import React, {useState} from 'react'
 import logo from "../../icons/logo-tienda-sol.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import CartDropDown from '../cartDropDown/cartDropDown';
 import {useCartContext} from "../../contexts/cart/cartContext" ;
 
+
 const NavBar = () => {
+    const navigate = useNavigate();
     const {getCartTotalItems,isCartOpen, toggleCart}= useCartContext();
     const cartCount = getCartTotalItems();
+    const [text, setText] = useState("")
+    const searchProduct = async () => {
+        if (text.trim()!=="") { // Solo busca si hay texto
 
+            const query = encodeURIComponent(text.trim());
+
+            navigate(`/productos?titulo=${query}`);
+        } else {
+            console.log("El campo de búsqueda está vacío.");
+        }
+    };
     return (
         <div className='navbar-bg'>
             <nav className='navbar'>
@@ -32,8 +44,15 @@ const NavBar = () => {
                         type="text"
                         placeholder="Buscar en Tienda Sol..."
                         className= 'search-input'
+                        value={text}
+                        onChange={(e) => {setText(e.target.value)}}
+                        onKeyPress={(e) => {
+                            if (e.key === 'Enter') {
+                                searchProduct();
+                            }
+                        }}
                     />
-                    <button type="submit" className='search-button'>
+                    <button type="submit" className='search-button' onClick={searchProduct}>
                         <FontAwesomeIcon icon={faSearch}/>
                     </button>
                 </div>

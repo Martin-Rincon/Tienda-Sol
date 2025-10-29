@@ -1,5 +1,5 @@
 import "./destacadoDetail.css"
-import {getProductosDestacados} from "../../ProductosService";
+import {getProductosDestacados} from "../../services/ProductosService";
 import {useEffect, useState} from "react";
 import ProductItem from "../../components/productItem/productItem";
 
@@ -16,7 +16,7 @@ const DestacadoDetail = () => {
     return (
         <div className="productos-container">
             {productos.map((producto) => (
-                <ProductItem producto={producto}/>
+                <ProductItem key={producto.id} producto={producto}/>
             ))}
         </div>
     );
