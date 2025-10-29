@@ -5,7 +5,7 @@ import Carousel from "../carousel/carousel.jsx";
 
 export function ProductsCarousel() {
     return (
-        <Carousel size={productos.length} visible={6}>
+        <Carousel size={productos.length} visible={5}>
                 {productos.map((producto) => (
                     <ProductItem producto={producto}/>
             ))}

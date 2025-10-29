@@ -24,23 +24,25 @@ const Carousel = ({children, size, visible=1, timePerSlide=0}) => {
 
     return(
         <div className="carousel-container">
-            <button
-                onClick={anterior}
-                disabled={indice === 0}
-                className={`carousel-btn left-btn ${indice === 0 ? "disabled" : ""}`}
-            >
-                ◀
-            </button>
-            <div className="carousel-data">
+            <div className="carousel-elements">
+                <button
+                    onClick={anterior}
+                    disabled={indice === 0}
+                    className={`carousel-btn left-btn ${indice === 0 ? "disabled" : ""}`}
+                >
+                    ◀
+                </button>
+
                 {children.slice(indice, indice + visible)}
+
+                <button
+                    onClick={siguiente}
+                    disabled={indice >= size - visible}
+                    className={`carousel-btn right-btn ${indice >= size - visible ? "disabled" : ""}`}
+                >
+                    ▶
+                </button>
             </div>
-            <button
-                onClick={siguiente}
-                disabled={indice >= size - visible}
-                className={`carousel-btn right-btn ${indice >= size - visible ? "disabled" : ""}`}
-            >
-                ▶
-            </button>
         </div>
     )
 }

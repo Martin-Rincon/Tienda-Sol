@@ -20,7 +20,7 @@ const ProductItem = ({producto}) => {
                             <span className="producto-price">
                                 ${producto.precio.toLocaleString("es-AR")}
                             </span>
-                            <Link to={`/productos/${producto.id}`}>
+                            <Link to={`/productos/${producto.id}`} className="producto-ver-detalles" style={{ textDecoration: 'none'}}>
                                 Ver Detalles
                             </Link>
                         </div>
