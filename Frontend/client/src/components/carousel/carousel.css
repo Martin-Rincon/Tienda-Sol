@@ -46,8 +46,12 @@
     }
 }
 
-@media(max-width: 390px)
+@media(max-width: 517px)
 {
+    .carousel-elements{
+        flex-wrap: wrap;
+    }
+
     .carousel-btn{
         display: none;
     }

@@ -20,7 +20,7 @@
     box-shadow: 0 6px 20px rgba(0,0,0,0.15);
 }
 
-.producto-data {
+.producto-card-body {
     display: flex;
     flex-direction: column;
     position: absolute;
@@ -68,4 +68,24 @@
 
 .producto-ver-detalles:hover {
     color: #0d47a1;
+}
+
+@media(max-width: 768px)
+{
+    .producto-card{
+        max-width: 10rem;
+        max-height: 15rem;
+    }
+
+    .producto-imagen {
+        height: 100px;
+    }
+}
+
+@media(max-width: 387px)
+{
+ .producto-card{
+     width: 8rem;
+     height: 15rem;
+ }
 }
