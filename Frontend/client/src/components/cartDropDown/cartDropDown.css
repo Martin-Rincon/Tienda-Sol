@@ -49,3 +49,19 @@
     cursor: pointer;
     font-size: 16px;
 }
+
+.eliminar {
+    background: none;
+    color: #e63946;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.eliminar:hover {
+    color: #b91c1c;
+    text-decoration: underline;
+}

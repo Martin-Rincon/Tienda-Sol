@@ -1,12 +1,32 @@
 import "./TabBar.css"
-import {Link} from "react-router-dom";
+
+import CategoryDropDown from "../categoryDropDown/categoryDropDown";
+import {Link, useNavigate} from "react-router-dom";
+
 
 const TabBar = () => {
+    const navigate = useNavigate();
+
+    const categorias = [
+        "Ropa",
+        "Electrónica",
+        "Hogar",
+        "Juguetes",
+        "Deportes",
+        "Belleza"
+    ];
+    const handleSelectCategoria = (categoria)=>{
+        const query = encodeURIComponent(categoria);
+        navigate(`/productos?categoria=${query}`);
+    }
     return(
         <nav className="tabbar-bg">
             <ul className="tabbar-menu">
                 <li className="tabbar-categorias">
-                    Categorias
+                    <CategoryDropDown
+                       categorias={categorias}
+                       onSelect={handleSelectCategoria}
+                    />
                 </li>
                 <li className="tabbar-ofertas">
                     Ofertas

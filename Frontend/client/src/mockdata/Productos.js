@@ -1,7 +1,7 @@
 export const productos = [
     {
         id: 1,
-        vendedor: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Plato grande de cerámica",
         descripcion: "Cerámica blanca",
         categorias: [
@@ -15,7 +15,7 @@ export const productos = [
     },
     {
         id: 2,
-        vendedorId: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Mesa redonda de pino",
         descripcion: "Mesa de cocina de madera de pino",
         categorias: [
@@ -30,7 +30,7 @@ export const productos = [
     },
     {
         id: 3,
-        vendedorId: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Televisor 4K 144hz 24 pulgadas (casi como nuevo)",
         descripcion: "144hz 4k 24 pulgadas",
         categorias: [
@@ -44,7 +44,7 @@ export const productos = [
     },
     {
         id: 4,
-        vendedor: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Plato decorativo",
         descripcion: "Plato de cerámica decorada a mano",
         categorias: [
@@ -56,9 +56,9 @@ export const productos = [
         fotos: ["/assets/plato_grande.jpg"],
         cantidadVendida : 1
     },
-        {
+    {
         id: 5,
-        vendedor: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Fuente rectangular de vidrio para brownies",
         descripcion: "Fuente rectangular de vidrio",
         categorias: [
@@ -69,10 +69,10 @@ export const productos = [
         stock: 10,
         fotos: ["/assets/fuente.jpg"],
         cantidadVendida : 1
-        },
+    },
     {
         id: 6,
-        vendedor: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Silla de oficina",
         descripcion: "Silla ergonómica con ruedas y respaldo ajustable",
         categorias: [
@@ -86,7 +86,7 @@ export const productos = [
     },
     {
         id: 7,
-        vendedor: "68dd2ca0c4db8b5f969311d4",
+        vendedorId: "68e567dc59a8ea2c1cde2811",
         titulo: "Lámpara de escritorio",
         descripcion: "Lámpara LED con brazo flexible",
         categorias: [
@@ -100,7 +100,7 @@ export const productos = [
     },
     {
         "id": 8,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "vendedor": "68e567dc59a8ea2c1cde2811",
         "titulo": "Alfombra gris de lana",
         "descripcion": "Alfombra rectangular de lana, color gris",
         "categorias": [
@@ -114,7 +114,7 @@ export const productos = [
     },
     {
         "id": 9,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "vendedor": "68e567dc59a8ea2c1cde2811",
         "titulo": "Auriculares inalámbricos rosa con micrófono incluido",
         "descripcion": "Auriculares inalámbricos con micrófono",
         "categorias": [
@@ -128,7 +128,7 @@ export const productos = [
     },
     {
         "id": 10,
-        "vendedor": "68dd2ca0c4db8b5f969311d4",
+        "vendedor": "68e567dc59a8ea2c1cde2811",
         "titulo": "Macetas para plantas pequeñas",
         "descripcion": "Maceta de cerámica para plantas pequeñas",
         "categorias": [

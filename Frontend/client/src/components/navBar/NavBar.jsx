@@ -11,7 +11,6 @@ import {useCartContext} from "../../contexts/cart/cartContext" ;
 const NavBar = () => {
     const navigate = useNavigate();
     const {getCartTotalItems,isCartOpen, toggleCart}= useCartContext();
-    const cartCount = getCartTotalItems();
     const [text, setText] = useState("")
     const searchProduct = async () => {
         if (text.trim()!=="") { // Solo busca si hay texto
@@ -65,7 +64,7 @@ const NavBar = () => {
                     </Link>
                     <button className='cart-bg' onClick={toggleCart}>
                         <FontAwesomeIcon className='cart-icon' icon={faCartShopping}/>
-                        <span className='cart-count'>{cartCount}</span>
+                        <span className='cart-count'>{getCartTotalItems}</span>
                     </button>
                     {isCartOpen && <CartDropDown />}
                     <button className='notification-bg'>

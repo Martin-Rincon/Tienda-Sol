@@ -1,7 +1,33 @@
+.producto-detail-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.producto-detail-container {
+    display: flex;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    height: 20rem;
+    width: 80%;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+}
+
+.producto-image-section {
+    height: 80%;
+}
+
+.producto-image {
+    height: 100%;
+    object-fit: contain;
+}
+
 /* ProductDetail.css */
 
 /* Contenedor principal */
-.producto-detail-container {
+/*.producto-detail-container {
     max-width: 1000px;
     margin: 2rem auto;
     padding: 1rem 2rem;
@@ -11,7 +37,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Header del producto */
+
 .producto-header {
     text-align: center;
     margin-bottom: 2rem;
@@ -23,15 +49,15 @@
     color: #222;
 }
 
-/* Contenido principal: imagen + info */
+
 .producto-content {
     display: flex;
     gap: 2rem;
-    flex-wrap: wrap; /* responsive */
+    flex-wrap: wrap;
     justify-content: center;
 }
 
-/* Sección de imagen */
+
 .producto-image-section {
     flex: 1 1 300px;
     display: flex;
@@ -46,7 +72,7 @@
     box-shadow: 0 2px 12px rgba(0,0,0,0.1);
 }
 
-/* Sección de info */
+
 .producto-info-section {
     flex: 1 1 300px;
     display: flex;
@@ -54,7 +80,7 @@
     justify-content: space-between;
 }
 
-/* Descripción del producto */
+
 .producto-description {
     font-size: 1rem;
     line-height: 1.5;
@@ -62,7 +88,6 @@
     color: #555;
 }
 
-/* Precio y detalles */
 .producto-price-section {
     background-color: #f5f5f5;
     padding: 1rem;
@@ -82,7 +107,7 @@
     color: #888;
 }
 
-/* Sección de puntos */
+
 .points-section {
     text-align: center;
     margin: 1rem 0;
@@ -91,7 +116,7 @@
     font-weight: 500;
 }
 
-/* Responsive */
+
 @media (max-width: 768px) {
     .producto-content {
         flex-direction: column;
@@ -101,4 +126,4 @@
     .producto-info-section {
         width: 100%;
     }
-}
+}*/

@@ -2,6 +2,7 @@ import './App.css';
 import Home from "./features/home/Home";
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import Layout from "./features/layout/layout";
+import { ToastContainer } from "react-toastify";
 
 import ProductDetail from "./features/productDetail/productDetail";
 import DestacadoDetail from "./features/destacadoDetail/destacadoDetail";
@@ -25,8 +26,20 @@ function App() {
                     </Route>
                 </Routes>
             </BrowserRouter>
-        </CartProvider>
 
+            <ToastContainer
+                position="bottom-right"
+                autoClose={2500}
+                hideProgressBar={false}
+                newestOnTop
+                closeOnClick
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="colored"
+            />
+
+        </CartProvider>
     );
 }
 

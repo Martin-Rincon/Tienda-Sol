@@ -5,7 +5,7 @@ import { useCartContext } from '../../contexts/cart/cartContext';
 import './cartDropDown.css';
 
 const CartDropdown = () => {
-    const { cartItems } = useCartContext();
+    const { cartItems, removeFromCart } = useCartContext();
 
     return (
         <div className='cart-dropdown-container'>
@@ -23,6 +23,15 @@ const CartDropdown = () => {
                                 <span className='price'>
                                     {item.quantity} x ${item.precio?.toLocaleString()}
                                 </span>
+
+                                <div className='eliminar-container'>
+                                    <button
+                                        className='eliminar'
+                                        onClick={() => removeFromCart(item)}
+                                    >
+                                        Eliminar uno
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     ))}
