@@ -8,6 +8,7 @@ import DestacadoDetail from "./features/destacadoDetail/destacadoDetail";
 import HelpPage from "./features/helpPage/helpPage";
 import ContactPage from "./features/contactPage/ContactPage";
 import {CartProvider} from "./contexts/cart/cartContext";
+import SearchResultPage from "./features/searchResultPage/searchResultPage";
 
 function App() {
     return (
@@ -16,6 +17,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Layout/>}>
                         <Route index element={<Home/>} />
+                        <Route path="/productos" element={<SearchResultPage />} />
                         <Route path="/productos/:id" element={<ProductDetail/>}/>
                         <Route path="/contacto" element={<ContactPage/>}></Route>
                         <Route path="/destacados" element={<DestacadoDetail/>}></Route>

@@ -84,8 +84,8 @@
 
 @media(max-width: 387px)
 {
- .producto-card{
-     width: 8rem;
-     height: 15rem;
- }
+    .producto-card{
+        width: 8rem;
+        height: 15rem;
+    }
 }
