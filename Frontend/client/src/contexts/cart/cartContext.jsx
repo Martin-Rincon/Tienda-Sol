@@ -29,12 +29,10 @@ export const CartProvider = ({ children }) => {
         setCartItems((prevItems) => {
             const existingItem = prevItems.find(item => item.id === product.id);
 
-            if (!existingItem) {
+            if (existingItem.quantity === 1) {
                 toast.error(`"${product.titulo}" eliminado del carrito`); //
-                return prevItems;
-            }
-
-            if (existingItem.quantity > 1) {
+                return prevItems.filter(item => item.id !== product.id)
+            } else {
                 toast.warning(`Quitaste una unidad de "${product.titulo}"`);
                 return prevItems.map(item =>
                     item.id === product.id
@@ -42,8 +40,6 @@ export const CartProvider = ({ children }) => {
                         : item
                 );
             }
-
-            return prevItems.filter(item => item.id !== product.id);
         });
     };
 

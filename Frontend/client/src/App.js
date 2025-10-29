@@ -29,7 +29,7 @@ function App() {
 
             <ToastContainer
                 position="bottom-right"
-                autoClose={2500}
+                autoClose={1000}
                 hideProgressBar={false}
                 newestOnTop
                 closeOnClick
