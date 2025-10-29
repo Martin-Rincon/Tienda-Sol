@@ -1,0 +1,86 @@
+/* ====== Contenedor general ====== */
+.productos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    background-color: #eef3f5;
+    justify-items: center;
+}
+
+/* ====== Card individual (Asegura el apilamiento) ====== */
+.producto-card {
+    background-color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 250px;
+
+    /*  Es fundamental para el apilamiento vertical */
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.producto-image {
+    width: 100%;
+    /*  Fija la altura de la imagen para que no empuje el contenido */
+    height: 200px;
+    /*  Asegura que la imagen llene el espacio sin distorsión */
+    object-fit: cover;
+    border-bottom: 3px solid #d63031;
+    display: block;
+}
+
+/* ====== Texto (Compacto y asegurando apilamiento) ====== */
+.producto-info {
+    flex-grow: 0;
+    padding: 10px 10px 15px;
+
+    /* Aseguramos que la info se apile */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.producto-name {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #222;
+    font-weight: 500;
+}
+
+/* ====== Precio ====== */
+.producto-price {
+    display: block;
+    color: #d63031;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+/* ====== Enlace (Ver Detalles) ====== */
+.ver-detalles {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.ver-detalles:hover {
+    color: #0d47a1;
+}
+
+/* ====== Quita subrayado de todos los links internos ====== */
+.link-no-style {
+    text-decoration: none;
+    color: inherit;
+}

@@ -1,6 +1,6 @@
 .producto-card {
     width: 10rem;
-    height: 19rem;
+    height: 21rem;
     display: flex;
     justify-content: center;
     cursor: pointer;
@@ -13,12 +13,12 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.carousel-card:hover {
+.producto-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.15);
 }
 
-.producto-card-2 {
+.producto-data {
     display: flex;
     flex-direction: column;
 }
@@ -59,14 +59,4 @@
 
 .ver-detalles-container {
     margin-top: 0.5rem;
-}
-
-.ver-detalles .link-no-style {
-    text-decoration: none;
-    color: #0077ff;
-    font-weight: 500;
-}
-
-.ver-detalles .link-no-style:hover {
-    text-decoration: underline;
 }

@@ -3,11 +3,13 @@ import './productDetail.css'
 //import {productos} from "../../mockdata/Productos";
 import {useEffect, useState} from "react";
 import {getProducto} from "../../ProductosService";
+import {useCartContext} from "../../contexts/cart/cartContext";
 
 const ProductDetail = () => {
     const { id } = useParams();
     /*const producto = productos.find(h => h.id === parseInt(id));*/
     const [producto, setProducto] = useState(null);
+    const {addToCart} = useCartContext()
 
     useEffect(() => {
         getProducto(id)
@@ -24,6 +26,14 @@ const ProductDetail = () => {
                 </div>
             </div>
         );
+    }
+
+    const clicComprarProducto = () => {
+        addToCart({
+            producto_id: producto.id,
+            titulo: producto.titulo,
+            precio: producto.precio,
+        })
     }
 
     return (
@@ -58,7 +68,7 @@ const ProductDetail = () => {
 
 
             <div className="comprar-container">
-                <button className="comprar">Comprar</button>
+                <button className="comprar" onClick={clicComprarProducto}>Comprar</button>
             </div>
         </div>
     );

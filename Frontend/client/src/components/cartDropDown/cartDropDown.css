@@ -1,0 +1,51 @@
+.cart-dropdown-container {
+    position: absolute; /* Para que flote */
+    top: 70px; /* Ajusta la distancia desde la parte superior de la NavBar */
+    right: 20px; /* Ajusta la posición horizontal */
+    width: 300px; /* Ancho del menú */
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--blackSteel);
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100; /* Asegura que esté por encima de otros elementos */
+    border-radius: 5px;
+}
+
+.empty-message {
+    margin: auto;
+    font-size: 16px;
+}
+
+.cart-items {
+    height: 80%;
+    overflow-y: scroll; /* Permite desplazamiento si hay muchos productos */
+}
+
+.cart-item-card {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.name {
+    font-weight: bold;
+}
+
+.checkout-button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: var(--blackSteel);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}

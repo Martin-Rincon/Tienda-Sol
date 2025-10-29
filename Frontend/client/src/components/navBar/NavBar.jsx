@@ -4,8 +4,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faBell, faCircleUser, faCartShopping, faBars} from '@fortawesome/free-solid-svg-icons';
 import './NavBar.css'
 import {Link} from "react-router-dom";
+import CartDropDown from '../cartDropDown/cartDropDown';
+import {useCartContext} from "../../contexts/cart/cartContext" ;
 
 const NavBar = () => {
+    const {getCartTotalItems,isCartOpen, toggleCart}= useCartContext();
+    const cartCount = getCartTotalItems();
+
     return (
         <div className='navbar-bg'>
             <nav className='navbar'>
@@ -20,6 +25,8 @@ const NavBar = () => {
                         <FontAwesomeIcon className='menu-icon' icon={faBars}/>
                     </button>
                 </div>
+
+
                 <div className='navbar-section-center'>
                     <input
                         type="text"
@@ -30,14 +37,18 @@ const NavBar = () => {
                         <FontAwesomeIcon icon={faSearch}/>
                     </button>
                 </div>
+
+
+
                 <div className='navbar-section-right'>
                     <Link to="/contacto" className="contact" style={{textDecoration: 'none'}}>
                         Contacto
                     </Link>
-                    <button className='cart-bg'>
+                    <button className='cart-bg' onClick={toggleCart}>
                         <FontAwesomeIcon className='cart-icon' icon={faCartShopping}/>
-                        <span className='cart-count'>0</span>
+                        <span className='cart-count'>{cartCount}</span>
                     </button>
+                    {isCartOpen && <CartDropDown />}
                     <button className='notification-bg'>
                         <FontAwesomeIcon className='notification-icon' icon={faBell} />
                         <span className='notification-count'>0</span>

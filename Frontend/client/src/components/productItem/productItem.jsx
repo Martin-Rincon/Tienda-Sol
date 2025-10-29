@@ -1,14 +1,12 @@
 import "./productItem.css"
 import {Link} from "react-router-dom";
 
-
 const ProductItem = ({producto}) => {
-
 
     return (
         <div key={producto.id} className="producto-card">
-            <Link to={`/productos/${producto.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div className="producto-card-2">
+            <Link to={`/productos/${producto.id}`} style={{ textDecoration: 'none', color: 'inherit'}}>
+                <div className="producto-data">
 
                     <img
                         src={producto.fotos[0]}
@@ -19,7 +17,12 @@ const ProductItem = ({producto}) => {
                     <div className="producto-info">
                         <h3 className="producto-name">{producto.titulo}</h3>
                         <div className="producto-details">
-                            <span className="producto-price">$ {producto.precio?.toLocaleString()}</span>
+                            <span className="producto-price">
+                                ${producto.precio.toLocaleString("es-AR")}
+                            </span>
+                            <Link to={`/productos/${producto.id}`}>
+                                Ver Detalles
+                            </Link>
                         </div>
                     </div>
                 </div>

@@ -7,20 +7,24 @@ import ProductDetail from "./features/productDetail/productDetail";
 import DestacadoDetail from "./features/destacadoDetail/destacadoDetail";
 import HelpPage from "./features/helpPage/helpPage";
 import ContactPage from "./features/contactPage/ContactPage";
+import {CartProvider} from "./contexts/cart/cartContext";
 
 function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Layout/>}>
-                    <Route index element={<Home/>} />
-                    <Route path="/productos/:id" element={<ProductDetail/>}/>
-                    <Route path="/contacto" element={<ContactPage/>}></Route>
-                    <Route path="/destacados" element={<DestacadoDetail/>}></Route>
-                    <Route path="/ayuda" element={<HelpPage/>}></Route>
-                </Route>
-            </Routes>
-        </BrowserRouter>
+        <CartProvider>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<Layout/>}>
+                        <Route index element={<Home/>} />
+                        <Route path="/productos/:id" element={<ProductDetail/>}/>
+                        <Route path="/contacto" element={<ContactPage/>}></Route>
+                        <Route path="/destacados" element={<DestacadoDetail/>}></Route>
+                        <Route path="/ayuda" element={<HelpPage/>}></Route>
+                    </Route>
+                </Routes>
+            </BrowserRouter>
+        </CartProvider>
+
     );
 }
 
