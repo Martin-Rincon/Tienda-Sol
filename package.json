@@ -1,5 +1,10 @@
 {
-  "dependencies": {
-    "react-router-dom": "^6.30.1"
+  "name": "root-project",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"BACK,FRONT\" --prefix-colors \"bgBlue.bold,bgGreen.bold\" \"npm run dev --prefix backend\" \"npm start --prefix frontend/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
