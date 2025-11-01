@@ -10,6 +10,8 @@ import HelpPage from "./features/helpPage/helpPage";
 import ContactPage from "./features/contactPage/ContactPage";
 import {CartProvider} from "./contexts/cart/cartContext";
 import SearchResultPage from "./features/searchResultPage/searchResultPage";
+import CartDropdown from "./components/cartDropDown/cartDropDown";
+import CartDrawer from "./components/cartDropDown/cartDrawer";
 
 function App() {
     return (
@@ -26,19 +28,8 @@ function App() {
                     </Route>
                 </Routes>
             </BrowserRouter>
-
-            <ToastContainer
-                position="bottom-right"
-                autoClose={1000}
-                hideProgressBar={false}
-                newestOnTop
-                closeOnClick
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="colored"
-            />
-
+            <CartDrawer></CartDrawer>
+            <CartDropdown />
         </CartProvider>
     );
 }

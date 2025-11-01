@@ -6,11 +6,12 @@ import './NavBar.css'
 import {Link, useNavigate} from "react-router-dom";
 import CartDropDown from '../cartDropDown/cartDropDown';
 import {useCartContext} from "../../contexts/cart/cartContext" ;
+import CartDrawer from "../cartDropDown/cartDrawer";
 
 
 const NavBar = () => {
     const navigate = useNavigate();
-    const {getCartTotalItems,isCartOpen, toggleCart}= useCartContext();
+    const {getCartTotalItems, toggleCart, showDrawer } = useCartContext();
     const [text, setText] = useState("")
     const searchProduct = async () => {
         if (text.trim()!=="") { // Solo busca si hay texto
@@ -66,7 +67,7 @@ const NavBar = () => {
                         <FontAwesomeIcon className='cart-icon' icon={faCartShopping}/>
                         <span className='cart-count'>{getCartTotalItems}</span>
                     </button>
-                    {isCartOpen && <CartDropDown />}
+                    {showDrawer && <CartDrawer />}
                     <button className='notification-bg'>
                         <FontAwesomeIcon className='notification-icon' icon={faBell} />
                         <span className='notification-count'>0</span>

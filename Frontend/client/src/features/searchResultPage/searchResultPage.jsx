@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {getProductos} from "../../services/ProductosService";
 import ProductItem from "../../components/productItem/productItem";
-
+// aca agregar lo de productsView
 const SearchResultsPage = () => {
     // Hook para leer los parámetros de consulta (?q=busqueda)
     const [searchParams] = useSearchParams();

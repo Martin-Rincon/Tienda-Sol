@@ -1,4 +1,4 @@
-import {createContext, useState, useContext, useMemo} from 'react';
+import {createContext, useState, useContext, useMemo, useEffect} from 'react';
 import { toast } from "react-toastify";
 
 export const CartContext = createContext();
@@ -7,23 +7,33 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
 
+    // PARA MOSTRAR UN SNACKBAR //
+    const [lastAdded, setLastAdded] = useState(null)
+    const [showLastAdded, setShowLastAdded] = useState(false)
+
+    // PARA MOSTRAR EL DRAWER (SIDEBAR) //
+    const [showDrawer, setShowDrawer] = useState(false)
+
+
     const addToCart = (product) => {
         setCartItems((prevItems) => {
-            const existingItem = prevItems.find(item => item.id === product.id);
+            const existing_item = prevItems.find(item => item.id === product.id)
+            let updated_items
 
-            if (existingItem) {
-                toast.info(`Agregaste otra unidad de "${product.titulo}"`);
-                return prevItems.map(item =>
-                    item.id === product.id
-                        ? { ...item, quantity: item.quantity + 1 }
-                        : item
-                );
+            if (existing_item) {
+                updated_items = prevItems.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
             } else {
-                toast.success(`"${product.titulo}" agregado al carrito`);
-                return [...prevItems, { ...product, quantity: 1 }];
+                updated_items = [...prevItems, { ...product, quantity: 1 }]
             }
+
+            return updated_items
         });
-    };
+
+        setLastAdded({ ...product, _cartEventId: Date.now() })
+        setShowLastAdded(true)
+    }
+
+    const handleCloseSnackbar = () => setShowLastAdded(false);
 
     const removeFromCart = (product) => {
         setCartItems((prevItems) => {
@@ -47,20 +57,16 @@ export const CartProvider = ({ children }) => {
         setCartItems([]);
     };
 
+    const toggleCart = () => {
+        setShowDrawer(!showDrawer);
+    };
+
     const getCartTotalItems = useMemo(() => {
         return cartItems.reduce((total, item) => total + item.quantity, 0);
     }, [cartItems]);
 
-    // Controla si el carrito desplegable está abierto
-    const [isCartOpen, setIsCartOpen] = useState(false);
-
-    // Alterna el estado de apertura/cierre
-    const toggleCart = () => {
-        setIsCartOpen(!isCartOpen);
-    };
-
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, getCartTotalItems,toggleCart,isCartOpen, removeFromCart, clearCart }}>
+        <CartContext.Provider value={{ cartItems, addToCart, getCartTotalItems, removeFromCart, clearCart, lastAdded, showLastAdded, handleCloseSnackbar, toggleCart, showDrawer }}>
             {children}
         </CartContext.Provider>
     );

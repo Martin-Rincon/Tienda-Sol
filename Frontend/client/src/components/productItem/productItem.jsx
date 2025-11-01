@@ -1,32 +1,42 @@
 import "./productItem.css"
 import {Link} from "react-router-dom";
+import {Card, CardActionArea, CardContent, CardMedia, Typography} from "@mui/material";
 
+// botones que aarezcan cuando pongo el mouse arriba, comprar o ver
 const ProductItem = ({producto}) => {
-
     return (
         <Link to={`/productos/${producto.id}`} style={{ textDecoration: 'none', color: 'inherit'}}>
-            <div key={producto.id} className="producto-card">
-                <div className="producto-card-body">
-                    <img
-                        src={producto.fotos[0]}
+            <Card
+                sx={{ width: "17rem", height: "17rem", m: 1, borderRadius: 3, boxShadow: 3, transition: "0.3s",
+                    "&:hover": { boxShadow: 6, transform: "scale(1.02)" },
+                }}
+            >
+                <CardActionArea>
+                    <CardMedia
+                        component="img"
+                        height="200"
+                        image={producto.fotos[0]}
                         alt={producto.titulo}
-                        className="producto-imagen"
+                        sx={{
+                            height: "150px",
+                            objectFit: "contain",
+                            backgroundColor: "#f5f5f5",
+                            padding: 1,
+                        }}
                     />
-                    <div className="producto-info">
-                        <h3 className="producto-name">{producto.titulo}</h3>
-                        <div className="producto-details">
-                            <span className="producto-price">
-                                ${producto.precio.toLocaleString("es-AR")}
-                            </span>
-                            <div className="producto-ver-detalles" style={{ textDecoration: 'none'}}>
-                                Ver Detalles
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    <CardContent>
+                        <Typography gutterBottom variant="h7" component="div" sx={{ textAlign: "center" }}>
+                            {producto.titulo}
+                        </Typography>
+                        <Typography variant="body2" color="red" sx={{ textAlign: "center", mt: 1, fontWeight: "bold" }}>
+                            ${producto.precio.toLocaleString("es-AR")}
+                        </Typography>
+                    </CardContent>
+                </CardActionArea>
+            </Card>
         </Link>
     );
 }
+
 
 export default ProductItem;

@@ -4,7 +4,6 @@ import ProductsCarousel from "../../components/productsCarousel/productsCarousel
 import {productos} from "../../mockdata/Productos";
 
 const Home = () => {
-
     return(
         <>
             <CategoryCarousel/>
