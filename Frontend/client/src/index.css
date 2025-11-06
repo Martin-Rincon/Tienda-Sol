@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700;900&display=swap');
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.krub-regular {
+  font-family: "Krub", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.krub-bold {
+  font-family: "Inknut Antiqua", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+:root{
+  --primario: #9c2780;
+  --primarioOscuro: #89119D;
+  --secundario: #FFCE00;
+  --secundarioOscuro: rgb(233,287,2);
+  --blanco: #FFFFFF;
+  --negro: #000;
+  --rojo: #db091d;
+
+  --fuentePrincipal: "Staatliches", sans-serif;
+}
+
+:root{
+  --blackSteel: #080706;
+  --paperWhite: #EFEFEF;
+  --gold : #D1B280;
+  --silver: #594D46
+}

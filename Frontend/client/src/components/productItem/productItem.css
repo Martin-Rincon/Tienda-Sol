@@ -1,0 +1,93 @@
+.producto-card {
+    width: 10rem;
+    height: 21rem;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    background-color: var(--paperWhite);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.producto-card-body {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background-color: white;
+}
+
+.producto-info {
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.producto-name {
+    font-size: 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.producto-details {
+    font-size: 0.9rem;
+    color: #555;
+    position: absolute;
+    bottom: 0.5rem;
+}
+
+.producto-price {
+    font-weight: 700;
+    color: #222;
+}
+
+.producto-ver-detalles {
+    color: inherit;
+}
+
+.producto-ver-detalles:hover {
+    color: #0d47a1;
+}
+
+@media(max-width: 768px)
+{
+    .producto-card{
+        max-width: 10rem;
+        max-height: 15rem;
+    }
+
+    .producto-imagen {
+        height: 100px;
+    }
+}
+
+@media(max-width: 387px)
+{
+    .producto-card{
+        width: 8rem;
+        height: 15rem;
+    }
+}

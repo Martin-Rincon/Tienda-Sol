@@ -1,0 +1,243 @@
+/*
+NAVBAR
+*/
+.navbar-bg {
+    background-color: var(--blackSteel);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    max-height: 80px;
+    gap: 15px;
+}
+
+
+
+/*
+===================
+NAVBAR-SECTION-LEFT
+===================
+*/
+.navbar-section-left {
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.navbar-logo{
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.navbar-title{
+    color:var(--gold);
+}
+
+
+/*
+=====================
+NAVBAR-SECTION-CENTER
+=====================
+*/
+.navbar-section-center {
+    display: flex;
+    flex-grow: 1;
+    max-width: 550px;
+    height: 45px;
+
+    /* PROPIEDADES CLAVE PARA LA FORMA Y FONDO */
+    background-color: #333; /* Fondo oscuro consistente para toda la píldora */
+    border-radius: 22.5px; /* Mitad de la altura para el redondeo perfecto */
+    border: none; /* <-- ¡Asegura que no haya bordes externos! */
+    overflow: hidden; /* Recorta cualquier contenido que se salga de los bordes redondeados */
+    box-sizing: border-box; /* Asegura que padding y border se incluyan en el height/width */
+}
+
+.search-input {
+    border: none !important; /* <-- ¡Forzar sin bordes! */
+    background: none !important; /* <-- ¡Forzar fondo transparente! */
+    padding: 0 15px; /* Padding interno para el texto */
+    font-size: 1rem;
+    flex-grow: 1; /* Ocupa el espacio restante */
+    outline: none !important; /* <-- Quita el contorno al enfocar */
+    color: #fff !important; /* <-- Texto blanco! */
+    height: 100%; /* El input ocupa toda la altura de la píldora */
+    box-sizing: border-box;
+}
+
+.search-input::placeholder {
+    color: #bbb !important; /* Placeholder más claro */
+}
+
+.search-button {
+    background: none !important; /* <-- ¡Forzar fondo transparente! */
+    border: none !important; /* <-- ¡Forzar sin bordes! */
+    cursor: pointer;
+    padding: 0 15px; /* Padding alrededor del icono */
+    height: 100%; /* El botón ocupa toda la altura de la píldora */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #bbb !important; /* <-- Color del icono de búsqueda! */
+    transition: color 0.2s;
+    box-sizing: border-box;
+}
+
+.search-button:hover {
+    color: #fff !important; /* Icono blanco al pasar el ratón */
+}
+
+/* Estilos para el icono de Font Awesome dentro del botón */
+.search-button .svg-inline--fa {
+    font-size: 1.2rem;
+    color: currentColor; /* Hereda el color del botón padre */
+}
+
+
+
+/*
+====================
+NAVBAR-SECTION-RIGHT
+====================
+*/
+.navbar-section-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact {
+    background-color: var(--blackSteel);
+    color: var(--gold);
+    border: none;
+    font-family: "krub-regular";
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.notification-bg,
+.cart-bg {
+    background-color: var(--blackSteel);
+    border: none;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    width: 60px;
+}
+
+.notification-icon,
+.cart-icon {
+    color: var(--gold);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.notification-count,
+.cart-count {
+    background-color: var(--rojo);
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    right: 4px;
+}
+
+.user-bg {
+    background-color: var(--blackSteel);
+    border: none;
+}
+
+.user-icon {
+    color: var(--gold);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.menu-bg,
+.menu-secondary-bg{
+    background-color: var(--blackSteel);
+    display: none;
+    border: none;
+}
+
+.menu-icon {
+    color: var(--gold);
+    font-size: 30px;
+    cursor: pointer;
+    display: none;
+}
+
+
+/*
+============
+NAVBAR MEDIA
+============
+*/
+@media (max-width: 1170px) {
+    .contact {
+        display: none;
+    }
+}
+
+@media (max-width: 866px) {
+    .notification-bg,
+    .cart-bg,
+    .user-bg {
+        display: none;
+    }
+
+    .menu-bg {
+        display: block;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+}
+
+@media (max-width: 696px) {
+    .navbar {
+        display: contents;
+    }
+
+    .navbar-title{
+        font-size: 25px
+    }
+
+    .navbar-brand {
+        position: relative;
+        height: 70px;
+    }
+
+    .navbar-section-center {
+        margin: 10px
+    }
+
+    .menu-secondary-bg {
+        display: block;
+        right: 10px;
+    }
+
+    .menu-bg {
+        display: none
+    }
+}

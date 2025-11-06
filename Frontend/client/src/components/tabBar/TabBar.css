@@ -1,0 +1,37 @@
+.tabbar-bg {
+    background-color: var(--silver);
+}
+
+.tabbar-menu {
+    color: var(--paperWhite);
+    font-family: "krub-regular";
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 5px;
+    margin: 0;
+    gap: 28px;
+}
+
+.tabbar-menu > li:hover {
+    color: gainsboro;
+    cursor: pointer;
+}
+
+.simple-redirection {
+    text-decoration: none;
+    color: var(--paperWhite);
+}
+
+@media (min-width: 1171px) {
+    .tabbar-contacto {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .tabbar-ayuda,
+    .tabbar-contacto {
+        display: none;
+    }
+}
